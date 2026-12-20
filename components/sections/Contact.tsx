@@ -3,176 +3,136 @@
 import { useState } from "react";
 import { services, site, waLink } from "@/lib/site";
 import { MaskLines, Reveal, SectionLabel } from "@/components/ui/Reveal";
-import { ArrowRightIcon, CaretDownIcon } from "@phosphor-icons/react/dist/ssr";
+import { useProjectBrief } from "@/components/ui/ProjectBrief";
+import { ArrowUpRightIcon, CheckIcon, EnvelopeSimpleIcon, WhatsappLogoIcon } from "@phosphor-icons/react/dist/ssr";
 
-const BUDGETS = ["Under ₹50k", "₹50k to ₹2L", "₹2L to ₹5L", "₹5L+"];
+const budgets = ["Not decided", "Under ₹50k", "₹50k – ₹2L", "₹2L – ₹5L", "₹5L+"];
+const intro = "Hi Shaanks Studio, I’d like to discuss a project for my jewellery brand.";
 
-type Errors = Partial<Record<"name" | "phone", string>>;
-
-const inputCls =
-  "peer w-full border-0 border-b border-ink/20 bg-transparent px-0 pt-6 pb-3 text-base text-ink placeholder-transparent transition-colors focus:border-ink focus:ring-0 focus:outline-none aria-[invalid=true]:border-[#9e2f3b]";
-const labelCls =
-  "pointer-events-none absolute top-0 left-0 text-xs font-semibold tracking-[0.14em] text-taupe uppercase transition-all peer-placeholder-shown:top-6 peer-placeholder-shown:text-base peer-placeholder-shown:font-normal peer-placeholder-shown:tracking-normal peer-placeholder-shown:normal-case peer-focus:top-0 peer-focus:text-xs peer-focus:font-semibold peer-focus:tracking-[0.14em] peer-focus:uppercase";
-
-function Field({ id, label, error, ...rest }: { id: string; label: string; error?: string } & React.InputHTMLAttributes<HTMLInputElement>) {
+function Field({ label, id, ...rest }: { label: string; id: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <div className="relative">
-      <input id={id} name={id} placeholder={label} aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined} className={inputCls} {...rest} />
-      <label htmlFor={id} className={labelCls}>
-        {label}
-      </label>
-      {error && (
-        <p id={`${id}-err`} className="mt-2 text-sm text-[#9e2f3b]">
-          {error}
-        </p>
-      )}
-    </div>
+    <label className="brief-field">
+      <span>{label}</span>
+      <input name={id} id={id} {...rest} />
+    </label>
   );
 }
 
 export default function Contact() {
-  const [errors, setErrors] = useState<Errors>({});
-  const [budget, setBudget] = useState(BUDGETS[1]);
-  const [sent, setSent] = useState(false);
-
-  function validate(form: HTMLFormElement) {
-    const d = new FormData(form);
-    const e: Errors = {};
-    if (String(d.get("name") ?? "").trim().length < 2) e.name = "Please tell us your name.";
-    const digits = String(d.get("phone") ?? "").replace(/\D/g, "");
-    if (digits.length < 10 || digits.length > 13) e.phone = "Enter your 10 digit mobile number so we can call you back.";
-    return e;
-  }
+  const { selected, setSelected } = useProjectBrief();
+  const [channel, setChannel] = useState<"email" | "whatsapp" | null>(null);
+  const [error, setError] = useState("");
 
   return (
-    <section id="contact" data-header="light" className="section relative border-t border-line-light text-ink">
-      <div className="container-x grid gap-16 lg:grid-cols-12">
+    <section id="contact" className="section relative border-t border-line-light text-ink">
+      <div className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <SectionLabel no="06">Start a project</SectionLabel>
+          <SectionLabel no="05">Start a project</SectionLabel>
           <h2 className="display display-xl mt-6">
-            <MaskLines lines={["Let’s plan", <>your <em>shoot.</em></>]} />
+            <MaskLines lines={["Tell us about", <>your <em>brand.</em></>]} />
           </h2>
           <Reveal>
-            <dl className="mt-12 grid gap-6 text-base sm:grid-cols-2 lg:grid-cols-1">
+            <p className="mt-6 max-w-[24rem] text-lg leading-snug text-taupe">
+              Share your plans for a campaign, a website or a photoshoot. We’ll use your brief to discuss scope, timing and a quote.
+            </p>
+            <dl className="mt-10 grid gap-6 text-base sm:grid-cols-2 lg:grid-cols-1">
               <div>
-                <dt className="label text-taupe">WhatsApp / call</dt>
+                <dt className="label text-taupe">WhatsApp</dt>
                 <dd className="mt-2">
-                  <a className="underline decoration-taupe/50 underline-offset-4 hover:text-taupe" href={waLink("Hi! I'd like to discuss a project.")} target="_blank" rel="noopener">
-                    {site.phone}
+                  <a className="inline-flex items-center gap-2 hover:underline" href={waLink(intro)} target="_blank" rel="noopener">
+                    {site.phone} <ArrowUpRightIcon aria-hidden />
                   </a>
                 </dd>
               </div>
               <div>
                 <dt className="label text-taupe">Email</dt>
                 <dd className="mt-2">
-                  <a className="underline decoration-taupe/50 underline-offset-4 hover:text-taupe" href={`mailto:${site.email}`}>
-                    {site.email}
+                  <a className="inline-flex items-center gap-2 hover:underline" href={`mailto:${site.email}`}>
+                    {site.email} <ArrowUpRightIcon aria-hidden />
                   </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="label text-taupe">Studio</dt>
-                <dd className="mt-2 text-ink">
-                  {site.address[0]}
-                  <br />
-                  {site.address[1]}
                 </dd>
               </div>
             </dl>
           </Reveal>
         </div>
-
-        <Reveal className="lg:col-span-6 lg:col-start-7" delay={0.1}>
-          <form
-            noValidate
-            className="grid gap-9 rounded-3xl border border-line-light bg-ivory/85 p-6 backdrop-blur-lg sm:p-10"
-            onSubmit={(ev) => {
-              ev.preventDefault();
-              const form = ev.currentTarget;
-              const e = validate(form);
-              setErrors(e);
-              if (Object.keys(e).length) {
-                (form.querySelector<HTMLInputElement>(`#${Object.keys(e)[0]}`))?.focus();
+        <Reveal className="lg:col-span-7 xl:col-span-6 xl:col-start-7" delay={0.1}>
+          <form className="brief-form" onInput={() => { setError(""); setChannel(null); }}
+            onSubmit={event => {
+              event.preventDefault();
+              const form = event.currentTarget;
+              const data = new FormData(form);
+              const value = (key: string) => String(data.get(key) || "").trim();
+              const name = value("name");
+              const phone = value("phone");
+              if (!name) {
+                setError("Please enter your name.");
+                form.querySelector<HTMLInputElement>("#name")?.focus();
                 return;
               }
-              const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
+              if (phone && (!/^\+?[\d\s().-]+$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g, "")))) {
+                setError("Please check the mobile number or leave it blank.");
+                form.querySelector<HTMLInputElement>("#phone")?.focus();
+                return;
+              }
+
+              const request = services.filter(s => selected.includes(s.no)).map(s => s.title).join(", ");
               const brief = [
-                `New project enquiry for ${site.brand} Studio`,
-                `Name: ${d.name}`,
-                d.brand && `Brand: ${d.brand}`,
-                `Phone: ${d.phone}`,
-                `Service: ${d.service}`,
-                `Budget: ${budget}`,
-                d.message && `Brief: ${d.message}`,
-              ]
-                .filter(Boolean)
-                .join("\n");
-              // No backend needed: the brief lands in WhatsApp. Swap for a fetch() to your CRM if preferred.
-              window.open(waLink(brief), "_blank", "noopener");
-              setSent(true);
-
-            }}
-            onInput={(ev) => {
-              setSent(false);
-              if (Object.keys(errors).length) setErrors(validate(ev.currentTarget));
-            }}
-          >
-            <div className="grid gap-9 sm:grid-cols-2">
-              <Field id="name" label="Your name" autoComplete="name" required error={errors.name} />
-              <Field id="brand" label="Brand / store (optional)" autoComplete="organization" />
-            </div>
-            <Field id="phone" label="Mobile / WhatsApp" type="tel" inputMode="tel" autoComplete="tel" required error={errors.phone} />
-
-            <div className="relative">
-              <select id="service" name="service" defaultValue={services[0].title} className={`${inputCls} appearance-none pr-8`}>
-                {services.map((s) => (
-                  <option key={s.no}>
-                    {s.title}
-                  </option>
-                ))}
-                <option>Not sure yet</option>
-              </select>
-              <label htmlFor="service" className="label absolute top-0 left-0 text-taupe">
-                What do you need?
-              </label>
-              <CaretDownIcon className="pointer-events-none absolute right-0 bottom-4 h-4 w-4 text-taupe" aria-hidden />
-            </div>
-
+                intro,
+                `Name: ${name}`,
+                value("brand") && `Brand: ${value("brand")}`,
+                phone && `Phone: ${phone}`,
+                `Services: ${request || "I’d like help choosing services"}`,
+                `Budget: ${value("budget")}`,
+                value("message") && `Project: ${value("message")}`,
+              ].filter(Boolean).join("\n");
+              const email = (event.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "email";
+              setError("");
+              setChannel(email ? "email" : "whatsapp");
+              if (email) {
+                const subject = encodeURIComponent(`Project enquiry from ${value("brand") || name}`);
+                window.location.href = `mailto:${site.email}?subject=${subject}&body=${encodeURIComponent(brief)}`;
+              } else {
+                window.open(waLink(brief), "_blank", "noopener,noreferrer");
+              }
+            }}>
             <fieldset>
-              <legend className="label text-taupe">Budget</legend>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {BUDGETS.map((b) => (
-                  <label
-                    key={b}
-                    className={`flex min-h-11 cursor-pointer items-center rounded-full border px-4 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ink ${
-                      budget === b ? "border-ink bg-ink text-ivory" : "border-ink/20 text-ink/80 hover:border-ink/60"
-                    }`}
-                  >
-                    <input type="radio" name="budget" value={b} checked={budget === b} onChange={() => setBudget(b)} className="sr-only" />
-                    {b}
+              <legend>Which services do you need?</legend>
+              <div className="brief-options">
+                {services.map(service => (
+                  <label key={service.no}>
+                    <input className="sr-only" type="checkbox" name="service" value={service.title}
+                      checked={selected.includes(service.no)}
+                      onChange={e => {
+                        const checked = e.target.checked;
+                        setSelected(items => checked ? [...items, service.no] : items.filter(i => i !== service.no));
+                      }} />
+                    <CheckIcon aria-hidden />{service.short}
                   </label>
                 ))}
               </div>
+              <p className="mt-2 text-sm text-taupe">Select as many as you like, or leave this open.</p>
             </fieldset>
-
-            <div className="relative">
-              <textarea id="message" name="message" rows={3} placeholder="Tell us about the launch" className={`${inputCls} resize-none`} />
-              <label htmlFor="message" className={labelCls}>
-                Tell us about the launch (optional)
+            <div className="grid gap-6 sm:grid-cols-2">
+              <Field id="name" label="Your name" placeholder="Full name" maxLength={80} autoComplete="name" required />
+              <Field id="brand" label="Brand or store" placeholder="Business name" maxLength={100} autoComplete="organization" />
+              <Field id="phone" label="Mobile (optional)" placeholder="Contact number" maxLength={22} type="tel" autoComplete="tel" />
+              <label className="brief-field"><span>Estimated budget</span>
+                <select name="budget" id="budget">{budgets.map(b => <option key={b}>{b}</option>)}</select>
               </label>
             </div>
-
-            <div className="flex flex-wrap items-center gap-6">
-              <button
-                type="submit"
-                className="btn btn-primary"
-              >
-                Send brief on WhatsApp
-                <ArrowRightIcon weight="bold" className="h-4 w-4" aria-hidden />
-              </button>
-              <p role="status" className="text-sm text-taupe">
-                {sent ? "Review your brief in WhatsApp and tap Send." : "You can review the message before sending."}
-              </p>
+            <label className="brief-field">
+              <span>Project details</span>
+              <textarea id="message" name="message" rows={3} maxLength={800} placeholder="What would you like to launch, and when? You can also share your website or Instagram." />
+            </label>
+            <div>
+              <div className="brief-actions">
+                <button type="submit" className="btn btn-primary" value="whatsapp"><WhatsappLogoIcon size={20} aria-hidden />Send via WhatsApp</button>
+                <button type="submit" className="btn btn-secondary" value="email"><EnvelopeSimpleIcon size={20} aria-hidden />Send via email</button>
+              </div>
+              {error ? <p role="alert" className="mt-3 text-sm text-red-800">{error}</p> :
+                <p role="status" className="mt-3 text-sm text-taupe">
+                  {channel ? `Review the draft in ${channel === "email" ? "your email app" : "WhatsApp"} and press Send to finish.` : "Your draft opens in the app you choose. Review it before sending."}
+                </p>}
             </div>
           </form>
         </Reveal>

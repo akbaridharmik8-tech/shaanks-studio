@@ -28,7 +28,7 @@ const canonicalOrigin = site.url || process.env.SITE_URL ||
 export const metadata: Metadata = {
   metadataBase: new URL(canonicalOrigin || "http://localhost:3000"),
   title: `${site.brand} Studio | ${site.descriptor}`,
-  description: "Jewellery photography, reels, social media and performance ads for jewellery brands.",
+  description: site.tagline,
   openGraph: {
     title: `${site.brand} Studio | ${site.descriptor}`,
     description: site.tagline,

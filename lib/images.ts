@@ -1,11 +1,18 @@
-// Portfolio order matches the project details in lib/site.ts.
+// Photography and original design concepts used throughout the agency portfolio.
 export type Img = { src: string; alt: string };
 
 export const images = {
+  concepts: {
+    web: { src: "/images/concepts/web.webp", alt: "Desktop and phone layouts for a pearl collection website" },
+    bridal: { src: "/images/concepts/bridal.webp", alt: "Crimson Vows social ad for a bridal jeweller" },
+    social: { src: "/images/concepts/social.webp", alt: "Three Instagram Story designs for a jewellery campaign" },
+    appointment: { src: "/images/concepts/appointment.webp", alt: "Desktop and mobile previews of a showroom booking page" },
+    festive: { src: "/images/concepts/festive.webp", alt: "Festive campaign ad featuring a gold necklace and matching earrings" },
+  },
   hero: [
+    { src: "/images/hero/studio.webp", alt: "Camera monitor framing a model’s gold earring during a jewellery photoshoot" },
     { src: "/images/hero/brilliance.webp", alt: "A diamond bow necklace catching warm light" },
     { src: "/images/hero/profile.webp", alt: "Pearl earrings and a strand of pearls in amber light" },
-    { src: "/images/hero/butterfly.webp", alt: "Diamond butterfly ring on a model’s hand" },
   ] as Img[],
   portfolio: [
     { src: "/images/portfolio/01.webp", alt: "Diamond solitaire and pavé band on polished black wood" },

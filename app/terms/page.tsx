@@ -6,17 +6,11 @@ export const metadata: Metadata = { title: `Terms | ${site.brand} Studio` };
 
 export default function Terms() {
   return (
-    <LegalPage
-      title="Terms of service"
-      updated="{{date}}"
-      sections={[
-        { heading: "About these terms", body: `These terms cover this website and the services of ${site.brand} Studio ({{registered business name}}). Each project also has its own written quote, which takes priority where the two differ.` },
-        { heading: "Quotes and payment", body: "{{Deposit, payment schedule and accepted payment methods}}" },
-        { heading: "Your jewellery", body: "{{How pieces are received, stored, insured and returned during a shoot}}" },
-        { heading: "Usage rights", body: "{{Who owns the photos and films, and how each side may use them}}" },
-        { heading: "Revisions and cancellations", body: "{{Revision rounds included, and the cancellation and rescheduling policy}}" },
-        { heading: "Website content", body: `Images and text on this website belong to ${site.brand} Studio or are used with permission, and may not be reused without written consent.` },
-      ]}
-    />
+    <LegalPage title="Website terms" sections={[
+      { heading: "Studio services", body: "Shaanks Studio provides marketing, website development and photography services for jewellery businesses. The jewellery pictured here illustrates creative work. This site does not take orders for jewellery." },
+      { heading: "Concept projects", body: "The portfolio and showreel contain illustrative designs and sample photography. The brand names and interfaces in the mockups are creative examples. They do not represent client endorsements or performance guarantees." },
+      { heading: "Project enquiries", body: "Sending a brief starts a conversation. Before commissioning work, confirm the scope, price, schedule, revisions and usage rights with the studio. For shoots, agree on the handling of any pieces before sending them." },
+      { heading: "Content and permissions", body: `Images and designs may be subject to third-party rights. Contact ${site.email} about permission to use material from this site.` },
+    ]} />
   );
 }

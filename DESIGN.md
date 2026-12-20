@@ -2,7 +2,7 @@
 
 ## Editorial direction
 
-The homepage places jewellery photography behind the masthead. The opening copy sits below a thin divider with service links on the right. On phones the navigation collapses, the links move out of the hero and the photograph is cropped above the title. Check the necklace, pearl strand and butterfly ring separately when replacing these images.
+The first frame shows a camera photographing a model to introduce Shaanks Studio as a creative agency for jewellers. The opening copy sits below a thin divider with service links on the right. On phones the navigation collapses, the links move out of the hero and the photograph is cropped above the title. Check the camera, diamond necklace and pearl portrait separately when replacing these images.
 
 The light portfolio contrasts with the dark services section. Use `#fafafa` for the work surface, `#100b09` for the dark stage and a restrained amber light behind the jewellery. Compact buttons have corners of 5 to 6 pixels. Keep overlays readable over the brightest frame.
 
@@ -24,15 +24,15 @@ The print palette is available on `/brand` and in `lib/brand.ts`. Use a physical
 
 ## Typography
 
-Use Inter Tight at medium weight with tight tracking for titles and regular weight for body copy. Newsreader Italic marks the last phrase of major headings. Fragment Mono sets the small labels, counts and Mumbai clock. All three families are bundled via Fontsource and loaded by Next.js.
+Use Inter Tight at medium weight with tight tracking for titles and regular weight for body copy. Newsreader Italic marks the last phrase of major headings. Fragment Mono sets the small labels, counts and India clock. All three families are bundled via Fontsource and loaded by Next.js.
 
 ## Layout and motion
 
 - The first image loads immediately. Swiping and arrow buttons reveal the next photo through an animated crop. The film loads on demand.
 - The studio summary gains contrast on scroll. Featured work uses one wide image followed by an asymmetric pair. Each image opens the project viewer.
-- The button below the three featured shoots opens the complete portfolio. Services follow directly below it.
+- The button below the three featured concepts opens the complete portfolio. Services follow directly below it.
 - Keep keyboard navigation, touch gestures and reduced-motion support available in the viewer.
-- Use the project data in `lib/site.ts` for service details. Keep example claims labelled until verified.
+- Use the project data in `lib/site.ts` for service details. Label illustrative concepts and omit unverified results.
 
 ## Sources
 

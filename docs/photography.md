@@ -1,6 +1,8 @@
 # Shaanks Studio photography
 
-Photographs are sourced from [Pexels](https://www.pexels.com/license/). They illustrate sample projects, services and the studio film. Replace them with client work before claiming them as studio commissions.
+The camera scene in `hero/studio.webp` is an AI-generated illustration of a photoshoot. The studio reel and design examples use it alongside mockups and licensed stock photographs.
+
+The stock photographs below are sourced from [Pexels](https://www.pexels.com/license/). They illustrate sample projects, services and the studio film. Replace them with client work before claiming them as studio commissions.
 
 | File in public/images | Photograph |
 | --- | --- |

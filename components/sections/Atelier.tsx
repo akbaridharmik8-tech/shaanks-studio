@@ -13,7 +13,7 @@ function Project({ index, open }: { index: number; open: () => void }) {
   const ref = useRef<HTMLButtonElement>(null);
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
+  const y = useTransform(scrollYProgress, [0, 1], ["-2.65%", "2.65%"]);
   const scale = useTransform(scrollYProgress, [0, .5, 1], [1.13, 1, 1.07]);
   const clipPath = useTransform(scrollYProgress, [0, .32], ["inset(8% 5% 8% 5% round 6px)", "inset(0% 0% 0% 0% round 6px)"]);
   return (
@@ -22,12 +22,11 @@ function Project({ index, open }: { index: number; open: () => void }) {
         <motion.span className="project-image" style={reduced ? {} : { y, scale }}>
           <WorkImage src={workStill(work)} alt={work.alt} sizes="(max-width:740px) 94vw, 78vw" />
         </motion.span>
-        <span className="project-link-label">View project <ArrowUpRightIcon /></span>
+        <span className="project-link-label">View concept <ArrowUpRightIcon /></span>
       </motion.span>
       <span className="project-caption">
         <span><ArrowBendDownRightIcon />{work.title}</span>
         <span>{work.service}</span>
-        <span>{work.year}</span>
       </span>
     </button>
   );
@@ -40,8 +39,8 @@ export default function Atelier() {
       <section id="work" aria-label="Selected work">
         <div className="selected container-x">
           <div className="work-label">
-            <p className="label">Selected work</p>
-            <h2 className="display">Jewellery in <em>focus.</em></h2>
+            <p className="label">Concept portfolio</p>
+            <h2 className="display">Sample <em>projects.</em></h2>
           </div>
           <div className="projects">
             {[0, 1, 2].map(i => <Project key={i} index={i} open={() => setViewer(i)} />)}

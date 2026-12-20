@@ -23,7 +23,7 @@ export default function Showreel({ close }: { close: () => void }) {
           <button className="circle-button" onClick={close} aria-label="Close showreel"><XIcon size={20} /></button>
         </div>
         <video className="max-h-[75svh] w-full" controls playsInline autoPlay src="/shaanks.mp4"
-          aria-label="Gold and emerald rings turning in the light, studio close-ups and bridal portraits set to instrumental music" />
+          aria-label="Shaanks Studio showreel with sample jewellery campaigns, website layouts and photoshoot ideas" />
       </div>
     </dialog>
   );

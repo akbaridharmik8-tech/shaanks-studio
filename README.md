@@ -13,68 +13,30 @@ npm run dev
 
 Open http://localhost:3000. For a production build, run `npm run lint`, `npm run build` and `npm start` in order. Set `site.url` or the optional build variable `SITE_URL` to your public origin so social previews use the correct hostname. On Vercel, the production domain is used when available.
 
-## Motion and media
+## Agency portfolio
 
-- The silk backdrop in the video is generated artwork. The 18 second showreel in `public/shaanks.mp4` uses the sample photos, original ring renders and an instrumental score. It loads when a visitor selects Play. Replace the MP4 when changing the portfolio.
-- Use the hero arrows or swipe to switch photos. Scroll through the featured shoots or select View all 8 projects to enter the full-screen gallery. Swipe or use arrow keys inside the viewer. The Services accordion follows the featured shoots, with the process timeline, testimonials, FAQ and WhatsApp form below.
+Shaanks Studio offers digital marketing, website design and development, and photography for jewellers. The portfolio contains eight labelled creative concepts. The first three are featured on the homepage. The full-screen viewer supports arrow keys, swipe, thumbnails and Escape.
 
-## Make it yours
+- Update branding, contacts, project briefs, services, process and questions in `lib/site.ts`. Keep the WhatsApp number in international format with digits only.
+- `lib/images.ts` maps the portfolio to local WebP assets. The behind-the-scenes opening image is AI-generated. Design mockups in `public/images/concepts/` use illustrative names and independent [photography](docs/photography.md).
+- The 18-second studio reel in `public/shaanks.mp4` loads on demand. It includes campaign examples, desktop and phone layouts, photoshoot references, instrumental music and the studio email. Update the video and preview card when replacing those examples.
+- When adding real work, confirm publication rights and update the project descriptions and concept labels. Keep examples distinct from commissioned work.
 
-Everything client-specific lives in **`lib/site.ts`**:
+## Contact and enquiries
 
-| What | Where in `lib/site.ts` |
-|---|---|
-| Brand name, phone, WhatsApp number, email, address, socials | `site` |
-| Titles, clients and results of the 8 portfolio items | `works` (order = gallery order) |
-| **Portfolio and service photos** | **`lib/images.ts`** + files in `public/images/`; see *Changing photos* |
-| Services accordion: name, pitch, key points, result and the work shown beside each service | `services` (`shots` = the images; `layout` = gallery, reels, phone feed, ads or browser) |
-| Numbers section | `stats` (**samples: replace with real results**) |
-| FAQ questions and answers | `faq` (anything in `{{double braces}}` is a fact only you can supply; it shows highlighted until replaced) |
-| "Sample" tags on stats, quotes and results | `site.sampleContent` (set to `false` once every figure and quote is real) |
-| Live domain for share previews | `site.url` |
-| Process steps | `process` |
-| Client quotes | `testimonials` (**samples: replace with real quotes**) |
+The service links preselect relevant checkboxes. Visitors can combine services or leave the selection open. The form validates the name and optional mobile number. It prepares a WhatsApp message or an email draft using the contacts in `lib/site.ts`. Visitors press Send in the chosen app. There is no server-side lead storage or automatic delivery confirmation.
 
-### Changing photos (no coding needed)
-Portfolio and services photos are in **`public/images/`**, and **`lib/images.ts`** lists them all in one place.
+## Before publishing
 
-| File | Where it shows |
-|---|---|
-| `public/images/hero/brilliance.webp`, `profile.webp` and `butterfly.webp` | Hero slideshow, including the images shared with projects 04 and 03 |
-| `public/images/portfolio/01.webp`, `02.webp`, `05.webp` through `08.webp` | Other projects in the gallery and viewer |
-| `public/images/services/photography-1…3.webp` | Jewellery photography stop |
-| `public/images/services/reels-1…3.webp` | Reels gallery |
-| `public/images/services/social-1…9.webp` | Social media stop (the phone feed) |
-| `public/images/services/ads-1…2.webp` | Performance ads stop |
-| `public/images/services/website-1…2.webp` | Website gallery |
-
-**To replace a photo:** upload your photo with the **same file name**, for example on GitHub: open the folder, then *Add file → Upload files*. That's it.
-- If your photo is `.jpg` or `.png`, either rename it to the slot's name, or change the extension on that line in `lib/images.ts`.
-- Update the photo's `alt` text in `lib/images.ts` (a short description, read by Google and screen readers).
-- About 1600–2000px on the long side is plenty. For reels, set `media: { type: "video", … }` on that work item in `lib/site.ts`.
-- Titles, clients and results for the 8 portfolio items are in `lib/site.ts` → `works`. Once a photo is yours, delete that item's `credit` line.
-
-The photos come from [Pexels](https://www.pexels.com/license/). See the [source list](docs/photography.md). **Replace them before launch**, because a portfolio has to show *your* work. If a photo ever fails to load, a calm placeholder is shown instead of a broken image.
-
-`scripts/fetch-work.mjs` can download Pexels photos as WebP into `public/images/new/` (run it with `NODE_USE_ENV_PROXY=1` behind a proxy). Copy the result over the slot you want.
-
-### Before launch
-- Set the real WhatsApp number, display phone, email and address in `lib/site.ts`. The included phone and email are examples.
-- Replace every `{{placeholder}}` in `lib/site.ts` (FAQ) and in `app/privacy` and `app/terms`, and have the legal pages reviewed.
-- Replace sample stats, quotes and results, then set `site.sampleContent = false`.
-- Fill in `site.social` (empty links are hidden) and `site.url`.
-- Replace the placeholder photos with your own work.
+Review example projects, services, budget options, site terms and privacy copy for the intended audience. Configure the production URL. Test both draft links on a device with WhatsApp and email apps.
 
 ### Colours, fonts and spacing
 `DESIGN.md` covers typography, page layout, motion and photography. Update global tokens in `app/globals.css` and the landing page styling in `app/motion.css`. Print palette references are listed in `lib/brand.ts` and on `/brand`.
 
 ### Regenerating the share image
-`app/opengraph-image.jpg` is a screenshot of the internal page `/studio/og`, which shows the diamond necklace. After changing the brand name, headline or hero photograph, open that page at 1200×630 and save a new screenshot as `app/opengraph-image.jpg`.
+`app/opengraph-image.jpg` is a screenshot of the internal page `/studio/og`, which shows a jewellery photoshoot. After changing the brand name, headline or hero photograph, open that page at 1200×630 and save a new screenshot as `app/opengraph-image.jpg`.
 
 ## Accessibility
 - Each project has a labelled button.
 - **Work viewer:** a proper dialog. It moves focus to Close, Esc closes it, focus returns to the photo you opened, and arrow keys and swipe change the project.
 - **Reduced motion:** visitors who prefer it get a static portfolio layout and native scrolling. The studio statement appears at full contrast.
-
-## Enquiries
-The contact form validates the name and phone number, then opens WhatsApp with a pre-filled brief, so no backend is needed. To send leads to a CRM or Google Sheet instead, replace the `window.open(...)` call in `components/sections/Contact.tsx` with a `fetch()` to your endpoint.

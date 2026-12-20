@@ -14,12 +14,12 @@ export default function Process() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
   const scale = useTransform(scrollYProgress, [0, 1], [1.22, 1]);
   const angle = useTransform(scrollYProgress, [0, 1], [8, -6]);
-  const model = images.services.website[0];
+  const model = images.hero[0];
   return (
     <section id="process" ref={ref} className="section border-t border-line-light">
       <div className="container-x grid gap-12 lg:grid-cols-2 lg:gap-[8%]">
         <div>
-          <SectionLabel no="03">Process</SectionLabel>
+          <SectionLabel no="03">How we work</SectionLabel>
           <h2 className="display display-xl mt-5">
             <MaskLines lines={[<>From brief to <em>launch.</em></>]} />
           </h2>

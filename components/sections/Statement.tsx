@@ -9,9 +9,9 @@ import WorkImage from "../ui/WorkImage";
 import { images } from "@/lib/images";
 import { site } from "@/lib/site";
 
-const first = `At ${site.brand} Studio, we photograph and film jewellery in Mumbai. We follow the light across each stone, from the first close-up to`.split(" ");
-const ending = "the final campaign.".split(" ");
-const subjects = ["Diamonds", "Gold", "Fine jewellery", "Pearls", "Bridal", "Gemstones", "High jewellery"];
+const first = `At ${site.brand} Studio, we help jewellers launch new collections. We shoot the pieces, build the website and run campaigns that bring customers to`.split(" ");
+const ending = "your store or showroom.".split(" ");
+const subjects = ["Digital marketing", "Website design", "Product photography", "Social media", "Ecommerce", "Campaign films", "Paid ads"];
 
 function Word({ word, i, progress }: { word: string; i: number; progress: MotionValue<number> }) {
   const size = first.length + ending.length;
@@ -23,7 +23,7 @@ export default function Statement() {
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 92%", "end 56%"] });
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
-  const portrait = images.services.reels[1];
+  const portrait = images.concepts.social;
   return (
     <section id="studio" className="container-x intro">
       <div className="studio-strip" aria-hidden>
@@ -33,9 +33,9 @@ export default function Statement() {
       </div>
       <div className="statement">
         <div className="studio-line">
-          <a href="#work" className="label">The studio <ArrowDownRightIcon /></a>
+          <a href="#work" className="label">View portfolio <ArrowDownRightIcon /></a>
           <div className="studio-inset">
-            <span>Our team handles lighting, retouching, film and digital production.</span>
+            <span>Choose one service or bring us in for the whole launch.</span>
             <div><WorkImage {...portrait} sizes="12vw" /></div>
           </div>
         </div>

@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
-import { PlusIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRightIcon, PlusIcon } from "@phosphor-icons/react/dist/ssr";
 import { useLenis } from "lenis/react";
 import { scrollToY } from "../ui/scrollTo";
 import { services } from "@/lib/site";
 import { EASE_LUXE, SectionLabel } from "@/components/ui/Reveal";
-import { SampleTag } from "@/components/ui/Sample";
+import { useProjectBrief } from "@/components/ui/ProjectBrief";
 import { useMedia } from "@/components/ui/useMedia";
 import WorkImage from "@/components/ui/WorkImage";
 
@@ -31,6 +31,7 @@ function Gallery({ service }: { service: Service }) {
 }
 
 export default function ServiceJourney() {
+  const { setSelected } = useProjectBrief();
   const [active, setActive] = useState(0);
   const [expanded, setExpanded] = useState(true);
   const lenis = useLenis();
@@ -111,8 +112,12 @@ export default function ServiceJourney() {
                       <ul className="my-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                         {s.points.map(point => <li key={point}>{point}</li>)}
                       </ul>
-                      <p className="flex flex-wrap items-center gap-3 text-sm font-semibold">{s.result} <SampleTag dark /></p>
                       {mobile && <Gallery service={service} />}
+                      <a href="#contact" className="service-enquiry" onClick={() => {
+                        setSelected(items => items.includes(s.no) ? items : [...items, s.no]);
+                      }}>
+                        {s.action} <ArrowUpRightIcon aria-hidden />
+                      </a>
                     </motion.div>
                   )}
                 </div>

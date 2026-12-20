@@ -7,8 +7,8 @@ import { Wordmark } from "@/components/ui/Wordmark";
 import { site } from "@/lib/site";
 
 const NAV = [
-  ["studio", "Studio"], ["work", "Work"], ["services", "Services"],
-  ["process", "Process"], ["faq", "FAQ"],
+  ["services", "Services"], ["work", "Portfolio"], ["process", "Process"],
+  ["studio", "About"], ["faq", "FAQ"],
 ] as const;
 
 function Clock() {
@@ -24,7 +24,7 @@ function Clock() {
   }, []);
   return (
     <div className="studio-time">
-      <span className="label">{site.city}, IN</span>
+      <span className="label">India, IST</span>
       <time>{time.split("").map((digit, i) => <span key={i + digit}>{digit}</span>)}</time>
     </div>
   );

@@ -2,28 +2,7 @@ import { PlusIcon } from "@phosphor-icons/react/dist/ssr";
 import { faq } from "@/lib/site";
 import { MaskLines, Reveal, SectionLabel } from "@/components/ui/Reveal";
 
-const SPLIT = /(\{\{.*?\}\})/; // capture group keeps the placeholders in the split result
-const IS_PLACEHOLDER = /^\{\{.*\}\}$/;
-
-/** Renders an answer, highlighting {{placeholders}} the owner still has to fill in. */
-function Answer({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(SPLIT).map((part, i) =>
-        IS_PLACEHOLDER.test(part) ? (
-          <mark key={i} title="Fill this in before launch" className="rounded-sm border border-dashed border-taupe/50 bg-champagne/15 px-1 text-ink">
-            {part.slice(2, -2)}
-          </mark>
-        ) : (
-          <span key={i}>{part}</span>
-        ),
-      )}
-    </>
-  );
-}
-
 export default function Faq() {
-  const complete = faq.every((f) => !f.a.includes("{{"));
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -35,7 +14,7 @@ export default function Faq() {
       <div className="container-x grid gap-12 md:grid-cols-12">
         <div className="md:col-span-4">
           <div className="md:sticky md:top-32">
-          <SectionLabel no="05">FAQ</SectionLabel>
+          <SectionLabel no="04">FAQ</SectionLabel>
           <h2 className="display display-xl mt-6">
             <MaskLines lines={["Common", <em key="questions">questions.</em>]} />
           </h2>
@@ -58,14 +37,14 @@ export default function Faq() {
                   </span>
                 </summary>
                 <p className="faq-answer max-w-2xl pb-6 text-base text-taupe">
-                  <Answer text={f.a} />
+                  {f.a}
                 </p>
               </details>
             ))}
           </div>
         </Reveal>
       </div>
-      {complete && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </section>
   );
 }

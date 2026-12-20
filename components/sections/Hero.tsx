@@ -2,18 +2,13 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowBendDownRightIcon, ArrowLeftIcon, ArrowRightIcon, PlayIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRightIcon, ArrowDownRightIcon, ArrowLeftIcon, ArrowRightIcon, PlayIcon } from "@phosphor-icons/react/dist/ssr";
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { useMedia } from "../ui/useMedia";
 import { EASE_LUXE } from "../ui/Reveal";
-import { site } from "@/lib/site";
+import { services, site } from "@/lib/site";
 import { images } from "@/lib/images";
 import Showreel from "./hero/Showreel";
-
-const disciplines = [
-  { title: "Production", items: [["Photography", "service-01"], ["Campaign films", "service-02"]] },
-  { title: "Digital", items: [["Social media", "service-03"], ["Performance ads", "service-04"], ["Ecommerce", "service-05"]] },
-];
 
 export default function Hero() {
   const section = useRef<HTMLElement>(null);
@@ -61,27 +56,31 @@ export default function Hero() {
         <div className="frame-ticks" aria-hidden>{Array.from({ length: 6 }, (_, i) => <span key={i}>[ ]</span>)}</div>
         <div className="hero-info">
           <div>
-            <p className="label">{site.descriptor}</p>
+            <p className="label">Creative & digital agency</p>
             <h1 className="display">
-              <span><b>Photography, films</b></span>{" "}
-              <span><b>&amp; digital campaigns</b></span>{" "}
-              <span><b><em>for fine jewellery.</em></b></span>
+              <span><b>Marketing, websites</b></span>{" "}
+              <span><b>&amp; photoshoots</b></span>{" "}
+              <span><b><em>for jewellery brands.</em></b></span>
             </h1>
           </div>
-          <div className="hero-directory">
-            <a href="#services">Services <ArrowBendDownRightIcon aria-hidden /></a>
-            {disciplines.map(group => (
-              <div key={group.title}>
-                <h2>{group.title}</h2>
-                {group.items.map(([title, id]) => <a key={id} href={"#" + id}>{title}</a>)}
-              </div>
-            ))}
-          </div>
+          <nav className="hero-directory" aria-label="Explore our services">
+            <a href="#services" className="label">Our services <ArrowDownRightIcon aria-hidden /></a>
+            <div>
+              {services.map(service => (
+                <a key={service.no} href={"#service-" + service.no}>
+                  {service.title}<ArrowDownRightIcon aria-hidden />
+                </a>
+              ))}
+            </div>
+          </nav>
         </div>
         <div className="hero-foot">
-          <button type="button" className="watch" aria-label="Play showreel" onClick={() => setReel(true)}>
-            <span>Play showreel <PlayIcon weight="fill" aria-hidden /></span><span>00:18</span>
-          </button>
+          <div className="hero-actions">
+            <a className="brief-link" href="#contact">Start a project <ArrowUpRightIcon aria-hidden /></a>
+            <button type="button" className="watch" onClick={() => setReel(true)} aria-label="Play showreel">
+              <PlayIcon weight="fill" aria-hidden /> Showreel <span>00:18</span>
+            </button>
+          </div>
           <div className="slide-controls" role="group" aria-label="Featured photographs">
             <span className="label" aria-live="polite">0{slide + 1} / 0{images.hero.length}</span>
             <button type="button" aria-label="Previous photograph" onClick={() => change(-1)}><ArrowLeftIcon /></button>

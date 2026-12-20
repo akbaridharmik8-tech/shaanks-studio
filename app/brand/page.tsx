@@ -135,7 +135,7 @@ export default function Brand() {
             </div>
             <div className="rounded-2xl border border-line-light p-6">
               <p className="text-xs font-semibold tracking-[0.16em] text-taupe uppercase">Inter Tight · Fragment Mono</p>
-              <p className="mt-4 text-2xl font-semibold">Product photography, reels and ads for jewellery brands.</p>
+              <p className="mt-4 text-2xl font-semibold">Marketing, websites and photoshoots for jewellery brands.</p>
               <p className="mt-4 text-base text-taupe">Inter Tight sets body copy and buttons. Fragment Mono sets labels, time and counters.</p>
             </div>
           </div>

@@ -3,11 +3,10 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
-import { CaretLeftIcon, CaretRightIcon, TrendUpIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
+import { CaretLeftIcon, CaretRightIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { works, workStill } from "@/lib/site";
 import { EASE_LUXE } from "@/components/ui/Reveal";
-import { SampleTag } from "@/components/ui/Sample";
 
 /**
  * Full-screen viewer for the portfolio, opened from the scrolling gallery.
@@ -54,7 +53,7 @@ export default function WorkViewer({ index, onIndex, onClose }: { index: number 
         <motion.dialog ref={dialog} onCancel={onClose} data-lenis-prevent
           aria-modal="true"
           aria-label="Our work"
-          className="fixed inset-0 z-[70] m-0 h-dvh max-h-none w-full max-w-none flex-col open:flex bg-ink/95 text-ivory backdrop-blur-xl"
+          className="fixed inset-0 z-[70] overflow-y-auto m-0 h-dvh max-h-none w-full max-w-none flex-col open:flex bg-ink/95 text-ivory backdrop-blur-xl"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -84,7 +83,7 @@ export default function WorkViewer({ index, onIndex, onClose }: { index: number 
           </div>
 
           {/* Photo */}
-          <div className="relative min-h-48 flex-1 px-4 md:px-24">
+          <div className="relative min-h-40 flex-1 px-4 md:px-24">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
                 key={work.slug}
@@ -119,23 +118,14 @@ export default function WorkViewer({ index, onIndex, onClose }: { index: number 
           </div>
 
           {/* Caption + thumbnails */}
-          <div className="px-4 pt-6 pb-6 md:px-8">
+          <div className="px-4 pt-3 pb-4 md:p-6 md:px-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="label text-champagne">{work.service}</p>
                 <h2 className="display mt-2 text-[clamp(2rem,4vw,3.6rem)]">{work.title}</h2>
-                <p className="mt-2 text-sm text-greige">
-                  {!work.credit && work.client + " · "}{work.year}
-                  {work.credit && <span className="text-greige/70"> · Sample photo · {work.credit}</span>}
-                </p>
+                <p className="mt-2 text-xs text-greige">Concept project · Sample imagery from Pexels</p>
               </div>
-              <p className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-2 rounded-full bg-champagne px-4 py-2 text-xs font-semibold text-onyx">
-                  <TrendUpIcon weight="bold" className="h-4 w-4" aria-hidden />
-                  {work.result}
-                </span>
-                <SampleTag dark />
-              </p>
+              <p className="max-w-lg text-sm leading-relaxed text-ivory/85 md:text-base">{work.description}</p>
             </div>
             <div onTouchStart={event => event.stopPropagation()} className="mt-5 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label="Choose a project">
               {works.map((w, i) => (

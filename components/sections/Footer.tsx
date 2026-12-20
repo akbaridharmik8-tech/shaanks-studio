@@ -1,11 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { Wordmark } from "../ui/Wordmark";
-import { site } from "@/lib/site";
+import { site, waLink } from "@/lib/site";
 
 const links = [
-  ["#studio", "Studio"], ["#work", "Work"],
+  ["#studio", "Studio"], ["#work", "Portfolio"],
   ["#services", "Services"], ["#process", "Process"], ["#faq", "FAQ"],
 ];
 
@@ -21,14 +20,12 @@ export default function Footer() {
         <div className="footer-contact">
           <p className="label">Contact</p>
           <a href={`mailto:${site.email}`}>{site.email} <ArrowUpRightIcon aria-hidden /></a>
-          <p>{site.phone}</p>
+          <a href={waLink("Hi Shaanks Studio, I’d like to discuss a project for my jewellery brand.")} target="_blank" rel="noopener">{site.phone} <ArrowUpRightIcon aria-hidden /></a>
           {socials.map(([title, href]) => (
             <a key={href} href={href} className="capitalize" target="_blank" rel="noopener">{title} <ArrowUpRightIcon aria-hidden /></a>
           ))}
         </div>
-        <div className="footer-stone" aria-hidden>
-          <Image src="/images/hero/facet-23.webp" alt="" fill unoptimized />
-        </div>
+        <a className="footer-project display" href="#contact">Start a <em>project.</em> <ArrowUpRightIcon aria-hidden /></a>
       </div>
       <a className="footer-title" href="#top"><Wordmark /></a>
       <div className="footer-base">
@@ -36,7 +33,6 @@ export default function Footer() {
         <nav aria-label="Legal">
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
-          <Link href="/brand">Brand colours</Link>
           <a href="#top">Back to top ↑</a>
         </nav>
       </div>
