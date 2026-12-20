@@ -2,7 +2,6 @@ import Header from "@/components/sections/Header";
 import Hero from "@/components/sections/Hero";
 import Statement from "@/components/sections/Statement";
 import Atelier from "@/components/sections/Atelier";
-import RingStage from "@/components/sections/RingStage";
 import ServiceJourney from "@/components/sections/ServiceJourney";
 import Results from "@/components/sections/Results";
 import Process from "@/components/sections/Process";
@@ -19,7 +18,6 @@ export default function Home() {
         <Hero />
         <Statement />
         <Atelier />
-        <RingStage />
         <ServiceJourney />
         <Process />
         <Results />

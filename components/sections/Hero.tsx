@@ -11,7 +11,7 @@ import { images } from "@/lib/images";
 import Showreel from "./hero/Showreel";
 
 const disciplines = [
-  { title: "Production", items: [["Photography", "service-01"], ["Campaign films", "service-02"], ["3D showcase", "motion"]] },
+  { title: "Production", items: [["Photography", "service-01"], ["Campaign films", "service-02"]] },
   { title: "Digital", items: [["Social media", "service-03"], ["Performance ads", "service-04"], ["Ecommerce", "service-05"]] },
 ];
 

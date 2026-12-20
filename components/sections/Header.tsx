@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 const NAV = [
   ["studio", "Studio"], ["work", "Work"], ["services", "Services"],
-  ["motion", "3D showcase"], ["process", "Process"], ["faq", "FAQ"],
+  ["process", "Process"], ["faq", "FAQ"],
 ] as const;
 
 function Clock() {

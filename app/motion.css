@@ -40,7 +40,7 @@ button, summary, select { cursor: pointer; }
 @keyframes rise { from { transform: translateY(26px); opacity: 0; } }
 .cinema[open] { display: grid; place-items: center; background: #100b09f7; color: white; animation: sheet-in .6s var(--ease-luxe); }
 .cinema .circle-button:hover { background: white; color: var(--color-ink); }
-:is(.masthead,.cinema,.hero,.rotor,[role="dialog"]) :focus-visible { outline-color: white; }
+:is(.masthead,.cinema,.hero,[role="dialog"]) :focus-visible { outline-color: white; }
 
 /* The photograph, viewfinder and typography each move at a different depth. */
 .hero {
@@ -158,7 +158,7 @@ button, summary, select { cursor: pointer; }
 #contact input, #contact select, #contact textarea { min-width: 0; }
 #contact form > *, #contact form > div > * { min-width: 0; }
 
-/* Light studio pages and the contact sheet. */
+/* Studio introduction and selected work. */
 .intro { padding-top: var(--gutter); }
 .studio-strip { position: relative; border-block: 1px solid #16131119; padding: clamp(30px,3.9vw,72px) 0; overflow: clip; color: #969493; }
 .studio-strip > div { width: max-content; display: flex; animation: marquee 44s linear infinite; }
@@ -194,14 +194,8 @@ button, summary, select { cursor: pointer; }
 .project-caption { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: clamp(.82rem,1vw,1.04rem); }
 .project-caption span:first-child { margin-right: auto; display: flex; align-items: center; gap: 7px; font-weight: 520; font-size: 1.12em; }
 .project-caption span:last-child { color: #646464; font-family: var(--font-mono); font-size: .85em; }
-.archive { height: 151svh; }
-.archive-stage { position: sticky; top: 0; overflow: clip; perspective: 125vw; height: 100svh; display: grid; place-items: center; }
-.contact-sheet { position: absolute; display: flex; align-items: center; gap: 1.1vw; transform-style: preserve-3d; }
-.sheet-column { width: 11.8vw; display: grid; gap: 1.1vw; }
-.sheet-column div { position: relative; width: 100%; aspect-ratio: .9; border-radius: 4px; overflow: clip; background: #f2efeb; }
-.archive-stage::after { content: ""; position: absolute; inset: -1px; pointer-events: none; background: radial-gradient(ellipse 32% 27%, #fafafa 15%, #fafafae0 33%, transparent 93%),linear-gradient(#fafafa,transparent 19%,transparent 81%,#fafafa),linear-gradient(90deg,#fafafa90,transparent 18%,transparent 82%,#fafafa90); }
-.archive-stage button { z-index: 1; font-size: 14px; min-height: 36px; padding: 7px 12px; gap: 7px; }
-.archive-shade { position: absolute; inset: 0; background: var(--near-black); pointer-events: none; z-index: 2; }
+.all-projects { grid-column: 1 / -1; justify-self: center; margin-top: clamp(4px, 1.2vw, 22px); gap: 10px; font-size: .875rem; min-height: 44px; padding: 9px 15px; }
+
 @media (max-width: 1080px) {
   .project:nth-child(2) .project-caption span:nth-child(2) { display: none; }
 }
@@ -221,59 +215,6 @@ button, summary, select { cursor: pointer; }
   .project:nth-child(2) .project-caption span:nth-child(2) { display: inline; }
   .project-caption { font-size: clamp(11px,3.15vw,15px); gap: 7px; }
   .project-link-label { font-size: .75rem; }
-  .contact-sheet, .sheet-column { gap: 2.2vw; }
-  .sheet-column { width: 25vw; }
-  .sheet-column div { aspect-ratio: .76; }
-  .archive-stage { perspective: 240vw; }
-  .archive-stage::after { background: radial-gradient(ellipse 55% 22%, #fafafa 5%,transparent 99%), linear-gradient(#fafafa,transparent 21%,transparent 79%,#fafafa); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .archive, .archive-stage { height: 76svh; }
-  .archive-stage { position: relative; }
-}
-
-/* A shallow grid travels with the ray-traced product turntable. */
-.rotor { position: relative; height: 222svh; background: var(--near-black); color: white; }
-.ring-scene { position: sticky; top: 0; height: 100svh; min-height: 510px; isolation: isolate; overflow: clip; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: center; padding: max(5.8svh,28px) var(--gutter) var(--gutter); }
-.ring-space { position: absolute; inset: 0; z-index: -1; perspective: 86vw; display: grid; place-items: center; background: radial-gradient(ellipse, #6a341b80, transparent 69%); mask-image: linear-gradient(transparent, black 30%, black 76%, transparent); }
-.ring-space > div { position: absolute; width: 160%; height: 235%; background-image: linear-gradient(#fcc8a11c 1px,transparent 1px),linear-gradient(90deg,#fcc8a11c 1px,transparent 1px); background-size: max(85px,8vw) max(85px,8vw); background-position: center; mask-image: radial-gradient(ellipse at center,#0005,black 35%,transparent 54%); }
-.stage-title { text-align: center; z-index: 1; }
-.stage-title .label { color: #ebded0b8; }
-.stage-title h2 { font-size: clamp(2.35rem,4.5vw,6.5rem); margin-top: .27em; }
-.stage-title em { color: #f1dac3; }
-.ring-wrap { position: relative; width: min(68svh,78vw); aspect-ratio: 1; }
-.ring-foot { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; border-top: 1px solid #fff3; padding-top: 20px; }
-.ring-foot > span { display: inline-flex; align-items: center; gap: 7px; color: #e4cbb9; }
-.ring-foot .slide-controls { justify-self: end; }
-@keyframes hover-piece { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-1.5%); } }
-.jewel-enter, .turntable, .turntable canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.turntable { touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; -webkit-user-select: none; animation: hover-piece 6.5s ease-in-out infinite; }
-.turntable:active { cursor: grabbing; }
-.turntable:focus-visible { border-radius: 50%; outline-color: var(--metal); outline-offset: -28px; }
-.turntable > * { pointer-events: none; }
-.turntable canvas, .turntable[data-rotated] img { opacity: 0; }
-.turntable .flash { position: absolute; width: 10%; aspect-ratio: 1; color: white; top: 11%; left: 19%; filter: drop-shadow(0 0 5px white); animation: flash 6s ease-in-out infinite both; }
-.flash svg { width: 100%; }
-.turntable .flash + .flash { left: 69%; top: 33%; animation-delay: 2.1s; width: 7%; }
-.turntable[data-rotated] .flash { display: none; }
-@keyframes flash {
-  0%, 28%, 100% { opacity: 0; transform: rotate(-25deg) scale(0); }
-  13% { opacity: .95; transform: rotate(10deg) scale(1); }
-}
-@media (prefers-reduced-motion: reduce) { .flash { display: none; } }
-@media(max-width: 740px) {
-  .ring-scene { padding-block: 11svh 6svh; }
-  .ring-space { perspective: 150vw; }
-  .ring-wrap { width: min(57svh,94vw); }
-  .ring-foot { grid-template-columns: 1fr auto; font-size: 14px; padding-top: 16px; }
-  .ring-foot > span { grid-column: 1; grid-row: 2; }
-  .ring-foot .slide-controls { grid-column: 2; grid-row: 1 / 3; }
-}
-@media (prefers-reduced-motion: reduce), (max-height: 550px) {
-  .rotor { height: auto; }
-  .ring-scene { position: relative; height: auto; }
-  .ring-wrap { width: min(54svh,82vw); }
-  .turntable { animation: none; }
 }
 
 #services {

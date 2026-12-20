@@ -5,7 +5,7 @@ import { Wordmark } from "../ui/Wordmark";
 import { site } from "@/lib/site";
 
 const links = [
-  ["#studio", "Studio"], ["#work", "Work"], ["#motion", "3D showcase"],
+  ["#studio", "Studio"], ["#work", "Work"],
   ["#services", "Services"], ["#process", "Process"], ["#faq", "FAQ"],
 ];
 

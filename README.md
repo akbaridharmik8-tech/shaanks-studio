@@ -15,11 +15,8 @@ Open http://localhost:3000. For a production build, run `npm run lint`, `npm run
 
 ## Motion and media
 
-- Scroll, drag horizontally or focus the ring and press the arrow keys. Home and End select the first and last angles. The two arrow buttons change the design.
-- The three rings use pre-rendered, ray-traced 3D views. The browser draws one angle at a time on a transparent canvas. The initial high resolution still remains readable before JavaScript or while the first frames load.
-- To replace a ring, update the corresponding folder under `public/images/hero/` and its entry in `components/sections/hero/Turntable.tsx`. Each folder has a square `poster.webp` plus 96 views in 12 transparent WebP sheets, numbered 0 through 11. Each sheet has four square tiles across and two down, in row order.
 - The silk backdrop in the video is generated artwork. The 18 second showreel in `public/shaanks.mp4` uses the sample photos, original ring renders and an instrumental score. It loads when a visitor selects Play. Replace the MP4 when changing the portfolio.
-- Use the hero arrows or swipe to switch photos. Scroll through the featured shoots or select View all 8 projects to enter the full-screen gallery. Swipe or use arrow keys inside the viewer. The photo wall leads into the 3D ring stage. The Services accordion, Process timeline, testimonials, FAQ and WhatsApp form follow it.
+- Use the hero arrows or swipe to switch photos. Scroll through the featured shoots or select View all 8 projects to enter the full-screen gallery. Swipe or use arrow keys inside the viewer. The Services accordion follows the featured shoots, with the process timeline, testimonials, FAQ and WhatsApp form below.
 
 ## Make it yours
 
@@ -75,9 +72,9 @@ The photos come from [Pexels](https://www.pexels.com/license/). See the [source 
 `app/opengraph-image.jpg` is a screenshot of the internal page `/studio/og`, which shows the diamond necklace. After changing the brand name, headline or hero photograph, open that page at 1200×630 and save a new screenshot as `app/opengraph-image.jpg`.
 
 ## Accessibility
-- The ring supports keyboard rotation and each project has a labelled button.
+- Each project has a labelled button.
 - **Work viewer:** a proper dialog. It moves focus to Close, Esc closes it, focus returns to the photo you opened, and arrow keys and swipe change the project.
-- **Reduced motion:** visitors who prefer it get a still ring and no smooth scrolling, and a manual gallery with no pinning. The studio statement appears at full contrast.
+- **Reduced motion:** visitors who prefer it get a static portfolio layout and native scrolling. The studio statement appears at full contrast.
 
 ## Enquiries
 The contact form validates the name and phone number, then opens WhatsApp with a pre-filled brief, so no backend is needed. To send leads to a CRM or Google Sheet instead, replace the `window.open(...)` call in `components/sections/Contact.tsx` with a `fetch()` to your endpoint.
