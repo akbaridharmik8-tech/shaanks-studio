@@ -3,45 +3,55 @@
 import { ArrowUpRightIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import { useEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
-import { motion, useScroll } from "motion/react";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { site } from "@/lib/site";
 
 const NAV = [
-  ["work", "Work"],
-  ["studio", "Studio"],
-  ["services", "Services"],
-  ["process", "Process"],
-  ["faq", "FAQ"],
+  ["studio", "Studio"], ["work", "Work"], ["services", "Services"],
+  ["motion", "3D showcase"], ["process", "Process"], ["faq", "FAQ"],
 ] as const;
 
+function Clock() {
+  const [time, setTime] = useState("--:--:--");
+  useEffect(() => {
+    const format = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit",
+    });
+    const update = () => setTime(format.format(new Date()));
+    update();
+    const timer = window.setInterval(update, 1000);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <div className="studio-time">
+      <span className="label">{site.city}, IN</span>
+      <time>{time.split("").map((digit, i) => <span key={i + digit}>{digit}</span>)}</time>
+    </div>
+  );
+}
+
 export default function Header() {
-  const [current, setCurrent] = useState("");
-  const [compact, setCompact] = useState(false);
+  const [mode, setMode] = useState("top");
   const menu = useRef<HTMLDialogElement>(null);
   const lenis = useLenis();
-  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
-    const sections = [...NAV.map(([id]) => id), "contact"].map(id => document.getElementById(id));
-    let frame = 0;
+    let previous = 0;
     function check() {
-      frame = 0;
-      setCompact(window.scrollY > 36);
-      const active = sections.filter(s => s && s.getBoundingClientRect().top < window.innerHeight * .4).pop();
-      setCurrent(active?.id ?? "");
+      const y = window.scrollY;
+      if (y < 40) setMode("top");
+      else if (Math.abs(y - previous) > 3) setMode(y < previous ? "compact" : "away");
+      else return;
+      previous = y;
     }
-    const queue = () => { frame ||= requestAnimationFrame(check); };
-    check();
-    window.addEventListener("scroll", queue, { passive: true });
-    const resize = () => {
+    function resize() {
       if (window.innerWidth >= 860) menu.current?.close();
-      queue();
-    };
+    }
+    check();
+    window.addEventListener("scroll", check, { passive: true });
     window.addEventListener("resize", resize);
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", queue);
+      window.removeEventListener("scroll", check);
       window.removeEventListener("resize", resize);
     };
   }, []);
@@ -51,32 +61,37 @@ export default function Header() {
     lenis?.start();
   }
 
-  const links = NAV.map(([id, label]) => (
-    <a key={id} href={`#${id}`} aria-current={current === id ? "location" : undefined} onClick={closeMenu}>{label}</a>
-  ));
-
   return (
-    <header className={`masthead ${compact ? "compact" : ""}`}>
-      <div className="container-x mast-inner">
-        <a href="#top" aria-label={`${site.brand} Studio home`}><Wordmark /></a>
-        <nav aria-label="Primary" className="mast-links">{links}</nav>
-        <div className="flex items-center gap-3">
-          <a href="#contact" className="project-link">Start a project <ArrowUpRightIcon size={17} aria-hidden /></a>
+    <>
+      <header className={`masthead ${mode}`}>
+        <div className="container-x mast-inner">
+          <a href="#top" aria-label={`${site.brand} Studio home`}><Wordmark /></a>
+          <nav aria-label="Primary" className="mast-links">
+            {NAV.slice(0, 3).map(([id, label]) => (
+              <a key={id} href={`#${id}`}><span><i data-next={label}>{label}</i></span></a>
+            ))}
+            <a href="#contact" className="project-link"><span><i data-next="Get in touch">Get in touch</i></span><ArrowUpRightIcon aria-hidden /></a>
+          </nav>
+          <Clock />
           <button type="button" className="menu-trigger" aria-haspopup="dialog" aria-label="Open menu" onClick={() => {
             menu.current?.showModal();
             lenis?.stop();
           }}><span /><span /></button>
+          <a href="#contact" className="mobile-contact">Get in touch</a>
         </div>
-      </div>
-      <motion.div className="reading-line" style={{ scaleX: scrollYProgress }} />
+      </header>
       <dialog ref={menu} className="mobile-panel" aria-label="Menu" onClose={() => lenis?.start()} data-lenis-prevent>
         <div className="flex items-center justify-between">
           <a href="#top" aria-label="Home" onClick={closeMenu}><Wordmark /></a>
           <button type="button" className="circle-button" aria-label="Close menu" onClick={closeMenu}><XIcon size={22} /></button>
         </div>
-        <nav aria-label="Mobile">{links}</nav>
-        <a href="#contact" onClick={closeMenu} className="btn btn-primary">Start a project <ArrowUpRightIcon size={18} aria-hidden /></a>
+        <nav aria-label="Mobile">
+          {NAV.map(([id, label], i) => (
+            <a key={id} href={`#${id}`} style={{ animationDelay: i * .055 + "s" }} onClick={closeMenu}>{label}</a>
+          ))}
+        </nav>
+        <a href="#contact" onClick={closeMenu} className="btn btn-primary">Get in touch <ArrowUpRightIcon size={18} aria-hidden /></a>
       </dialog>
-    </header>
+    </>
   );
 }

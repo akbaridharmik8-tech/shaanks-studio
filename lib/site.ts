@@ -3,15 +3,15 @@
 import { images } from "./images";
 
 export const site = {
-  brand: "Verdane",
+  brand: "Shaanks",
   descriptor: "Jewellery Marketing Studio",
   tagline: "We make jewellery impossible to scroll past.",
-  // Your live domain, e.g. "https://verdane.studio". Used for share previews; leave "" until you have one.
+  // Your live domain, e.g. "https://shaanks.studio". Used for share previews; leave "" until you have one.
   url: "",
   // International format, digits only (e.g. 919876543210).
   whatsapp: "910000000000",
   phone: "+91 00000 00000",
-  email: "hello@verdane.example",
+  email: "hello@shaanks.example",
   city: "Mumbai",
   address: ["Studio 4, Heritage Arcade", "Zaveri Bazaar, Mumbai 400002"],
   since: 2016,
@@ -54,12 +54,12 @@ export type Work = {
 
 // This order is shared by the gallery and the work viewer.
 export const works: Work[] = [
-  { slug: "solitaire", title: "The Solitaire Edit", client: "Placeholder Jewellers", service: "Product photography", year: 2026, result: "+38% add to cart on product pages", media: { type: "image", src: images.portfolio[0].src }, alt: images.portfolio[0].alt, credit: "The Glorious Studio / Pexels" },
-  { slug: "nisha", title: "Nisha Bridal Reels", client: "Placeholder Bridal House", service: "Reels & short film", year: 2025, result: "4.6x ROAS on Meta ads", media: { type: "image", src: images.portfolio[1].src }, alt: images.portfolio[1].alt, credit: "Pexels" },
-  { slug: "rose-gold", title: "Rose Gold Edit", client: "Placeholder Atelier", service: "Ecommerce shoot", year: 2026, result: "120 pieces shot in 3 days", media: { type: "image", src: images.portfolio[2].src }, alt: images.portfolio[2].alt, credit: "Pexels" },
-  { slug: "golden-hour", title: "Golden Hour Campaign", client: "Placeholder Fine Jewels", service: "Campaign & social", year: 2026, result: "2.1M organic reach in 3 weeks", media: { type: "image", src: images.portfolio[3].src }, alt: images.portfolio[3].alt, credit: "cottonbro studio / Pexels" },
-  { slug: "kundan", title: "Kundan Heritage Story", client: "Placeholder Heritage Jewellers", service: "Product photography", year: 2025, result: "+64% saves on Instagram", media: { type: "image", src: images.portfolio[4].src }, alt: images.portfolio[4].alt, credit: "Pexels" },
-  { slug: "bangles", title: "Festive Bangles Edit", client: "Placeholder Heritage Jewellers", service: "Campaign & social", year: 2025, result: "+52% festive season enquiries", media: { type: "image", src: images.portfolio[5].src }, alt: images.portfolio[5].alt, credit: "Pexels" },
+  { slug: "solitaire", title: "The Solitaire Edit", client: "Placeholder Jewellers", service: "Product photography", year: 2026, result: "+38% add to cart on product pages", media: { type: "image", src: images.portfolio[0].src }, alt: images.portfolio[0].alt, credit: "Pexels" },
+  { slug: "crimson", title: "Crimson in Motion", client: "Placeholder Bridal House", service: "Reels & short film", year: 2025, result: "4.6x ROAS on Meta ads", media: { type: "image", src: images.portfolio[1].src }, alt: images.portfolio[1].alt, credit: "Pexels" },
+  { slug: "butterfly", title: "The Butterfly Ring", client: "Placeholder Atelier", service: "Ecommerce shoot", year: 2026, result: "120 pieces shot in 3 days", media: { type: "image", src: images.portfolio[2].src }, alt: images.portfolio[2].alt, credit: "Pexels" },
+  { slug: "golden-hour", title: "Golden Hour Campaign", client: "Placeholder Fine Jewels", service: "Campaign & social", year: 2026, result: "2.1M organic reach in 3 weeks", media: { type: "image", src: images.portfolio[3].src }, alt: images.portfolio[3].alt, credit: "Pexels" },
+  { slug: "heritage", title: "Heritage in Gold", client: "Placeholder Heritage Jewellers", service: "Product photography", year: 2025, result: "+64% saves on Instagram", media: { type: "image", src: images.portfolio[4].src }, alt: images.portfolio[4].alt, credit: "Pexels" },
+  { slug: "light", title: "A Sliver of Light", client: "Placeholder Heritage Jewellers", service: "Campaign & social", year: 2025, result: "+52% festive season enquiries", media: { type: "image", src: images.portfolio[5].src }, alt: images.portfolio[5].alt, credit: "Pexels" },
   { slug: "diamond-line", title: "Diamond Line Online Store", client: "Placeholder Atelier", service: "Ecommerce shoot", year: 2025, result: "180 SKUs shot in 4 days", media: { type: "image", src: images.portfolio[6].src }, alt: images.portfolio[6].alt, credit: "Pexels" },
   { slug: "pearl", title: "Pearl Season", client: "Placeholder Gems", service: "Performance ads", year: 2024, result: "CPA cut from ₹2,400 to ₹890", media: { type: "image", src: images.portfolio[7].src }, alt: images.portfolio[7].alt, credit: "Pexels" },
 ];
@@ -93,9 +93,9 @@ export const services: {
     points: ["Macro on white", "On model & lifestyle", "Hand retouching"],
     result: "+38% add to cart on product pages",
     shots: [
-      { ...images.services.photography[0], label: "Solitaire · macro" },
-      { ...images.services.photography[1], label: "Pear diamond" },
-      { ...images.services.photography[2], label: "Two tone band" },
+      { ...images.services.photography[0], label: "Diamond necklace" },
+      { ...images.services.photography[1], label: "Solitaire" },
+      { ...images.services.photography[2], label: "Gold band" },
     ],
   },
   {
@@ -138,8 +138,8 @@ export const services: {
     points: ["Meta & Google ads", "Festive & wedding campaigns", "Weekly ROAS reports"],
     result: "4.6x return on ad spend",
     shots: [
-      { ...images.services.ads[0], label: "Rose Gold Cuff" },
-      { ...images.services.ads[1], label: "Festive Bangles" },
+      { ...images.services.ads[0], label: "Emerald Rings" },
+      { ...images.services.ads[1], label: "Rose Gold Set" },
     ],
   },
   {
@@ -150,7 +150,7 @@ export const services: {
     points: ["Shopify & Next.js", "Product pages that convert", "Speed & SEO"],
     result: "1.8x conversion after redesign",
     shots: [
-      { ...images.services.website[0], label: "Heritage Necklace" },
+      { ...images.services.website[0], label: "Pearl Choker" },
       { ...images.services.website[1] },
     ],
   },

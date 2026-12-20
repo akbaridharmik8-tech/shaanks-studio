@@ -1,6 +1,6 @@
-# Verdane Studio
+# Shaanks Studio
 
-A React 19 and Next.js 16 portfolio for a jewellery marketing studio, built with the App Router, TypeScript, Tailwind CSS, Motion, Lenis and Phosphor icons. Instrument Serif and Manrope are bundled locally.
+A React 19 and Next.js 16 portfolio for a jewellery marketing studio, built with the App Router, TypeScript, Tailwind CSS, Motion, Lenis and Phosphor icons. Inter Tight, Newsreader Italic and Fragment Mono are bundled locally.
 
 ## Run locally
 
@@ -15,11 +15,11 @@ Open http://localhost:3000. For a production build, run `npm run lint`, `npm run
 
 ## Motion and media
 
-- Scroll, drag horizontally or focus the ring and press the arrow keys. Home and End select the first and last angles. The two round buttons change the design.
+- Scroll, drag horizontally or focus the ring and press the arrow keys. Home and End select the first and last angles. The two arrow buttons change the design.
 - The three rings use pre-rendered, ray-traced 3D views. The browser draws one angle at a time on a transparent canvas. The initial high resolution still remains readable before JavaScript or while the first frames load.
 - To replace a ring, update the corresponding folder under `public/images/hero/` and its entry in `components/sections/hero/Turntable.tsx`. Each folder has a square `poster.webp` plus 96 views in 12 transparent WebP sheets, numbered 0 through 11. Each sheet has four square tiles across and two down, in row order.
-- The ivory silk backdrop is generated artwork. The 18 second showreel in `public/verdane.mp4` uses the sample photos, original ring renders and an instrumental score. It loads when a visitor selects Play. Replace the MP4 when changing the portfolio.
-- The work gallery follows vertical scroll. Use the arrows or swipe to change selections and open a project for the full-screen viewer. The Services accordion, Process timeline, testimonials, FAQ and WhatsApp form follow it.
+- The silk backdrop in the video is generated artwork. The 18 second showreel in `public/shaanks.mp4` uses the sample photos, original ring renders and an instrumental score. It loads when a visitor selects Play. Replace the MP4 when changing the portfolio.
+- Use the hero arrows or swipe to switch photos. Scroll through the featured shoots or select View all 8 projects to enter the full-screen gallery. Swipe or use arrow keys inside the viewer. The photo wall leads into the 3D ring stage. The Services accordion, Process timeline, testimonials, FAQ and WhatsApp form follow it.
 
 ## Make it yours
 
@@ -43,7 +43,8 @@ Portfolio and services photos are in **`public/images/`**, and **`lib/images.ts`
 
 | File | Where it shows |
 |---|---|
-| `public/images/portfolio/01.webp` … `08.webp` | Scrolling gallery and full-screen viewer |
+| `public/images/hero/brilliance.webp`, `profile.webp` and `butterfly.webp` | Hero slideshow, including the images shared with projects 04 and 03 |
+| `public/images/portfolio/01.webp`, `02.webp`, `05.webp` through `08.webp` | Other projects in the gallery and viewer |
 | `public/images/services/photography-1…3.webp` | Jewellery photography stop |
 | `public/images/services/reels-1…3.webp` | Reels gallery |
 | `public/images/services/social-1…9.webp` | Social media stop (the phone feed) |
@@ -56,7 +57,7 @@ Portfolio and services photos are in **`public/images/`**, and **`lib/images.ts`
 - About 1600–2000px on the long side is plenty. For reels, set `media: { type: "video", … }` on that work item in `lib/site.ts`.
 - Titles, clients and results for the 8 portfolio items are in `lib/site.ts` → `works`. Once a photo is yours, delete that item's `credit` line.
 
-The current photos are free-licence placeholders from [Pexels](https://www.pexels.com/license/). **Replace them before launch**, because a portfolio has to show *your* work. If a photo ever fails to load, a calm placeholder is shown instead of a broken image.
+The photos come from [Pexels](https://www.pexels.com/license/). See the [source list](docs/photography.md). **Replace them before launch**, because a portfolio has to show *your* work. If a photo ever fails to load, a calm placeholder is shown instead of a broken image.
 
 `scripts/fetch-work.mjs` can download Pexels photos as WebP into `public/images/new/` (run it with `NODE_USE_ENV_PROXY=1` behind a proxy). Copy the result over the slot you want.
 
@@ -67,17 +68,11 @@ The current photos are free-licence placeholders from [Pexels](https://www.pexel
 - Fill in `site.social` (empty links are hidden) and `site.url`.
 - Replace the placeholder photos with your own work.
 
-### Colours, fonts, spacing
-The palette is **ivory, champagne and black, matched to Pantone**.
-- **Tokens:** at the top of `app/globals.css`.
-- **Pantone codes:** the same values live in `lib/brand.ts`.
-- **`/brand` page:** shows each colour with its Pantone code, HEX, RGB, role and contrast. It's linked as "Brand colours" in the footer.
-- **`DESIGN.md`:** explains the colour theory, type scale and motion rules.
-
-Keep all three in sync when changing a colour. Design work follows the `landing-page-design` skill in `.claude/skills`, with the brand exceptions listed in `CLAUDE.md`.
+### Colours, fonts and spacing
+`DESIGN.md` covers typography, page layout, motion and photography. Update global tokens in `app/globals.css` and the landing page styling in `app/motion.css`. Print palette references are listed in `lib/brand.ts` and on `/brand`.
 
 ### Regenerating the share image
-`app/opengraph-image.jpg` is a screenshot of the internal page `/studio/og`, which shows the hero solitaire. After changing the brand name, headline or ring artwork, open that page at 1200×630 and save a new screenshot as `app/opengraph-image.jpg`.
+`app/opengraph-image.jpg` is a screenshot of the internal page `/studio/og`, which shows the diamond necklace. After changing the brand name, headline or hero photograph, open that page at 1200×630 and save a new screenshot as `app/opengraph-image.jpg`.
 
 ## Accessibility
 - The ring supports keyboard rotation and each project has a labelled button.

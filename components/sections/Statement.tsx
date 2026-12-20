@@ -1,51 +1,49 @@
 "use client";
 
-import { cubicBezier, motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
+import { ArrowDownRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { useMedia } from "../ui/useMedia";
-import { SectionLabel } from "@/components/ui/Reveal";
+import { Glint } from "../ui/Wordmark";
+import WorkImage from "../ui/WorkImage";
+import { images } from "@/lib/images";
+import { site } from "@/lib/site";
 
-const TEXT =
-  "A diamond catches the light with the slightest turn. At our Mumbai studio, we photograph and film jewellery so you can see that moment on screen.";
-const ACCENT = new Set(["light", "moment"]);
+const first = `At ${site.brand} Studio, we photograph and film jewellery in Mumbai. We follow the light across each stone, from the first close-up to`.split(" ");
+const ending = "the final campaign.".split(" ");
+const subjects = ["Diamonds", "Gold", "Fine jewellery", "Pearls", "Bridal", "Gemstones", "High jewellery"];
 
-// Each word lights up from ~30% to full as it crosses the trigger line, on the base curve.
-const EASE = cubicBezier(0.22, 1, 0.36, 1);
-
-function Word({ word, i, total, progress }: { word: string; i: number; total: number; progress: MotionValue<number> }) {
-  const start = i / total;
-  const opacity = useTransform(progress, [start, start + 2 / total], [0.3, 1], { ease: EASE });
-  const bare = word.replace(/[^a-z]/gi, "").toLowerCase();
-  return (
-    <motion.span style={{ opacity }} className={ACCENT.has(bare) ? "text-[var(--metal)] italic" : undefined}>
-      {word}{" "}
-    </motion.span>
-  );
+function Word({ word, i, progress }: { word: string; i: number; progress: MotionValue<number> }) {
+  const size = first.length + ending.length;
+  const opacity = useTransform(progress, [i / (size + 2), (i + 3) / (size + 2)], [.23, 1]);
+  return <motion.span style={{ opacity }}>{word}</motion.span>;
 }
 
 export default function Statement() {
   const ref = useRef<HTMLParagraphElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.45"] });
-  const words = TEXT.split(" ");
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 92%", "end 56%"] });
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
-  const turn = useTransform(scrollYProgress, [0, 1], [-28, 32]);
-  const y = useTransform(scrollYProgress, [0, 1], [74, -68]);
+  const portrait = images.services.reels[1];
   return (
-    <section id="studio" className="section story relative overflow-clip border-t border-line-light">
-      <motion.img alt="" src="/images/hero/facet-52.webp" loading="lazy" style={reduced ? {} : { y, rotate: turn }} className="studio-gem" />
-      <div className="container-x relative flex flex-col items-center text-center">
-        <SectionLabel no="01">The studio</SectionLabel>
-        <p ref={ref} className="display display-lg mt-10 max-w-[18em] leading-[1.08]">
-          {reduced
-            ? words.map((w, i) => {
-                const bare = w.replace(/[^a-z]/gi, "").toLowerCase();
-                return (
-                  <span key={i} className={ACCENT.has(bare) ? "text-[var(--metal)] italic" : undefined}>
-                    {w}{" "}
-                  </span>
-                );
-              })
-            : words.map((w, i) => <Word key={i} word={w} i={i} total={words.length} progress={scrollYProgress} />)}
+    <section id="studio" className="container-x intro">
+      <div className="studio-strip" aria-hidden>
+        <div>{[0, 1].map(copy => (
+          <div key={copy}>{subjects.map(subject => <span key={subject}><Glint />{subject}</span>)}</div>
+        ))}</div>
+      </div>
+      <div className="statement">
+        <div className="studio-line">
+          <a href="#work" className="label">The studio <ArrowDownRightIcon /></a>
+          <div className="studio-inset">
+            <span>Our team handles lighting, retouching, film and digital production.</span>
+            <div><WorkImage {...portrait} sizes="12vw" /></div>
+          </div>
+        </div>
+        <p ref={ref} className="display">
+          {reduced ? <>{first.join(" ")} <em>{ending.join(" ")}</em></> : <>
+            {first.map((w, i) => <span key={i}><Word word={w} i={i} progress={scrollYProgress} />{" "}</span>)}
+            <em>{ending.map((w, i) => <span key={i}><Word word={w} i={i + first.length} progress={scrollYProgress} />{" "}</span>)}</em>
+          </>}
         </p>
       </div>
     </section>

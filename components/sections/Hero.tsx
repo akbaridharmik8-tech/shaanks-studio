@@ -2,112 +2,94 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowDownIcon, ArrowDownRightIcon, ArrowLeftIcon, ArrowRightIcon, ArrowsClockwiseIcon, PlayIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowBendDownRightIcon, ArrowLeftIcon, ArrowRightIcon, PlayIcon } from "@phosphor-icons/react/dist/ssr";
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { useMedia } from "../ui/useMedia";
 import { EASE_LUXE } from "../ui/Reveal";
-import { Glint } from "../ui/Wordmark";
-import Turntable, { pieces } from "./hero/Turntable";
+import { site } from "@/lib/site";
+import { images } from "@/lib/images";
 import Showreel from "./hero/Showreel";
 
-const facets = [
-  { image: 31, travel: -155, spin: 65 },
-  { image: 15, travel: -245, spin: -105 },
-  { image: 23, travel: 145, spin: 78 },
+const disciplines = [
+  { title: "Production", items: [["Photography", "service-01"], ["Campaign films", "service-02"], ["3D showcase", "motion"]] },
+  { title: "Digital", items: [["Social media", "service-03"], ["Performance ads", "service-04"], ["Ecommerce", "service-05"]] },
 ];
 
 export default function Hero() {
   const section = useRef<HTMLElement>(null);
   const reduced = useMedia("(prefers-reduced-motion: reduce)", true);
-  const [piece, setPiece] = useState(0);
+  const [slide, setSlide] = useState(0);
   const [reel, setReel] = useState(false);
   const { scrollYProgress: progress } = useScroll({ target: section, offset: ["start start", "end start"] });
-  const rotation = useTransform(progress, [0, .34, .78], [0, 39, 77]);
-  const scale = useTransform(progress, [0, .3, .85], [1, .93, 1.25]);
-  const copyY = useTransform(progress, [0, .55], [0, -58]);
-  const opacity = useTransform(progress, [0, .22], [1, 0]);
+  const scale = useTransform(progress, [0, 1], [1.035, 1.24]);
+  const y = useTransform(progress, [0, 1], ["0%", "28%"]);
+  const opacity = useTransform(progress, [0, .95], [1, .24]);
   const shift = useMotionValue(0);
-  const x = useSpring(shift, { stiffness: 65, damping: 18 });
-
-  const change = (delta: number) => setPiece(i => (i + delta + pieces.length) % pieces.length);
+  const x = useSpring(shift, { stiffness: 68, damping: 18 });
+  const light = useTransform(x, [-1, 1], ["92%", "0%"]);
+  const offset = useTransform(x, [-1, 1], ["-1.35%", "1.35%"]);
+  const start = useRef([0, 0]);
+  const change = (dir: number) => setSlide(i => (i + dir + images.hero.length) % images.hero.length);
+  const photo = images.hero[slide];
 
   return (
     <>
-      <section ref={section} id="top" className="hero" aria-label="Verdane Studio">
-        <div className="hero-stage"
-          onPointerMove={event => {
-            if (event.pointerType === "mouse" && !event.buttons && !reduced)
-              shift.set(18 * (event.clientX / window.innerWidth - .5));
-          }}
-          onPointerLeave={() => shift.set(0)}
-        >
-          <div className="absolute inset-0 -z-10"><Image className="hero-silk" src="/images/hero/silk.webp" alt="" fill unoptimized loading="eager" /></div>
-          <div className="hero-inner container-x">
-            <motion.div className="hero-copy" style={reduced ? {} : { y: copyY }}>
-              <div className="hero-kicker"><Glint /> Jewellery marketing studio</div>
-              <h1 className="display">
-                <span>Jewellery</span>{" "}
-                <span>in <em>motion.</em></span>
-              </h1>
-              <p>Photography, films and digital campaigns for fine jewellery brands.</p>
-              <div className="hero-actions">
-                <a className="btn btn-primary" href="#work">Explore work <ArrowDownRightIcon size={19} aria-hidden /></a>
-                <button type="button" className="watch" onClick={() => setReel(true)}>
-                  <span><PlayIcon weight="fill" size={14} aria-hidden /></span>Play showreel
-                </button>
-              </div>
+      <section ref={section} id="top" className="hero" aria-label={`${site.brand} Studio`}
+        onPointerMove={event => {
+          if (event.pointerType === "mouse" && !reduced) shift.set(1 - 2 * event.clientX / window.innerWidth);
+        }}
+        onPointerLeave={() => shift.set(0)}
+        onTouchStart={e => { start.current = [e.touches[0].clientX, e.touches[0].clientY]; }}
+        onTouchEnd={e => {
+          const dx = e.changedTouches[0].clientX - start.current[0];
+          const dy = e.changedTouches[0].clientY - start.current[1];
+          if (Math.abs(dx) > Math.max(55, Math.abs(dy) * 1.5)) change(dx < 0 ? 1 : -1);
+        }}
+      >
+        <motion.div className="hero-plates" style={reduced ? {} : { scale, x: offset, y, opacity }}>
+          <AnimatePresence initial={false}>
+            <motion.div className={`hero-photo photo-${slide}`} key={slide}
+              initial={{ clipPath: "inset(100% 0 0)", scale: 1.18 }}
+              animate={{ clipPath: "inset(0% 0 0)", scale: 1 }}
+              exit={{ scale: .99, opacity: 0 }}
+              transition={{ duration: reduced ? 0 : 1.05, ease: EASE_LUXE }}>
+              <Image alt={photo.alt} src={photo.src} fill unoptimized loading="eager" fetchPriority="high" draggable={false} />
             </motion.div>
-            <div className="jewel-stage">
-              <div className="ring-shadow" />
-              {facets.map((facet, i) => (
-                <Facet key={facet.image} {...facet} index={i} progress={progress} reduced={reduced} />
-              ))}
-              <motion.div className="jewel-position" style={reduced ? {} : { scale, x }}>
-                <AnimatePresence initial={false} mode="popLayout">
-                  <motion.div className="jewel-enter" key={piece}
-                    initial={{ opacity: 0, rotate: -16, scale: .78 }}
-                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                    exit={{ opacity: 0, rotate: 14, scale: .87 }}
-                    transition={{ duration: .65, ease: EASE_LUXE }}
-                  >
-                    <Turntable piece={pieces[piece]} rotation={rotation} reduced={reduced} />
-                  </motion.div>
-                </AnimatePresence>
-              </motion.div>
-              <motion.div className="rotate-hint" style={{ opacity: reduced ? 1 : opacity }}>
-                <ArrowsClockwiseIcon size={20} aria-hidden />Drag to rotate
-              </motion.div>
-            </div>
-            <div className="hero-foot">
-              <a className="scroll-link" href="#work"><ArrowDownIcon size={21} weight="light" aria-hidden /> Scroll to explore</a>
-              <div className="piece-controls" role="group" aria-label="Ring designs">
-                <span aria-live="polite" className="sr-only">{pieces[piece].label}</span>
-                <span className="piece-count">0{piece + 1}
-                  <span><i style={{ transform: `translateX(${piece * 100}%)` }} /></span>
-                  <span>0{pieces.length}</span>
-                </span>
-                <button type="button" className="circle-button" aria-label="Previous ring" onClick={() => change(-1)}><ArrowLeftIcon size={20} /></button>
-                <button type="button" className="circle-button" aria-label="Next ring" onClick={() => change(1)}><ArrowRightIcon size={20} /></button>
+          </AnimatePresence>
+          {!reduced && <motion.div className="light-leak" style={{ left: light }} />}
+        </motion.div>
+        <div className="frame-ticks" aria-hidden>{Array.from({ length: 6 }, (_, i) => <span key={i}>[ ]</span>)}</div>
+        <div className="hero-info">
+          <div>
+            <p className="label">{site.descriptor}</p>
+            <h1 className="display">
+              <span><b>Photography, films</b></span>{" "}
+              <span><b>&amp; digital campaigns</b></span>{" "}
+              <span><b><em>for fine jewellery.</em></b></span>
+            </h1>
+          </div>
+          <div className="hero-directory">
+            <a href="#services">Services <ArrowBendDownRightIcon aria-hidden /></a>
+            {disciplines.map(group => (
+              <div key={group.title}>
+                <h2>{group.title}</h2>
+                {group.items.map(([title, id]) => <a key={id} href={"#" + id}>{title}</a>)}
               </div>
-            </div>
+            ))}
+          </div>
+        </div>
+        <div className="hero-foot">
+          <button type="button" className="watch" aria-label="Play showreel" onClick={() => setReel(true)}>
+            <span>Play showreel <PlayIcon weight="fill" aria-hidden /></span><span>00:18</span>
+          </button>
+          <div className="slide-controls" role="group" aria-label="Featured photographs">
+            <span className="label" aria-live="polite">0{slide + 1} / 0{images.hero.length}</span>
+            <button type="button" aria-label="Previous photograph" onClick={() => change(-1)}><ArrowLeftIcon /></button>
+            <button type="button" aria-label="Next photograph" onClick={() => change(1)}><ArrowRightIcon /></button>
           </div>
         </div>
       </section>
       {reel && <Showreel close={() => setReel(false)} />}
     </>
-  );
-}
-
-function Facet({ image, travel, spin, index, progress, reduced }: typeof facets[number] & {
-  index: number;
-  progress: import("motion/react").MotionValue<number>;
-  reduced: boolean;
-}) {
-  const y = useTransform(progress, [0, .7], [0, travel]);
-  const rotate = useTransform(progress, [0, .7], [0, spin]);
-  return (
-    <motion.div className={`facet facet-${index}`} style={reduced ? {} : { rotate, y }} aria-hidden>
-      <Image alt="" src={`/images/hero/facet-${image}.webp`} fill unoptimized draggable={false} />
-    </motion.div>
   );
 }

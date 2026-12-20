@@ -3,10 +3,7 @@ import { site } from "@/lib/site";
 export function Wordmark() {
   return (
     <span className="wordmark">
-      <svg viewBox="0 0 48 46" width="40" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
-        <path d="M2 13 13 3h22l11 10-22 30zM2 13h44M13 3l11 40L35 3M16 13l8-10 8 10" strokeLinejoin="round" />
-      </svg>
-      <span>{site.brand}</span>
+      <span>{site.brand}</span> <span>Studio</span>
     </span>
   );
 }

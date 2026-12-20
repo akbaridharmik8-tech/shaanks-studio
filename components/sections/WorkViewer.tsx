@@ -149,7 +149,7 @@ export default function WorkViewer({ index, onIndex, onClose }: { index: number 
                     i === index ? "opacity-100 ring-2 ring-champagne" : "opacity-50 hover:opacity-90"
                   }`}
                 >
-                  <Image src={workStill(w)} alt="" fill sizes="56px" className="object-cover" />
+                  <Image src={workStill(w)} alt="" fill unoptimized sizes="56px" className="object-cover" />
                 </button>
               ))}
             </div>

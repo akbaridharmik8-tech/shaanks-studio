@@ -6,17 +6,20 @@ import "./globals.css";
 import "./motion.css";
 
 const display = localFont({
-  src: [
-    { path: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2", style: "normal", weight: "400" },
-    { path: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2", style: "italic", weight: "400" },
-  ],
-  variable: "--font-instrument",
+  src: "../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2",
+  style: "italic",
+  weight: "200 800",
+  variable: "--font-newsreader",
   adjustFontFallback: "Times New Roman",
 });
 const sans = localFont({
-  src: "../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
-  weight: "200 800",
-  variable: "--font-manrope",
+  src: "../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--font-inter-tight",
+});
+const mono = localFont({
+  src: "../node_modules/@fontsource/fragment-mono/files/fragment-mono-latin-400-normal.woff2",
+  variable: "--font-fragment",
 });
 
 const canonicalOrigin = site.url || process.env.SITE_URL ||
@@ -34,12 +37,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#f2f0eb" };
+export const viewport: Viewport = { themeColor: "#110c09" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
-      <body className="paper">
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+      <body>
         <a
           href="#main"
           className="sr-only z-[100] rounded-full bg-champagne px-4 py-2 text-sm font-semibold text-onyx focus:not-sr-only focus:fixed focus:top-3 focus:left-3"

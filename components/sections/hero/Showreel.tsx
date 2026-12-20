@@ -16,13 +16,13 @@ export default function Showreel({ close }: { close: () => void }) {
   return (
     <dialog className="cinema" ref={ref} onCancel={close} onClick={e => {
       if (e.target === ref.current) close();
-    }} aria-label="Verdane Studio showreel" data-lenis-prevent>
+    }} aria-label="Shaanks Studio showreel" data-lenis-prevent>
       <div className="mx-auto w-full max-w-6xl">
         <div className="mb-4 flex items-center justify-between">
           <span className="label">Studio showreel</span>
           <button className="circle-button" onClick={close} aria-label="Close showreel"><XIcon size={20} /></button>
         </div>
-        <video className="max-h-[75svh] w-full" controls playsInline autoPlay src="/verdane.mp4"
+        <video className="max-h-[75svh] w-full" controls playsInline autoPlay src="/shaanks.mp4"
           aria-label="Gold and emerald rings turning in the light, studio close-ups and bridal portraits set to instrumental music" />
       </div>
     </dialog>

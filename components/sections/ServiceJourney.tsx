@@ -43,14 +43,33 @@ export default function ServiceJourney() {
   const y = useTransform(scrollYProgress, [0, 1], [75, -75]);
 
   useEffect(() => {
+    let frame = 0;
     function openHash() {
       const index = services.findIndex(s => window.location.hash === "#service-" + s.no);
-      if (index >= 0) { setActive(index); setExpanded(true); }
+      if (index < 0) return;
+      setActive(index);
+      setExpanded(true);
+      // Wait for the previous panel to collapse before measuring the new one.
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const target = document.getElementById("service-" + services[index].no);
+        if (!target) return;
+        scrollToY(lenis, window.scrollY + target.getBoundingClientRect().top - 105, 1.1);
+      });
+    }
+    function repeatLink(event: MouseEvent) {
+      const link = event.target instanceof Element && event.target.closest("a");
+      if (link && link.hash === location.hash && link.hash.startsWith("#service-")) openHash();
     }
     openHash();
     window.addEventListener("hashchange", openHash);
-    return () => window.removeEventListener("hashchange", openHash);
-  }, []);
+    window.addEventListener("click", repeatLink);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", openHash);
+      window.removeEventListener("click", repeatLink);
+    };
+  }, [lenis]);
 
   return (
     <section ref={ref} id="services" className="section border-t border-line-light">
@@ -92,7 +111,7 @@ export default function ServiceJourney() {
                       <ul className="my-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                         {s.points.map(point => <li key={point}>{point}</li>)}
                       </ul>
-                      <p className="flex flex-wrap items-center gap-3 text-sm font-semibold">{s.result} <SampleTag /></p>
+                      <p className="flex flex-wrap items-center gap-3 text-sm font-semibold">{s.result} <SampleTag dark /></p>
                       {mobile && <Gallery service={service} />}
                     </motion.div>
                   )}

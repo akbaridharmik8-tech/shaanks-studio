@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: `Brand colours | ${site.brand} Studio`,
-  description: "The Verdane Studio palette: Pantone references, screen values, roles and contrast.",
+  description: "The Shaanks Studio palette: Pantone references, screen values, roles and contrast.",
   robots: { index: false, follow: true },
 };
 
@@ -127,16 +127,16 @@ export default function Brand() {
           <h2 id="type" className="text-xl font-semibold">Typefaces</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             <div className="rounded-2xl bg-onyx p-6 text-ivory">
-              <p className="text-xs font-semibold tracking-[0.16em] text-champagne uppercase">Display · Instrument Serif</p>
-              <p className="display mt-4 text-6xl">
+              <p className="text-xs font-semibold tracking-[0.16em] text-champagne uppercase">Inter Tight · Newsreader Italic</p>
+              <p className="display mt-4 text-4xl sm:text-6xl">
                 We shoot jewellery that <em className="text-champagne">sells.</em>
               </p>
-              <p className="mt-4 text-sm text-greige">Headlines, large numbers and quotes. One italic accent word per headline, in champagne.</p>
+              <p className="mt-4 text-sm text-greige">Headings and quotes use Inter Tight with an italic phrase set in Newsreader.</p>
             </div>
             <div className="rounded-2xl border border-line-light p-6">
-              <p className="text-xs font-semibold tracking-[0.16em] text-taupe uppercase">Text · Manrope</p>
+              <p className="text-xs font-semibold tracking-[0.16em] text-taupe uppercase">Inter Tight · Fragment Mono</p>
               <p className="mt-4 text-2xl font-semibold">Product photography, reels and ads for jewellery brands.</p>
-              <p className="mt-4 text-base text-taupe">Body copy, buttons, labels and interface text, on the Tailwind type scale.</p>
+              <p className="mt-4 text-base text-taupe">Inter Tight sets body copy and buttons. Fragment Mono sets labels, time and counters.</p>
             </div>
           </div>
         </section>

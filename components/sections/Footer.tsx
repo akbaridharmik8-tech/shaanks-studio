@@ -1,85 +1,43 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { Wordmark } from "../ui/Wordmark";
 import { site } from "@/lib/site";
 
+const links = [
+  ["#studio", "Studio"], ["#work", "Work"], ["#motion", "3D showcase"],
+  ["#services", "Services"], ["#process", "Process"], ["#faq", "FAQ"],
+];
+
 export default function Footer() {
-  const year = new Date().getFullYear();
+  const socials = Object.entries(site.social).filter(([, url]) => url);
   return (
-    <footer data-header="light" className="relative overflow-hidden border-t border-line-light pt-20 pb-8 text-taupe">
-      <div className="container-x">
-        <div className="grid gap-10 text-sm sm:grid-cols-2 md:grid-cols-12">
-          <div className="max-w-xs text-ink md:col-span-4">
-            <a href="#top"><Wordmark /></a>
-            <p className="mt-4">{site.tagline}</p>
-          </div>
-          <nav aria-label="Footer" className="md:col-span-2 md:col-start-7">
-            <p className="label text-ink">Studio</p>
-            <ul className="mt-4 space-y-2">
-              {[
-                ["#work", "Work"],
-                ["#services", "Services"],
-                ["#process", "Process"],
-              ].map(([href, l]) => (
-                <li key={href}>
-                  <a href={href} className="hover:text-ink">
-                    {l}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          {/* Only social profiles that are filled in are shown, so there are no dead links */}
-          {Object.values(site.social).some(Boolean) && (
-            <div className="md:col-span-2">
-              <p className="label text-ink">Follow</p>
-              <ul className="mt-4 space-y-2">
-                {Object.entries(site.social)
-                  .filter(([, href]) => href)
-                  .map(([k, href]) => (
-                    <li key={k}>
-                      <a href={href} className="capitalize hover:text-ink" target="_blank" rel="noopener">
-                        {k}
-                      </a>
-                    </li>
-                  ))}
-              </ul>
-            </div>
-          )}
-          <div className="md:col-span-2">
-            <p className="label text-ink">Say hello</p>
-            <ul className="mt-4 space-y-2">
-              <li>
-                <a href={`mailto:${site.email}`} className="break-all hover:text-ink">
-                  {site.email}
-                </a>
-              </li>
-              <li>{site.phone}</li>
-            </ul>
-          </div>
+    <footer className="studio-footer container-x">
+      <div className="footer-grid">
+        <nav aria-label="Footer">
+          <p className="label">Explore</p>
+          {links.map(([href, title]) => <a href={href} key={href}>{title}</a>)}
+        </nav>
+        <div className="footer-contact">
+          <p className="label">Contact</p>
+          <a href={`mailto:${site.email}`}>{site.email} <ArrowUpRightIcon aria-hidden /></a>
+          <p>{site.phone}</p>
+          {socials.map(([title, href]) => (
+            <a key={href} href={href} className="capitalize" target="_blank" rel="noopener">{title} <ArrowUpRightIcon aria-hidden /></a>
+          ))}
+        </div>
+        <div className="footer-stone" aria-hidden>
+          <Image src="/images/hero/facet-23.webp" alt="" fill unoptimized />
         </div>
       </div>
-
-      <p className="display pointer-events-none mt-16 text-center text-[24vw] leading-[0.8] text-[var(--metal)]/20 select-none" aria-hidden>
-        {site.brand}
-      </p>
-
-      <div className="container-x mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line-light pt-6 text-xs">
-        <p>
-          © {year} {site.brand} Studio. All rights reserved.
-        </p>
-        <nav aria-label="Legal" className="flex flex-wrap items-center gap-6">
-          <Link href="/privacy" className="hover:text-ink">
-            Privacy
-          </Link>
-          <Link href="/terms" className="hover:text-ink">
-            Terms
-          </Link>
-          <Link href="/brand" className="hover:text-ink">
-            Brand colours
-          </Link>
-          <a href="#top" className="hover:text-ink">
-            Back to top
-          </a>
+      <a className="footer-title" href="#top"><Wordmark /></a>
+      <div className="footer-base">
+        <p>© {new Date().getFullYear()} {site.brand} Studio</p>
+        <nav aria-label="Legal">
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+          <Link href="/brand">Brand colours</Link>
+          <a href="#top">Back to top ↑</a>
         </nav>
       </div>
     </footer>

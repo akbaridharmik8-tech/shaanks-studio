@@ -1,86 +1,90 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
-import { useLenis } from "lenis/react";
+import { useRef, useState } from "react";
+import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { ArrowBendDownRightIcon, ArrowUpRightIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { works, workStill } from "@/lib/site";
+import { images } from "@/lib/images";
 import { useMedia } from "../ui/useMedia";
-import { scrollToY } from "../ui/scrollTo";
 import WorkImage from "../ui/WorkImage";
 import WorkViewer from "./WorkViewer";
 
-const last = works.length - 1;
-
-function Print({ index, position, selected, open }: {
-  index: number; position: MotionValue<number>; selected: boolean; open: () => void;
-}) {
+function Project({ index, open }: { index: number; open: () => void }) {
   const work = works[index];
-  const distance = useTransform(position, current => {
-    const delta = index - current;
-    return delta - Math.round(delta / works.length) * works.length;
-  });
-  const x = useTransform(distance, d => `${d * 117}%`);
-  const rotateY = useTransform(distance, [-1.6, 0, 1.6], [-31, 0, 31]);
-  const z = useTransform(distance, d => -Math.min(Math.abs(d), 3) * 180);
-  const zIndex = useTransform(distance, d => 50 - Math.round(Math.abs(d) * 10));
-  const opacity = useTransform(distance, [-3, -1, 0, 1, 3], [0, .77, 1, .77, 0]);
+  const ref = useRef<HTMLButtonElement>(null);
+  const reduced = useMedia("(prefers-reduced-motion: reduce)");
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
+  const scale = useTransform(scrollYProgress, [0, .5, 1], [1.13, 1, 1.07]);
+  const clipPath = useTransform(scrollYProgress, [0, .32], ["inset(8% 5% 8% 5% round 6px)", "inset(0% 0% 0% 0% round 6px)"]);
   return (
-    <motion.button type="button" className="print" style={{ x, rotateY, z, zIndex, opacity }} tabIndex={selected ? 0 : -1}
-      aria-label={`Open ${work.title}`} onClick={open}>
-      <span className="absolute inset-0"><WorkImage src={workStill(work)} alt={work.alt} sizes="(max-width: 740px) 80vw, 43vw" /></span>
-      <span className="print-arrow"><ArrowUpRightIcon size={22} aria-hidden /></span>
-    </motion.button>
+    <button type="button" className="project" ref={ref} onClick={open} aria-label={`Open ${work.title}`}>
+      <motion.span className="project-photo" style={reduced ? {} : { clipPath }}>
+        <motion.span className="project-image" style={reduced ? {} : { y, scale }}>
+          <WorkImage src={workStill(work)} alt={work.alt} sizes="(max-width:740px) 94vw, 78vw" />
+        </motion.span>
+        <span className="project-link-label">View project <ArrowUpRightIcon /></span>
+      </motion.span>
+      <span className="project-caption">
+        <span><ArrowBendDownRightIcon />{work.title}</span>
+        <span>{work.service}</span>
+        <span>{work.year}</span>
+      </span>
+    </button>
+  );
+}
+
+// Each column sits on a shallow arc. Its speed depends on its distance from the centre.
+const photos = [...images.portfolio, ...Object.values(images.services).flat(), images.hero[0]];
+function Column({ n, progress, reduced }: { n: number; progress: MotionValue<number>; reduced: boolean }) {
+  const shift = n % 2 === 0 ? 13 : -10;
+  const y = useTransform(progress, [0, 1], [shift + "%", -shift + "%"]);
+  const rotateY = useTransform(progress, [0, .5, 1], [n * 14, n * 5, n * 22]);
+  return (
+    <motion.div className="sheet-column" style={reduced ? {} : { y, rotateY }}>
+      {[0, 1, 2, 3, 4].map(i => {
+        const photo = photos[((n + 4) * 5 + i) * 11 % photos.length];
+        return <div key={i}><WorkImage src={photo.src} alt="" sizes="(max-width: 740px) 28vw, 13vw" /></div>;
+      })}
+    </motion.div>
+  );
+}
+
+function Archive({ open }: { open: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useMedia("(prefers-reduced-motion: reduce)");
+  const { scrollYProgress: progress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const scale = useTransform(progress, [0, .48, .84], [.78, 1.02, 1.95]);
+  const rotateX = useTransform(progress, [0, .54, 1], [21, 0, -18]);
+  const shade = useTransform(progress, [.55, .88], [0, 1]);
+  return (
+    <div ref={ref} className="archive">
+      <div className="archive-stage">
+        <motion.div className="contact-sheet" aria-hidden style={reduced ? {} : { scale, rotateX }}>
+          {[-4,-3,-2,-1,0,1,2,3,4].map(n => <Column key={n} n={n} progress={progress} reduced={reduced} />)}
+        </motion.div>
+        <button className="btn btn-primary" type="button" onClick={open}>View all {works.length} projects <ArrowRightIcon /></button>
+        {!reduced && <motion.div className="archive-shade" style={{ opacity: shade }} />}
+      </div>
+    </div>
   );
 }
 
 export default function Atelier() {
-  const ref = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const lenis = useLenis();
-  const manual = useMedia("(prefers-reduced-motion: reduce), (max-height: 580px)");
-  const [active, setActive] = useState(0);
-  const startX = useRef(0);
   const [viewer, setViewer] = useState<number | null>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const scrollIndex = useTransform(scrollYProgress, [0.025, .975], [0, last]);
-  const manualIndex = useMotionValue(0);
-  const position = manual ? manualIndex : scrollIndex;
-  useEffect(() => setActive(Math.round(position.get())), [position]);
-  useMotionValueEvent(position, "change", value => setActive(Math.round(value)));
-
-  function step(direction: number) {
-    const target = Math.max(0, Math.min(last, active + direction));
-    if (manual) return manualIndex.set(target);
-    const el = ref.current!;
-    const distance = el.offsetHeight - stage.current!.offsetHeight;
-    const progress = .025 + .95 * (target / last);
-    scrollToY(lenis, el.offsetTop + progress * distance, .75);
-  }
   return (
     <>
-      <section id="work" ref={ref} aria-label="Selected work" className="collection border-t border-line-light">
-        <div className="collection-stage" id="atelier" ref={stage}>
-          <div className="container-x flex items-center justify-between">
-            <h2 className="display">Selected <em>work</em></h2>
-            <div className="flex gap-2">
-              <button type="button" className="circle-button" aria-label="Previous work" disabled={!active} onClick={() => step(-1)}><ArrowLeftIcon size={20} /></button>
-              <button type="button" className="circle-button" aria-label="Next work" disabled={active === last} onClick={() => step(1)}><ArrowRightIcon size={20} /></button>
-            </div>
+      <section id="work" aria-label="Selected work">
+        <div className="selected container-x">
+          <div className="work-label">
+            <p className="label">Selected work</p>
+            <h2 className="display">Jewellery in <em>focus.</em></h2>
           </div>
-          <div className="prints" onTouchStart={e => { startX.current = e.touches[0].clientX; }}
-            onTouchEnd={e => {
-              const dx = e.changedTouches[0].clientX - startX.current;
-              if (Math.abs(dx) > 55) step(dx < 0 ? 1 : -1);
-            }}>
-            {works.map((w, i) => <Print key={w.slug} index={i} position={position} selected={i === active} open={() => setViewer(i)} />)}
-          </div>
-          <div className="container-x work-caption">
-            <span className="label text-taupe">0{active + 1} / 0{works.length}</span>
-            <button className="display" type="button" onClick={() => setViewer(active)} aria-live="polite">{works[active].title} <ArrowUpRightIcon weight="light" aria-hidden /></button>
-            <span className="text-sm text-taupe">{works[active].service}</span>
+          <div className="projects">
+            {[0, 1, 2].map(i => <Project key={i} index={i} open={() => setViewer(i)} />)}
           </div>
         </div>
+        <Archive open={() => setViewer(0)} />
       </section>
       <WorkViewer index={viewer} onIndex={setViewer} onClose={() => setViewer(null)} />
     </>
