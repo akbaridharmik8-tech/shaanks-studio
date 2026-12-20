@@ -16,11 +16,11 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
-        <Statement />
         <Atelier />
+        <Statement />
         <ServiceJourney />
-        <Results />
         <Process />
+        <Results />
         <Testimonials />
         <Faq />
         <Contact />

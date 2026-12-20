@@ -10,35 +10,35 @@ import { EASE_LUXE } from "@/components/ui/Reveal";
 import { SampleTag } from "@/components/ui/Sample";
 
 /**
- * Full-screen viewer for the portfolio, opened from the hero's photo ring.
+ * Full-screen viewer for the portfolio, opened from the scrolling gallery.
  * Arrows, keyboard, swipe and thumbnails; Esc closes and focus returns to the opener.
  */
 export default function WorkViewer({ index, onIndex, onClose }: { index: number | null; onIndex: (i: number) => void; onClose: () => void }) {
   const open = index !== null;
   const lenis = useLenis();
   const closeBtn = useRef<HTMLButtonElement>(null);
-  const opener = useRef<HTMLElement | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   const touchX = useRef<number | null>(null);
   const [loaded, setLoaded] = useState<string | null>(null);
   const go = useCallback((dir: number) => index !== null && onIndex((index + dir + works.length) % works.length), [index, onIndex]);
 
   useEffect(() => {
     if (!open) return;
-    opener.current = document.activeElement as HTMLElement | null;
+    const modal = dialog.current!;
+    modal.showModal();
     lenis?.stop();
-    document.documentElement.style.overflow = "hidden";
+
     closeBtn.current?.focus();
     return () => {
       lenis?.start();
-      document.documentElement.style.overflow = "";
-      opener.current?.focus();
+      modal.close();
     };
   }, [open, lenis]);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+
       if (e.key === "ArrowRight") go(1);
       if (e.key === "ArrowLeft") go(-1);
     };
@@ -51,11 +51,10 @@ export default function WorkViewer({ index, onIndex, onClose }: { index: number 
   return (
     <AnimatePresence>
       {work && (
-        <motion.div
-          role="dialog"
+        <motion.dialog ref={dialog} onCancel={onClose} data-lenis-prevent
           aria-modal="true"
           aria-label="Our work"
-          className="fixed inset-0 z-[70] flex flex-col bg-ink/95 text-ivory backdrop-blur-xl"
+          className="fixed inset-0 z-[70] m-0 h-dvh max-h-none w-full max-w-none flex-col open:flex bg-ink/95 text-ivory backdrop-blur-xl"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -85,7 +84,7 @@ export default function WorkViewer({ index, onIndex, onClose }: { index: number 
           </div>
 
           {/* Photo */}
-          <div className="relative min-h-0 flex-1 px-4 md:px-24">
+          <div className="relative min-h-48 flex-1 px-4 md:px-24">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
                 key={work.slug}
@@ -99,7 +98,7 @@ export default function WorkViewer({ index, onIndex, onClose }: { index: number 
                 {work.media.type === "video" ? (
                   <video className="h-full w-full object-contain" src={work.media.src} poster={work.media.poster} autoPlay muted loop playsInline onLoadedData={() => setLoaded(work.slug)} />
                 ) : (
-                  <Image src={work.media.src} alt={work.alt} fill sizes="90vw" className="object-contain" priority onLoad={() => setLoaded(work.slug)} />
+                  <Image src={work.media.src} alt={work.alt} fill sizes="90vw" className="object-contain" unoptimized loading="eager" onLoad={() => setLoaded(work.slug)} />
                 )}
               </motion.div>
             </AnimatePresence>
@@ -126,8 +125,8 @@ export default function WorkViewer({ index, onIndex, onClose }: { index: number 
                 <p className="label text-champagne">{work.service}</p>
                 <h2 className="display mt-2 text-[clamp(2rem,4vw,3.6rem)]">{work.title}</h2>
                 <p className="mt-2 text-sm text-greige">
-                  {work.client} · {work.year}
-                  {work.credit && <span className="text-greige/70"> · Placeholder photo · {work.credit}</span>}
+                  {!work.credit && work.client + " · "}{work.year}
+                  {work.credit && <span className="text-greige/70"> · Sample photo · {work.credit}</span>}
                 </p>
               </div>
               <p className="flex flex-wrap items-center gap-2">
@@ -138,7 +137,7 @@ export default function WorkViewer({ index, onIndex, onClose }: { index: number 
                 <SampleTag dark />
               </p>
             </div>
-            <div className="mt-5 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label="Choose a project">
+            <div onTouchStart={event => event.stopPropagation()} className="mt-5 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label="Choose a project">
               {works.map((w, i) => (
                 <button
                   key={w.slug}
@@ -155,7 +154,7 @@ export default function WorkViewer({ index, onIndex, onClose }: { index: number 
               ))}
             </div>
           </div>
-        </motion.div>
+        </motion.dialog>
       )}
     </AnimatePresence>
   );

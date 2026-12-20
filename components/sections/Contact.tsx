@@ -48,9 +48,9 @@ export default function Contact() {
     <section id="contact" data-header="light" className="section relative border-t border-line-light text-ink">
       <div className="container-x grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <SectionLabel no="07">Start a project</SectionLabel>
+          <SectionLabel no="06">Start a project</SectionLabel>
           <h2 className="display display-xl mt-6">
-            <MaskLines lines={["Let’s make it", <em key="e" className="text-taupe">impossible</em>, "to scroll past."]} />
+            <MaskLines lines={["Let’s plan", <>your <em>shoot.</em></>]} />
           </h2>
           <Reveal>
             <dl className="mt-12 grid gap-6 text-base sm:grid-cols-2 lg:grid-cols-1">
@@ -85,7 +85,7 @@ export default function Contact() {
         <Reveal className="lg:col-span-6 lg:col-start-7" delay={0.1}>
           <form
             noValidate
-            className="grid gap-9 rounded-4xl border border-line-light p-6 sm:p-10"
+            className="grid gap-9 rounded-3xl border border-line-light bg-ivory/85 p-6 backdrop-blur-lg sm:p-10"
             onSubmit={(ev) => {
               ev.preventDefault();
               const form = ev.currentTarget;
@@ -110,9 +110,10 @@ export default function Contact() {
               // No backend needed: the brief lands in WhatsApp. Swap for a fetch() to your CRM if preferred.
               window.open(waLink(brief), "_blank", "noopener");
               setSent(true);
-              form.reset();
+
             }}
             onInput={(ev) => {
+              setSent(false);
               if (Object.keys(errors).length) setErrors(validate(ev.currentTarget));
             }}
           >
@@ -170,7 +171,7 @@ export default function Contact() {
                 <ArrowRightIcon weight="bold" className="h-4 w-4" aria-hidden />
               </button>
               <p role="status" className="text-sm text-taupe">
-                {sent ? "Thanks! Your brief is ready in WhatsApp, just hit send." : "We reply within one working day."}
+                {sent ? "Review your brief in WhatsApp and tap Send." : "You can review the message before sending."}
               </p>
             </div>
           </form>

@@ -30,7 +30,7 @@ export default function Brand() {
         <p className="label text-taupe">Brand guidelines</p>
         <h1 className="display mt-4 max-w-3xl text-[clamp(2.8rem,7vw,5.5rem)]">Ivory, champagne and black.</h1>
         <p className="mt-6 max-w-2xl text-base text-taupe">
-          A quiet, warm neutral palette with one metallic accent, the way fine jewellery is shown in a vitrine. Every colour is matched to a Pantone reference.
+          A quiet, warm neutral palette with one metallic accent, the way fine jewellery is shown in a vitrine. Bronze is a digital accent for headings. The other colours have Pantone references.
           For print and packaging, specify the Pantone code; HEX and RGB values are screen approximations and should be checked against a physical Pantone guide.
         </p>
 

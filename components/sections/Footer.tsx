@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Wordmark } from "../ui/Wordmark";
 import { site } from "@/lib/site";
 
 export default function Footer() {
@@ -7,11 +8,15 @@ export default function Footer() {
     <footer data-header="light" className="relative overflow-hidden border-t border-line-light pt-20 pb-8 text-taupe">
       <div className="container-x">
         <div className="grid gap-10 text-sm sm:grid-cols-2 md:grid-cols-12">
-          <p className="max-w-xs text-ink md:col-span-4">{site.tagline}</p>
+          <div className="max-w-xs text-ink md:col-span-4">
+            <a href="#top"><Wordmark /></a>
+            <p className="mt-4">{site.tagline}</p>
+          </div>
           <nav aria-label="Footer" className="md:col-span-2 md:col-start-7">
             <p className="label text-ink">Studio</p>
             <ul className="mt-4 space-y-2">
               {[
+                ["#work", "Work"],
                 ["#services", "Services"],
                 ["#process", "Process"],
               ].map(([href, l]) => (
@@ -54,7 +59,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <p className="display pointer-events-none mt-16 text-center text-[24vw] leading-[0.8] text-ink/[0.05] select-none" aria-hidden>
+      <p className="display pointer-events-none mt-16 text-center text-[24vw] leading-[0.8] text-[var(--metal)]/20 select-none" aria-hidden>
         {site.brand}
       </p>
 
@@ -62,7 +67,7 @@ export default function Footer() {
         <p>
           © {year} {site.brand} Studio. All rights reserved.
         </p>
-        <nav aria-label="Legal" className="flex items-center gap-6">
+        <nav aria-label="Legal" className="flex flex-wrap items-center gap-6">
           <Link href="/privacy" className="hover:text-ink">
             Privacy
           </Link>

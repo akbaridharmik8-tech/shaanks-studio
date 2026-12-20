@@ -29,7 +29,7 @@ export const site = {
 export const waLink = (text: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 /* --------------------------------------------------------------------------
-   Portfolio: the photos turning around the hero pendant, and the work viewer.
+   Portfolio for the scrolling gallery and full-screen work viewer.
 
    The photos are TEMPORARY free-licence stock photos from Pexels
    (https://www.pexels.com/license/). Change the photos in lib/images.ts or by
@@ -52,7 +52,7 @@ export type Work = {
   credit?: string;
 };
 
-// Order matters: this is the order the tiles sit around the hero pendant.
+// This order is shared by the gallery and the work viewer.
 export const works: Work[] = [
   { slug: "solitaire", title: "The Solitaire Edit", client: "Placeholder Jewellers", service: "Product photography", year: 2026, result: "+38% add to cart on product pages", media: { type: "image", src: images.portfolio[0].src }, alt: images.portfolio[0].alt, credit: "The Glorious Studio / Pexels" },
   { slug: "nisha", title: "Nisha Bridal Reels", client: "Placeholder Bridal House", service: "Reels & short film", year: 2025, result: "4.6x ROAS on Meta ads", media: { type: "image", src: images.portfolio[1].src }, alt: images.portfolio[1].alt, credit: "Pexels" },
@@ -66,9 +66,6 @@ export const works: Work[] = [
 
 /** Image to show for a work item (video poster, or the image itself). */
 export const workStill = (w: Work) => (w.media.type === "video" ? (w.media.poster ?? "") : w.media.src);
-
-/** The centrepiece of the hero: a real photo, shown in a round champagne frame. */
-export const heroPendant = images.heroPendant;
 
 /* --------------------------------------------------------------------------
    Services journey: each service is a stop in the scroll-driven section,
@@ -104,7 +101,7 @@ export const services: {
   {
     no: "02",
     title: "Reels & campaign films",
-    line: "Scroll stopping 9:16 reels, launch films and bridal stories, scripted, shot and edited in house.",
+    line: "We script, shoot and edit vertical reels, launch films and bridal stories in the studio.",
     layout: "reels",
     points: ["Concept & script", "4K / 120fps shoots", "Edit, colour & sound"],
     result: "2.1M organic reach in 3 weeks",
@@ -159,17 +156,6 @@ export const services: {
   },
 ];
 
-/* --------------------------------------------------------------------------
-   The atelier: the scroll moment where one frame turns through the stages
-   of the work. Each stage shows one photo (from lib/images.ts) and one line.
-   -------------------------------------------------------------------------- */
-export const atelier: { label: string; line: string; image: { src: string; alt: string } }[] = [
-  { label: "Macro", line: "Every facet in focus, and metal in its true tone.", image: images.services.photography[0] },
-  { label: "On model", line: "Pieces worn the way your customer will wear them.", image: images.portfolio[1] },
-  { label: "Campaign", line: "One story across the shoot, the reel and the ads.", image: images.portfolio[3] },
-  { label: "Feed", line: "Posts cut for every placement, ready to publish.", image: images.services.social[4] },
-];
-
 // Placeholder numbers: replace with your real results before going live.
 export const stats = [
   { value: 140, suffix: "+", label: "Jewellery brands served" },
@@ -179,10 +165,10 @@ export const stats = [
 ];
 
 export const process = [
-  { no: "01", title: "Brief & moodboard", line: "A 30 minute call, then a moodboard with lighting refs, props and shot list within 48 hours." },
-  { no: "02", title: "Shoot", line: "Controlled macro studio for product, location and models for campaign. You can join live on video." },
-  { no: "03", title: "Retouch & edit", line: "Dust, reflections and metal tones corrected by hand. Reels cut, coloured and sound designed in house." },
-  { no: "04", title: "Launch & scale", line: "Assets cut for every placement, ads launched, and a weekly report on what is selling." },
+  { no: "01", title: "Brief & moodboard", line: "After a 30 minute call, we share lighting references, props and a shot list within 48 hours." },
+  { no: "02", title: "Shoot", line: "We shoot close-ups in the studio and campaigns on location with models. You can join by video." },
+  { no: "03", title: "Retouch & edit", line: "We retouch dust and reflections by hand, match metal tones and edit the colour and sound of each film." },
+  { no: "04", title: "Launch & scale", line: "We size the images for each platform, launch the ads and report on sales every week." },
 ];
 
 // Placeholder testimonials: replace with real client quotes.

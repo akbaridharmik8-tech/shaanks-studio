@@ -18,6 +18,7 @@ export const palette: BrandColour[] = [
   { token: "ink", name: "Ink", pantone: "PANTONE Neutral Black C", hex: "#222223", role: "All headings and body text, primary buttons.", group: "Dark" },
   { token: "champagne", name: "Champagne", pantone: "PANTONE 7502 C", hex: "#CEB888", role: "The accent: buttons, labels, one highlighted word. About 10%.", group: "Accent" },
   { token: "champagne-deep", name: "Deep champagne", pantone: "PANTONE 7503 C", hex: "#A89968", role: "Decorative detail; text only on dark backgrounds.", group: "Accent" },
+  { token: "metal", name: "Bronze", pantone: "Digital accent", hex: "#85643F", role: "Italic display type on ivory.", group: "Accent" },
   { token: "taupe", name: "Taupe", pantone: "PANTONE Warm Gray 11 C", hex: "#6E6259", role: "Secondary text and labels on light backgrounds.", group: "Support" },
   { token: "greige", name: "Greige", pantone: "PANTONE Warm Gray 2 C", hex: "#CBC4BC", role: "Secondary text on dark backgrounds.", group: "Support" },
 ];
@@ -45,6 +46,7 @@ export const pairs = (
   [
     ["ink", "ivory"],
     ["taupe", "ivory"],
+    ["metal", "ivory"],
     ["ivory", "onyx"],
     ["champagne", "onyx"],
     ["greige", "onyx"],

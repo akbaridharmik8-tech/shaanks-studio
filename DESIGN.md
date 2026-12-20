@@ -18,10 +18,11 @@ These rules keep the site looking deliberate and premium rather than templated. 
 | `ink` | Ink | Neutral Black C | #222223 | All text on ivory, primary buttons |
 | `champagne` | Champagne | 7502 C | #CEB888 | Accent: CTAs, labels, one highlighted word |
 | `champagne-deep` | Deep champagne | 7503 C | #A89968 | Decorative detail; text on dark only |
+| `metal` | Bronze | Digital accent | #85643F | Italic display accents on ivory |
 | `taupe` | Taupe | Warm Gray 11 C | #6E6259 | Secondary text and labels on light |
 | `greige` | Greige | Warm Gray 2 C | #CBC4BC | Secondary text on dark |
 
-**Proportion (60 · 30 · 10):** 60% ivory and cream, 30% ink and onyx, 10% champagne. The whole landing page sits on ivory with a faint paper grain, like the hero. Ink carries the type and primary buttons, and thin hairlines (`line-light`) separate the sections instead of colour blocks. Onyx is kept for dark surfaces such as the work viewer.
+**Proportion (60 · 30 · 10):** 60% ivory and cream, 30% ink and onyx, 10% champagne. The landing page sits on ivory with a faint paper grain and a soft silk backdrop in the hero and contact sections. Ink carries the type and primary buttons, and thin hairlines (`line-light`) separate the sections instead of colour blocks. Onyx is kept for dark surfaces such as the work viewer.
 
 **Contrast (WCAG 2.1, every pair used for text):**
 
@@ -38,7 +39,7 @@ These rules keep the site looking deliberate and premium rather than templated. 
 **Rules:**
 - Never put `champagne` or `champagne-deep` text on a light background (2.5 : 1). Use `taupe` or `ink` instead.
 - Champagne is for things that matter: CTAs, labels and one highlighted word. If it's everywhere, it stops meaning anything.
-- No background gradients and no background grids. The page is flat ivory with a faint paper grain. The only gradient is the metal of the pendant frame.
+- No background gradients and no background grids. Use ivory and paper grain behind the photography. A soft radial shadow grounds the floating ring.
 - Form errors use a deep red (`#9E2F3B`, 6.3 : 1 on ivory). This is a functional colour, not part of the brand palette.
 - Focus rings are ink (2px), clearly visible on ivory.
 
@@ -50,11 +51,11 @@ These rules keep the site looking deliberate and premium rather than templated. 
 
 ## 3. Layout and spacing
 - A 12-column grid with asymmetric splits (5/7, 7/4, 4/7). Statement moments (the tagline, the numbers, the client quote) are centred, like a single piece on a gallery wall; everything else is left aligned.
-- Section padding is the `.section` class: `clamp(96px, 12vw, 176px)`. Empty ivory is structure, so sections get long, calm gaps. Gutters are `clamp(16px, 4vw, 56px)`.
+- Section padding is the `.section` class: `clamp(78px, 8vw, 140px)`. Empty ivory is structure, so sections get long, calm gaps. Gutters are `clamp(22px, 5.4vw, 104px)`.
 - Sections are separated by a full-width hairline (`line-light`), never by a colour band.
-- **Radius scale:** photos `rounded-3xl` (24px); large cards (process steps, the enquiry form) `rounded-4xl` (32px); buttons, chips and number badges fully round. Hero ring tiles keep their own 24% radius.
-- **Buttons:** one pill grammar. `.btn .btn-primary` (ink fill) is the single action per view; secondary actions are an underlined text link or `.btn-secondary` (outline). Section navigation uses `.chip` pill tabs.
-- **Shadow:** exactly one, `.product-shadow`, under the hero pendant. Cards, buttons and photos are flat.
+- **Radius scale** uses 16px for gallery prints, 24px for the form and fully rounded controls.
+- **Buttons** use ink for the primary action and thin outlines for secondary and icon buttons.
+- **Shadow** sits below the floating jewellery. Keep cards and photographs flat.
 - Touch targets are at least 44 × 44px, and there's no horizontal scroll at 390px.
 
 ## 4. Motion
@@ -64,22 +65,20 @@ These rules keep the site looking deliberate and premium rather than templated. 
 - With `prefers-reduced-motion`, the hero ring stays still, Lenis is off, and Motion skips transform animations.
 
 ## 5. Hero
-- The hero is a quiet cream "atelier" with a faint paper grain, in the spirit of the "Lumière" concept on getlayers.ai. It is an original implementation in this site's palette, fonts and copy; the paid template itself was not used or copied.
-- **Layout (desktop):** a modest headline vertically centred on the left; the real pendant photo hanging on a fine chain from the top of the screen, inside a slowly turning ring of eight photos; small tabs on the right edge; the pitch and the one CTA at the foot on the left. On phones: headline, pitch and CTA, then the ring and tabs, so the CTA is in the first screen.
-- **Tiles** are soft rounded squares (26% radius) on a greige tint, with no shadow. Each frame faces the centre (square at the top, bottom and sides, diamond on the diagonals) while the photo inside stays upright. The ring takes about 90 seconds per turn, scrolling adds a quarter turn, and hover or focus pauses it.
-- **Side tabs** switch what turns around the pendant: *Work* (the eight portfolio items, each opens the work viewer) or *Social* (eight feed photos, decorative). The photos crossfade when the set changes.
-- There is no 3D on the site. 3D jewellery and the 3D camera were removed at the owner's request, and the work is shown as real photography.
+
+The desktop hero pairs an oversized two-line title with a rotating ring. On portrait screens the copy and actions precede the ring. Keep the studio backdrop quiet behind the typography. Three loose diamonds move at different rates. The sharp, still poster and the animated views use the same pose at frame zero.
+
+The interface supports scroll, horizontal drag, keyboard control and explicit changes of design. Reduced motion disables automatic rotation, bobbing, glints, pinned sections and smooth scrolling. Preserve manual controls at all times. The showreel starts only on request.
 
 ## 6. Sections
-- **Hero:** label, headline, one sentence, one pill CTA ("Start a project") and a quiet "See the work" link; the pendant ring sits to the right on desktop.
-- **The studio:** centred tagline that fills in word by word as you scroll.
-- **The atelier:** a pinned stage (about three screens of scroll). One rounded square frame makes a single full turn: square while a stage is shown, diamond while its photo changes, with the photo always upright. Stages (Macro, On model, Campaign, Feed) are listed on the right like the hero tabs and can be clicked; a hairline fills with progress. The stages, their lines and photos live in `atelier` in `lib/site.ts`. This replaces the 3D "spinning rings" idea with photography.
-- **Services:** pill tabs, then one chapter per service: sticky copy on the left, its work on the right. The photo arrangement follows the service (`layout` in `lib/site.ts`): gallery, 9:16 reels, a 3 × 3 feed, or portrait cards.
-  - **Scroll motion:** the pill tabs float at the top of the section and mark the chapter in view. Each photo is unveiled upward (a sheet of ivory lifts away) and settles from a 1.15 zoom, then drifts about 5% inside its frame. In two column layouts the second column moves at its own pace, the middle reel moves against the outer two, and the feed arrives as a diagonal wave. Titles rise from a mask, the text follows in a short stagger, and a hairline under each chapter label fills as you read. With reduced motion, photos and text only fade in and nothing drifts.
-- **In numbers:** four round badges.
-- **Process:** four rounded cards.
-- **Clients:** one centred quote, with round arrow buttons and dots.
-- **FAQ** and **Contact:** two columns; the form sits in a rounded card.
+
+- **Selected work** places portfolio prints on a shallow arc in perspective. The active project opens in a native modal dialog. Arrow keys, thumbnails and swipes change the project.
+- **Studio** reveals its statement word by word as the reader scrolls.
+- **Services** pairs an accordion with a changing gallery that tilts as it enters and leaves the screen. On mobile the images sit in the selected row.
+- **Process** pairs four steps with a slowly shifting editorial photograph. The hairline follows the scroll position.
+- **In numbers** uses a row of counters. Keep sample tags visible for draft results and testimonials.
+- **Clients** combines a portrait and a quote carousel. The FAQ uses native disclosure controls.
+- **Contact** reprises the silk backdrop. The form prepares a WhatsApp brief and leaves the final send action to the visitor.
 
 ## 7. References
 Layout, spacing, photo presentation, buttons and motion draw on two analyses from [awesome-design-md](https://github.com/VoltAgent/awesome-design-md), saved in `docs/design-references/`:

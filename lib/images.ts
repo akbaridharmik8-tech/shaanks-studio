@@ -1,10 +1,9 @@
 /* ==========================================================================
-   ALL WEBSITE IMAGES — change photos here.
+   PORTFOLIO AND SERVICE IMAGES — change photos here.
 
    EASY WAY (no code): every image is a file in /public/images/. To change one,
    upload your photo with the SAME file name and it replaces the old one.
-     public/images/hero/pendant.webp        → round photo in the middle of the hero
-     public/images/portfolio/01.webp … 08   → photos turning around the pendant
+     public/images/portfolio/01.webp … 08   → photos in the scrolling gallery
                                                (and the full-screen work viewer)
      public/images/services/…               → photos beside each service
 
@@ -12,17 +11,13 @@
    to ".jpg"/".png" on that line below. Also update `alt` (a short description
    of the photo, read by Google and screen readers).
 
-   Best sizes: hero pendant SQUARE (1:1, at least 800×800, piece in the centre).
    Portfolio and services: any shape, about 1600–2000px on the long side.
    ========================================================================== */
 
 export type Img = { src: string; alt: string };
 
 export const images = {
-  /** Hero: the round photo in the centre (square photo, piece centred). */
-  heroPendant: { src: "/images/hero/pendant.webp", alt: "Emerald and diamond flower pendant" } as Img,
-
-  /** Portfolio: 8 photos around the pendant, in this order (01 at the top, then clockwise).
+  /** Portfolio order matches the scrolling gallery.
       Titles, clients and results for each are in lib/site.ts → works. */
   portfolio: [
     { src: "/images/portfolio/01.webp", alt: "Diamond solitaire ring on a dark stand" }, // 01 · The Solitaire Edit
@@ -45,9 +40,9 @@ export const images = {
     ] as Img[],
     // Reels & campaign films: 3 phone screens
     reels: [
-      { src: "/images/services/reels-1.webp", alt: "1.2M views" },
-      { src: "/images/services/reels-2.webp", alt: "860K views" },
-      { src: "/images/services/reels-3.webp", alt: "2.4M views" },
+      { src: "/images/services/reels-1.webp", alt: "Gold necklace on a model in a floral dress" },
+      { src: "/images/services/reels-2.webp", alt: "Gold jhumka earrings and jasmine in a bridal hairstyle" },
+      { src: "/images/services/reels-3.webp", alt: "Bride wearing layered gold jewellery and a purple sari" },
     ] as Img[],
     // Social media: 9 photos in the phone feed
     social: [
@@ -68,8 +63,8 @@ export const images = {
     ] as Img[],
     // Websites: 1 = big browser photo, 2 = phone photo
     website: [
-      { src: "/images/services/website-1.webp", alt: "Heritage Necklace" },
-      { src: "/images/services/website-2.webp", alt: "website photo" },
+      { src: "/images/services/website-1.webp", alt: "Emerald pendant on a diamond necklace and matching ring" },
+      { src: "/images/services/website-2.webp", alt: "Coordinated diamond jewellery set on pale blue" },
     ] as Img[],
   },
 };

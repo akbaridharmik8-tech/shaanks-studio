@@ -1,121 +1,88 @@
 "use client";
 
-import Image from "next/image";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
-import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState } from "react";
-import { atelier } from "@/lib/site";
-import { EASE_LUXE, MaskLines } from "@/components/ui/Reveal";
+import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { useLenis } from "lenis/react";
+import { works, workStill } from "@/lib/site";
+import { useMedia } from "../ui/useMedia";
+import { scrollToY } from "../ui/scrollTo";
+import WorkImage from "../ui/WorkImage";
+import WorkViewer from "./WorkViewer";
 
-const N = atelier.length;
-const FADE = 0.05; // share of the scroll used to crossfade between stages
+const last = works.length - 1;
 
-/**
- * The atelier: a quiet cream stage that stays in place while one frame turns
- * through the stages of the work. The frame makes one full turn across the
- * section: it is a square while a stage is shown and a diamond while the photo
- * changes. The photo inside always stays upright. Photography only, no 3D.
- */
-function StagePhoto({ i, progress, upright }: { i: number; progress: MotionValue<number>; upright: MotionValue<number> }) {
-  const a = i / N;
-  const b = (i + 1) / N;
-  const input = i === 0 ? [0, b - FADE, b + FADE] : i === N - 1 ? [a - FADE, a + FADE, 1] : [a - FADE, a + FADE, b - FADE, b + FADE];
-  const output = i === 0 ? [1, 1, 0] : i === N - 1 ? [0, 1, 1] : [0, 1, 1, 0];
-  const opacity = useTransform(progress, input, output);
-  const { image } = atelier[i];
+function Print({ index, position, selected, open }: {
+  index: number; position: MotionValue<number>; selected: boolean; open: () => void;
+}) {
+  const work = works[index];
+  const distance = useTransform(position, current => {
+    const delta = index - current;
+    return delta - Math.round(delta / works.length) * works.length;
+  });
+  const x = useTransform(distance, d => `${d * 117}%`);
+  const rotateY = useTransform(distance, [-1.6, 0, 1.6], [-31, 0, 31]);
+  const z = useTransform(distance, d => -Math.min(Math.abs(d), 3) * 180);
+  const zIndex = useTransform(distance, d => 50 - Math.round(Math.abs(d) * 10));
+  const opacity = useTransform(distance, [-3, -1, 0, 1, 3], [0, .77, 1, .77, 0]);
   return (
-    <motion.div className="absolute -inset-[21%]" style={{ opacity, rotate: upright }}>
-      <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1024px) 40vw, 80vw" className="object-cover" />
-    </motion.div>
+    <motion.button type="button" className="print" style={{ x, rotateY, z, zIndex, opacity }} tabIndex={selected ? 0 : -1}
+      aria-label={`Open ${work.title}`} onClick={open}>
+      <span className="absolute inset-0"><WorkImage src={workStill(work)} alt={work.alt} sizes="(max-width: 740px) 80vw, 43vw" /></span>
+      <span className="print-arrow"><ArrowUpRightIcon size={22} aria-hidden /></span>
+    </motion.button>
   );
 }
 
 export default function Atelier() {
   const ref = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const lenis = useLenis();
+  const manual = useMedia("(prefers-reduced-motion: reduce), (max-height: 580px)");
   const [active, setActive] = useState(0);
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
+  const startX = useRef(0);
+  const [viewer, setViewer] = useState<number | null>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const scrollIndex = useTransform(scrollYProgress, [0.025, .975], [0, last]);
+  const manualIndex = useMotionValue(0);
+  const position = manual ? manualIndex : scrollIndex;
+  useEffect(() => setActive(Math.round(position.get())), [position]);
+  useMotionValueEvent(position, "change", value => setActive(Math.round(value)));
 
-  const { scrollYProgress: progress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  // Square at the middle of each stage, diamond at each change: -45° → 315° (one full turn).
-  const turn = useTransform(progress, [0, 1], reduced ? [0, 0] : [-45, 90 * N - 45]);
-  const upright = useTransform(turn, (t) => -t);
-  const fill = useTransform(progress, [0, 1], [0, 1]);
-  useMotionValueEvent(progress, "change", (v) => setActive(Math.min(N - 1, Math.max(0, Math.floor(v * N)))));
-
-  // Jump to the middle of a stage (where the frame is square).
-  const go = (i: number) => {
-    const el = ref.current;
-    if (!el) return;
-    const y = el.offsetTop + ((i + 0.5) / N) * (el.offsetHeight - window.innerHeight);
-    if (lenis) lenis.scrollTo(y);
-    else window.scrollTo({ top: y, behavior: reduced ? "auto" : "smooth" });
-  };
-
+  function step(direction: number) {
+    const target = Math.max(0, Math.min(last, active + direction));
+    if (manual) return manualIndex.set(target);
+    const el = ref.current!;
+    const distance = el.offsetHeight - stage.current!.offsetHeight;
+    const progress = .025 + .95 * (target / last);
+    scrollToY(lenis, el.offsetTop + progress * distance, .75);
+  }
   return (
-    <section ref={ref} id="atelier" data-header="light" aria-label="The atelier" className="relative h-[320svh] border-t border-line-light">
-      <div className="sticky top-0 h-svh overflow-hidden">
-        <div className="container-x grid h-full content-center gap-6 pt-20 pb-8 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pt-0 lg:pb-0">
-          {/* Words */}
-          <div className="lg:col-span-4">
-            <p className="label text-taupe">The atelier</p>
-            <h2 className="display display-lg mt-4 lg:mt-6">
-              <MaskLines lines={["Lit by hand,", <>one piece at a <em key="t" className="text-taupe">time.</em></>]} />
-            </h2>
-            <div className="mt-4 hidden min-h-14 lg:mt-8 lg:block">
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={active}
-                  className="max-w-xs text-lg text-taupe"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.5, ease: EASE_LUXE }}
-                >
-                  {atelier[active].line}
-                </motion.p>
-              </AnimatePresence>
+    <>
+      <section id="work" ref={ref} aria-label="Selected work" className="collection border-t border-line-light">
+        <div className="collection-stage" id="atelier" ref={stage}>
+          <div className="container-x flex items-center justify-between">
+            <h2 className="display">Selected <em>work</em></h2>
+            <div className="flex gap-2">
+              <button type="button" className="circle-button" aria-label="Previous work" disabled={!active} onClick={() => step(-1)}><ArrowLeftIcon size={20} /></button>
+              <button type="button" className="circle-button" aria-label="Next work" disabled={active === last} onClick={() => step(1)}><ArrowRightIcon size={20} /></button>
             </div>
           </div>
-
-          {/* The turning frame */}
-          <div className="relative mx-auto aspect-square w-[min(68vw,40svh)] lg:col-span-4 lg:col-start-5 lg:w-full lg:max-w-[min(62svh,520px)]">
-            <motion.div className="absolute inset-[9%] overflow-hidden rounded-[26%] bg-greige/25" style={{ rotate: turn }}>
-              {atelier.map((s, i) => (
-                <StagePhoto key={s.label} i={i} progress={progress} upright={upright} />
-              ))}
-            </motion.div>
+          <div className="prints" onTouchStart={e => { startX.current = e.touches[0].clientX; }}
+            onTouchEnd={e => {
+              const dx = e.changedTouches[0].clientX - startX.current;
+              if (Math.abs(dx) > 55) step(dx < 0 ? 1 : -1);
+            }}>
+            {works.map((w, i) => <Print key={w.slug} index={i} position={position} selected={i === active} open={() => setViewer(i)} />)}
           </div>
-
-          {/* Stages, like the tabs beside the hero ring */}
-          <div className="lg:col-span-3 lg:col-start-10 lg:justify-self-end">
-            <p className="label hidden text-taupe tabular-nums lg:block">
-              {String(active + 1).padStart(2, "0")} / {String(N).padStart(2, "0")}
-            </p>
-            <ol className="flex flex-wrap justify-center gap-2 lg:mt-6 lg:flex-col lg:items-end">
-              {atelier.map((s, i) => (
-                <li key={s.label}>
-                  <button
-                    type="button"
-                    onClick={() => go(i)}
-                    aria-current={active === i ? "step" : undefined}
-                    className={`min-h-11 rounded-xl border px-4 text-sm font-medium transition-colors duration-300 ${
-                      active === i ? "border-ink text-ink" : "border-line-light text-taupe hover:border-ink/40 hover:text-ink"
-                    }`}
-                  >
-                    {s.label}
-                  </button>
-                </li>
-              ))}
-            </ol>
-            <span className="relative mt-6 hidden h-px w-40 overflow-hidden bg-line-light lg:ml-auto lg:block" aria-hidden>
-              <motion.span className="absolute inset-0 origin-left bg-ink" style={{ scaleX: fill }} />
-            </span>
-            <p className="mt-4 text-center text-base text-taupe lg:hidden">{atelier[active].line}</p>
+          <div className="container-x work-caption">
+            <span className="label text-taupe">0{active + 1} / 0{works.length}</span>
+            <button className="display" type="button" onClick={() => setViewer(active)} aria-live="polite">{works[active].title} <ArrowUpRightIcon weight="light" aria-hidden /></button>
+            <span className="text-sm text-taupe">{works[active].service}</span>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+      <WorkViewer index={viewer} onIndex={setViewer} onClose={() => setViewer(null)} />
+    </>
   );
 }

@@ -1,30 +1,25 @@
-# Verdane Studio: jewellery marketing website
+# Verdane Studio
 
-A Next.js site for a jewellery marketing studio, in a Pantone-matched ivory, champagne and black palette.
+A React 19 and Next.js 16 portfolio for a jewellery marketing studio, built with the App Router, TypeScript, Tailwind CSS, Motion, Lenis and Phosphor icons. Instrument Serif and Manrope are bundled locally.
 
-**Hero:** a real pendant photo hangs on a beaded chain in a light "atelier", inside a slowly turning ring of eight work photos. Each photo's frame faces the centre, so frames are square at the top, bottom and sides and diamond-shaped on the diagonals, while the photo inside stays upright.
-- Scrolling adds a quarter turn.
-- Hovering or focusing a photo pauses the ring.
-- Clicking a photo, or "See our work", opens a full-screen viewer of the work.
+## Run locally
 
-**Below the hero:**
-- the atelier: a frame that turns through Macro, On model, Campaign and Feed as you scroll (edit `atelier` in `lib/site.ts`);
-- services as editorial chapters, each with its own work;
-- results, process, testimonials and FAQ sections;
-- a contact form that sends the brief to WhatsApp.
-
-**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Motion · Lenis · Phosphor icons.
-
-## Run it
+Use Node 22 or later and npm.
 
 ```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run build && npm start   # production
-npm run lint       # type check
+npm ci
+npm run dev
 ```
 
-To deploy, push to GitHub and import the repo in [Vercel](https://vercel.com/new). No environment variables are needed.
+Open http://localhost:3000. For a production build, run `npm run lint`, `npm run build` and `npm start` in order. Set `site.url` or the optional build variable `SITE_URL` to your public origin so social previews use the correct hostname. On Vercel, the production domain is used when available.
+
+## Motion and media
+
+- Scroll, drag horizontally or focus the ring and press the arrow keys. Home and End select the first and last angles. The two round buttons change the design.
+- The three rings use pre-rendered, ray-traced 3D views. The browser draws one angle at a time on a transparent canvas. The initial high resolution still remains readable before JavaScript or while the first frames load.
+- To replace a ring, update the corresponding folder under `public/images/hero/` and its entry in `components/sections/hero/Turntable.tsx`. Each folder has a square `poster.webp` plus 96 views in 12 transparent WebP sheets, numbered 0 through 11. Each sheet has four square tiles across and two down, in row order.
+- The ivory silk backdrop is generated artwork. The 18 second showreel in `public/verdane.mp4` uses the sample photos, original ring renders and an instrumental score. It loads when a visitor selects Play. Replace the MP4 when changing the portfolio.
+- The work gallery follows vertical scroll. Use the arrows or swipe to change selections and open a project for the full-screen viewer. The Services accordion, Process timeline, testimonials, FAQ and WhatsApp form follow it.
 
 ## Make it yours
 
@@ -33,9 +28,9 @@ Everything client-specific lives in **`lib/site.ts`**:
 | What | Where in `lib/site.ts` |
 |---|---|
 | Brand name, phone, WhatsApp number, email, address, socials | `site` |
-| Titles, clients and results of the 8 portfolio items | `works` (order = order around the pendant) |
-| **All photos** (hero, portfolio, services) | **`lib/images.ts`** + files in `public/images/`; see *Changing photos* |
-| Services journey (scroll section): name, pitch, key points, result and the work shown beside each service | `services` (`shots` = the images; `layout` = gallery, reels, phone feed, ads or browser) |
+| Titles, clients and results of the 8 portfolio items | `works` (order = gallery order) |
+| **Portfolio and service photos** | **`lib/images.ts`** + files in `public/images/`; see *Changing photos* |
+| Services accordion: name, pitch, key points, result and the work shown beside each service | `services` (`shots` = the images; `layout` = gallery, reels, phone feed, ads or browser) |
 | Numbers section | `stats` (**samples: replace with real results**) |
 | FAQ questions and answers | `faq` (anything in `{{double braces}}` is a fact only you can supply; it shows highlighted until replaced) |
 | "Sample" tags on stats, quotes and results | `site.sampleContent` (set to `false` once every figure and quote is real) |
@@ -44,17 +39,16 @@ Everything client-specific lives in **`lib/site.ts`**:
 | Client quotes | `testimonials` (**samples: replace with real quotes**) |
 
 ### Changing photos (no coding needed)
-Every image on the site is a file in **`public/images/`**, and **`lib/images.ts`** lists them all in one place.
+Portfolio and services photos are in **`public/images/`**, and **`lib/images.ts`** lists them all in one place.
 
 | File | Where it shows |
 |---|---|
-| `public/images/hero/pendant.webp` | The round photo in the middle of the hero. Use a **square** photo with the piece in the centre. |
-| `public/images/portfolio/01.webp` … `08.webp` | The 8 photos turning around the pendant (01 at the top, then clockwise), and the full-screen work viewer |
+| `public/images/portfolio/01.webp` … `08.webp` | Scrolling gallery and full-screen viewer |
 | `public/images/services/photography-1…3.webp` | Jewellery photography stop |
-| `public/images/services/reels-1…3.webp` | Reels stop (phone screens) |
+| `public/images/services/reels-1…3.webp` | Reels gallery |
 | `public/images/services/social-1…9.webp` | Social media stop (the phone feed) |
 | `public/images/services/ads-1…2.webp` | Performance ads stop |
-| `public/images/services/website-1…2.webp` | Websites stop (1 = browser, 2 = phone) |
+| `public/images/services/website-1…2.webp` | Website gallery |
 
 **To replace a photo:** upload your photo with the **same file name**, for example on GitHub: open the folder, then *Add file → Upload files*. That's it.
 - If your photo is `.jpg` or `.png`, either rename it to the slot's name, or change the extension on that line in `lib/images.ts`.
@@ -67,6 +61,7 @@ The current photos are free-licence placeholders from [Pexels](https://www.pexel
 `scripts/fetch-work.mjs` can download Pexels photos as WebP into `public/images/new/` (run it with `NODE_USE_ENV_PROXY=1` behind a proxy). Copy the result over the slot you want.
 
 ### Before launch
+- Set the real WhatsApp number, display phone, email and address in `lib/site.ts`. The included phone and email are examples.
 - Replace every `{{placeholder}}` in `lib/site.ts` (FAQ) and in `app/privacy` and `app/terms`, and have the legal pages reviewed.
 - Replace sample stats, quotes and results, then set `site.sampleContent = false`.
 - Fill in `site.social` (empty links are hidden) and `site.url`.
@@ -82,12 +77,12 @@ The palette is **ivory, champagne and black, matched to Pantone**.
 Keep all three in sync when changing a colour. Design work follows the `landing-page-design` skill in `.claude/skills`, with the brand exceptions listed in `CLAUDE.md`.
 
 ### Regenerating the share image
-`app/opengraph-image.jpg` is a screenshot of the internal page `/studio/og`, which shows the hero's pendant and ring held still. After changing the brand name, headline or ring photos, open that page at 1200×630 and save a new screenshot as `app/opengraph-image.jpg`.
+`app/opengraph-image.jpg` is a screenshot of the internal page `/studio/og`, which shows the hero solitaire. After changing the brand name, headline or ring artwork, open that page at 1200×630 and save a new screenshot as `app/opengraph-image.jpg`.
 
 ## Accessibility
-- **Hero ring:** every photo is a button with a label.
+- The ring supports keyboard rotation and each project has a labelled button.
 - **Work viewer:** a proper dialog. It moves focus to Close, Esc closes it, focus returns to the photo you opened, and arrow keys and swipe change the project.
-- **Reduced motion:** visitors who prefer it get a still ring and no smooth scrolling, and the headline reveal shows at full colour.
+- **Reduced motion:** visitors who prefer it get a still ring and no smooth scrolling, and a manual gallery with no pinning. The studio statement appears at full contrast.
 
 ## Enquiries
 The contact form validates the name and phone number, then opens WhatsApp with a pre-filled brief, so no backend is needed. To send leads to a CRM or Google Sheet instead, replace the `window.open(...)` call in `components/sections/Contact.tsx` with a `fetch()` to your endpoint.

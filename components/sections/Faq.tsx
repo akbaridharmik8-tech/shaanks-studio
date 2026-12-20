@@ -35,13 +35,13 @@ export default function Faq() {
       <div className="container-x grid gap-12 md:grid-cols-12">
         <div className="md:col-span-4">
           <div className="md:sticky md:top-32">
-          <SectionLabel no="06">FAQ</SectionLabel>
-          <h2 className="display display-lg mt-6">
-            <MaskLines lines={["Questions brands", "ask us first."]} />
+          <SectionLabel no="05">FAQ</SectionLabel>
+          <h2 className="display display-xl mt-6">
+            <MaskLines lines={["Common", <em key="questions">questions.</em>]} />
           </h2>
           <Reveal>
             <p className="mt-6 max-w-sm text-base text-taupe">
-              Something else on your mind? Ask it in the brief below and we answer within one working day.
+              Have another question? <a href="#contact" className="underline underline-offset-4">Send it to the studio.</a>
             </p>
           </Reveal>
           </div>
@@ -51,7 +51,7 @@ export default function Faq() {
           <div className="border-t border-line-light">
             {faq.map((f) => (
               <details key={f.q} className="group border-b border-line-light">
-                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-medium transition-colors hover:text-taupe [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-6 display text-3xl leading-tight transition-colors hover:text-taupe [&::-webkit-details-marker]:hidden">
                   {f.q}
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line-light transition-[transform,background-color,border-color] duration-500 group-open:rotate-45 group-open:border-ink group-open:bg-ink group-open:text-ivory" aria-hidden>
                     <PlusIcon className="h-4 w-4" />

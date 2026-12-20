@@ -1,39 +1,48 @@
+"use client";
+
+import { motion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
 import { process } from "@/lib/site";
+import { images } from "@/lib/images";
 import { MaskLines, Reveal, SectionLabel } from "@/components/ui/Reveal";
+import WorkImage from "@/components/ui/WorkImage";
+import { useMedia } from "@/components/ui/useMedia";
 
-/** Four steps as soft, hairline cards on the paper canvas (Oura feature cards). */
 export default function Process() {
+  const ref = useRef<HTMLElement>(null);
+  const reduced = useMedia("(prefers-reduced-motion: reduce)");
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
+  const scale = useTransform(scrollYProgress, [0, 1], [1.22, 1]);
+  const angle = useTransform(scrollYProgress, [0, 1], [8, -6]);
+  const model = images.services.website[0];
   return (
-    <section id="process" data-header="light" className="section border-t border-line-light text-ink">
-      <div className="container-x">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <SectionLabel no="04">Process</SectionLabel>
-            <h2 className="display display-xl mt-6">
-              <MaskLines lines={["From brief", "to bestseller."]} />
-            </h2>
-          </div>
-          <p className="max-w-sm text-lg text-taupe lg:col-span-4 lg:col-start-9">
-            Four steps, one point of contact, and a shared folder you can see from day one.
-          </p>
+    <section id="process" ref={ref} className="section border-t border-line-light">
+      <div className="container-x grid gap-12 lg:grid-cols-2 lg:gap-[8%]">
+        <div>
+          <SectionLabel no="03">Process</SectionLabel>
+          <h2 className="display display-xl mt-5">
+            <MaskLines lines={[<>From brief to <em>launch.</em></>]} />
+          </h2>
+          <ol className="relative mt-12 border-l border-line-light">
+            <motion.li aria-hidden className="absolute top-0 -left-px h-full w-px origin-top bg-taupe" style={{ scaleY: reduced ? 1 : scrollYProgress }} />
+            {process.map(p => (
+              <Reveal as="li" key={p.no} className="grid grid-cols-[auto_1fr] gap-5 pb-8 pl-6 last:pb-0 sm:gap-8 sm:pl-9">
+                <span className="display text-4xl text-[var(--metal)]">{p.no}</span>
+                <div>
+                  <h3 className="display text-4xl">{p.title}</h3>
+                  <p className="mt-3 max-w-md leading-relaxed text-taupe">{p.line}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
         </div>
-
-        <ol className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {process.map((p, i) => (
-            <Reveal
-              as="li"
-              key={p.no}
-              delay={i * 0.06}
-              className="flex min-h-80 flex-col justify-between rounded-4xl border border-line-light p-8 transition-colors duration-300 hover:border-ink/30"
-            >
-              <span className="display text-7xl leading-none text-taupe tabular-nums">{p.no}</span>
-              <div className="mt-12">
-                <h3 className="display text-4xl">{p.title}</h3>
-                <p className="mt-4 text-base text-taupe">{p.line}</p>
-              </div>
-            </Reveal>
-          ))}
-        </ol>
+        <div className="relative max-lg:aspect-[5/4] [perspective:1200px]">
+          <motion.div className="absolute inset-0 overflow-hidden rounded-2xl" style={reduced ? {} : { rotateY: angle }}>
+            <motion.div className="absolute inset-0" style={{ scale: reduced ? 1 : scale }}>
+              <WorkImage src={model.src} alt={model.alt} sizes="(min-width:1024px) 46vw, 92vw" />
+            </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,20 +1,16 @@
 "use client";
 
 import { ReactLenis } from "lenis/react";
+import "lenis/dist/lenis.css";
 import { MotionConfig } from "motion/react";
-import { useEffect, useState } from "react";
+import { useMedia } from "./useMedia";
 
-/** Lenis smooth scrolling + global motion settings. Both step aside for reduced-motion users. */
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const [enabled, setEnabled] = useState(false);
-  useEffect(() => {
-    setEnabled(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  }, []);
-  const content = <MotionConfig reducedMotion="user">{children}</MotionConfig>;
-  if (!enabled) return content;
+  const reduced = useMedia("(prefers-reduced-motion: reduce)", true);
   return (
-    <ReactLenis root options={{ lerp: 0.09, smoothWheel: true, anchors: true }}>
-      {content}
-    </ReactLenis>
+    <MotionConfig reducedMotion="user">
+      {!reduced && <ReactLenis root options={{ lerp: 0.105, anchors: true }} />}
+      {children}
+    </MotionConfig>
   );
 }

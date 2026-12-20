@@ -1,20 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/lib/site";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import "./globals.css";
+import "./motion.css";
 
-const display = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+const display = localFont({
+  src: [
+    { path: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2", style: "normal", weight: "400" },
+    { path: "../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2", style: "italic", weight: "400" },
+  ],
   variable: "--font-instrument",
-  display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
-const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const sans = localFont({
+  src: "../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
+  weight: "200 800",
+  variable: "--font-manrope",
+});
+
+const canonicalOrigin = site.url || process.env.SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
 
 export const metadata: Metadata = {
-  metadataBase: site.url ? new URL(site.url) : undefined,
+  metadataBase: new URL(canonicalOrigin || "http://localhost:3000"),
   title: `${site.brand} Studio | ${site.descriptor}`,
   description: "Jewellery photography, reels, social media and performance ads for jewellery brands.",
   openGraph: {

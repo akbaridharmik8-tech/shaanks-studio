@@ -12,6 +12,7 @@
   --color-onyx: #2d2926;           /* PANTONE Black C: dark sections */
   --color-champagne: #ceb888;      /* PANTONE 7502 C: accent, CTAs */
   --color-champagne-deep: #a89968; /* PANTONE 7503 C: decorative accent, text on dark only */
+  --color-metal: #85643f;         /* Bronze accent for display type on ivory */
   --color-taupe: #6e6259;          /* PANTONE Warm Gray 11 C: muted text and labels on light */
   --color-greige: #cbc4bc;         /* PANTONE Warm Gray 2 C: muted text on dark */
   --color-line-dark: rgb(206 184 136 / 0.2);
@@ -123,8 +124,6 @@
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
 
-  /* The one shadow in the system (Apple): only under the pendant, the "product" resting in the hero. */
-  .product-shadow { box-shadow: 3px 5px 30px rgb(34 34 35 / 0.22); }
   /* Paper texture: a faint warm grain, like an atelier backdrop. On <body> it covers
      the whole landing page (fixed, so it never scrolls or repeats visibly). */
   .paper::before {

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { ImageIcon } from "@phosphor-icons/react/dist/ssr";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 type Props = {
   src: string;
@@ -17,7 +17,6 @@ type Props = {
  */
 export default function WorkImage({ src, alt, sizes, eager }: Props) {
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
-  useEffect(() => setState("loading"), [src]);
 
   if (!src || state === "failed") {
     return (
@@ -27,7 +26,7 @@ export default function WorkImage({ src, alt, sizes, eager }: Props) {
     );
   }
 
-  const remote = /^https?:\/\//.test(src);
+  const unoptimized = /^https?:\/\//.test(src) || src.endsWith(".webp");
   return (
     <>
       {state === "loading" && <div className="absolute inset-0 animate-pulse bg-ivory/[0.06]" aria-hidden />}
@@ -36,7 +35,7 @@ export default function WorkImage({ src, alt, sizes, eager }: Props) {
         alt={alt}
         fill
         sizes={sizes}
-        unoptimized={remote}
+        unoptimized={unoptimized}
         loading={eager ? "eager" : undefined}
         onLoad={() => setState("ready")}
         onError={() => setState("failed")}
