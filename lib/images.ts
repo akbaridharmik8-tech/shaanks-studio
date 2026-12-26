@@ -2,6 +2,16 @@
 export type Img = { src: string; alt: string };
 
 export const images = {
+  carousel: [
+    { src: "/images/carousel/01.png", focus: "49% 47%", alt: "A gold maang tikka and earrings in a shaft of sunlight" },
+    { src: "/images/carousel/02.png", focus: "50% 40%", alt: "A portrait with gold jhumkas and a stack of bangles" },
+    { src: "/images/carousel/03.png", focus: "52% 42%", alt: "A diamond ring and henna framing a sunlit face" },
+    { src: "/images/carousel/04.png", focus: "54% 41%", alt: "A gold earring beneath a brocade veil" },
+    { src: "/images/carousel/05.png", focus: "51% 41%", alt: "A seated portrait with layers of pearls and a red brocade shawl" },
+    { src: "/images/carousel/06.png", focus: "58% 44%", alt: "A close-up of a gold ring in light filtered through a veil" },
+    { src: "/images/carousel/07.png", focus: "50% 42%", alt: "A model wearing an intricate gold earring and bangles" },
+    { src: "/images/carousel/08.png", focus: "47% 40%", alt: "Dappled light across a gold headpiece and ring" },
+  ],
   concepts: {
     web: { src: "/images/concepts/web.webp", alt: "Desktop and phone layouts for a pearl collection website" },
     bridal: { src: "/images/concepts/bridal.webp", alt: "Crimson Vows social ad for a bridal jeweller" },

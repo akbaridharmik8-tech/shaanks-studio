@@ -2,7 +2,7 @@
 
 ## Editorial direction
 
-The first frame shows a camera photographing a model to introduce Shaanks Studio as a creative agency for jewellers. The opening copy sits below a thin divider with service links on the right. On phones the navigation collapses, the links move out of the hero and the photograph is cropped above the title. Check the camera, diamond necklace and pearl portrait separately when replacing these images.
+Six full-bleed portraits frame a square of frosted glass. The headline sits in the centre of the screen, aligned left within the glass. The three service names in the headline link to the matching services. The wall uses three columns on wide screens and two on narrow phones. Keep the upper and lower portraits visible around the title.
 
 The light portfolio contrasts with the dark services section. Use `#fafafa` for the work surface, `#100b09` for the dark stage and a restrained amber light behind the jewellery. Compact buttons have corners of 5 to 6 pixels. Keep overlays readable over the brightest frame.
 
@@ -28,7 +28,7 @@ Use Inter Tight at medium weight with tight tracking for titles and regular weig
 
 ## Layout and motion
 
-- The first image loads immediately. Swiping and arrow buttons reveal the next photo through an animated crop. The film loads on demand.
+- The hero uses eight portraits. Each change brings a new layer forward in each window with a staggered vertical transition. A reflection crosses the glass independently. The film loads on demand.
 - The studio summary gains contrast on scroll. Featured work uses one wide image followed by an asymmetric pair. Each image opens the project viewer.
 - The button below the three featured concepts opens the complete portfolio. Services follow directly below it.
 - Keep keyboard navigation, touch gestures and reduced-motion support available in the viewer.

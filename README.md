@@ -18,7 +18,8 @@ Open http://localhost:3000. For a production build, run `npm run lint`, `npm run
 Shaanks Studio offers digital marketing, website design and development, and photography for jewellers. The portfolio contains eight labelled creative concepts. The first three are featured on the homepage. The full-screen viewer supports arrow keys, swipe, thumbnails and Escape.
 
 - Update branding, contacts, project briefs, services, process and questions in `lib/site.ts`. Keep the WhatsApp number in international format with digits only.
-- `lib/images.ts` maps the portfolio to local WebP assets. The behind-the-scenes opening image is AI-generated. Design mockups in `public/images/concepts/` use illustrative names and independent [photography](docs/photography.md).
+- The hero cycles through eight original PNG portraits in `public/images/carousel/`. Update their order, descriptions and focal points in `lib/images.ts`. Next.js delivers responsive copies. The six portrait positions and transition timing are set in `components/sections/hero/PortraitWall.tsx` and `components/sections/Hero.tsx`.
+- Design mockups in `public/images/concepts/` use illustrative names and independent [photography](docs/photography.md).
 - The 18-second studio reel in `public/shaanks.mp4` loads on demand. It includes campaign examples, desktop and phone layouts, photoshoot references, instrumental music and the studio email. Update the video and preview card when replacing those examples.
 - When adding real work, confirm publication rights and update the project descriptions and concept labels. Keep examples distinct from commissioned work.
 
@@ -34,9 +35,10 @@ Review example projects, services, budget options, site terms and privacy copy f
 `DESIGN.md` covers typography, page layout, motion and photography. Update global tokens in `app/globals.css` and the landing page styling in `app/motion.css`. Print palette references are listed in `lib/brand.ts` and on `/brand`.
 
 ### Regenerating the share image
-`app/opengraph-image.jpg` is a screenshot of the internal page `/studio/og`, which shows a jewellery photoshoot. After changing the brand name, headline or hero photograph, open that page at 1200×630 and save a new screenshot as `app/opengraph-image.jpg`.
+`app/opengraph-image.jpg` shows the opening portraits and studio headline. After changing the brand name, headline or portraits, open the internal page `/studio/og` at 1200×630 and save a new screenshot as `app/opengraph-image.jpg`.
 
 ## Accessibility
 - Each project has a labelled button.
 - **Work viewer:** a proper dialog. It moves focus to Close, Esc closes it, focus returns to the photo you opened, and arrow keys and swipe change the project.
-- **Reduced motion:** visitors who prefer it get a static portfolio layout and native scrolling. The studio statement appears at full contrast.
+- Use the carousel arrows, swipe horizontally or press the arrow keys while the hero has focus. The pause button stops automatic changes. The carousel also stops when the showreel is open or the hero leaves the viewport.
+- Reduced motion disables automatic changes, tilt and reflections. The carousel still works manually. Visitors get a static portfolio layout and native scrolling. The studio statement appears at full contrast.

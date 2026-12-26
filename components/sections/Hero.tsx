@@ -1,89 +1,104 @@
 "use client";
 
-import { useRef, useState } from "react";
-import Image from "next/image";
-import { ArrowUpRightIcon, ArrowDownRightIcon, ArrowLeftIcon, ArrowRightIcon, PlayIcon } from "@phosphor-icons/react/dist/ssr";
-import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, PauseIcon, PlayIcon,
+} from "@phosphor-icons/react/dist/ssr";
+import { motion, useInView, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { useMedia } from "../ui/useMedia";
-import { EASE_LUXE } from "../ui/Reveal";
-import { services, site } from "@/lib/site";
+import HeroCopy from "./hero/HeroCopy";
+import { site } from "@/lib/site";
 import { images } from "@/lib/images";
+import PortraitWall from "./hero/PortraitWall";
 import Showreel from "./hero/Showreel";
+
+const total = images.carousel.length;
+const formatNumber = (value: number) => String(value).padStart(2, "0");
+const spring = { stiffness: 68, damping: 18 };
 
 export default function Hero() {
   const section = useRef<HTMLElement>(null);
+  const inView = useInView(section);
   const reduced = useMedia("(prefers-reduced-motion: reduce)", true);
-  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [reel, setReel] = useState(false);
-  const { scrollYProgress: progress } = useScroll({ target: section, offset: ["start start", "end start"] });
-  const scale = useTransform(progress, [0, 1], [1.035, 1.24]);
-  const y = useTransform(progress, [0, 1], ["0%", "28%"]);
-  const opacity = useTransform(progress, [0, .95], [1, .24]);
-  const shift = useMotionValue(0);
-  const x = useSpring(shift, { stiffness: 68, damping: 18 });
-  const light = useTransform(x, [-1, 1], ["92%", "0%"]);
-  const offset = useTransform(x, [-1, 1], ["-1.35%", "1.35%"]);
-  const start = useRef([0, 0]);
-  const change = (dir: number) => setSlide(i => (i + dir + images.hero.length) % images.hero.length);
-  const photo = images.hero[slide];
+  const [{ index, direction }, setFrame] = useState({ index: 0, direction: 1 });
+  const playing = !paused && !reduced && inView && !reel;
+
+  function change(step: number) {
+    setFrame(current => ({ index: (current.index + step + total) % total, direction: step }));
+  }
+
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setTimeout(() => change(1), 5200);
+    return () => window.clearTimeout(timer);
+  }, [index, playing]);
+
+  const touch = useRef([0, 0]);
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const rotateY = useSpring(pointerX, spring);
+  const rotateX = useSpring(pointerY, spring);
+  const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end start"] });
+  const wallY = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
+  const wallScale = useTransform(scrollYProgress, [0, 1], [1, 1.14]);
+  const cardScale = useTransform(scrollYProgress, [0, .85], [1, .82]);
 
   return (
     <>
       <section ref={section} id="top" className="hero" aria-label={`${site.brand} Studio`}
-        onPointerMove={event => {
-          if (event.pointerType === "mouse" && !reduced) shift.set(1 - 2 * event.clientX / window.innerWidth);
+        aria-roledescription="carousel" data-playing={playing}
+        onPointerMove={e => {
+          if (e.pointerType !== "mouse" || reduced || paused) return;
+          pointerX.set((e.clientX / window.innerWidth - .5) * 8);
+          pointerY.set((.5 - e.clientY / window.innerHeight) * 7);
         }}
-        onPointerLeave={() => shift.set(0)}
-        onTouchStart={e => { start.current = [e.touches[0].clientX, e.touches[0].clientY]; }}
+        onPointerLeave={() => { pointerX.set(0); pointerY.set(0); }}
+        onTouchStart={e => { touch.current = [e.touches[0].clientX, e.touches[0].clientY]; }}
         onTouchEnd={e => {
-          const dx = e.changedTouches[0].clientX - start.current[0];
-          const dy = e.changedTouches[0].clientY - start.current[1];
-          if (Math.abs(dx) > Math.max(55, Math.abs(dy) * 1.5)) change(dx < 0 ? 1 : -1);
+          const dx = e.changedTouches[0].clientX - touch.current[0];
+          const dy = e.changedTouches[0].clientY - touch.current[1];
+          if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.5)) change(dx < 0 ? 1 : -1);
+        }}
+        onKeyDown={e => {
+          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+            e.preventDefault();
+            change(e.key === "ArrowRight" ? 1 : -1);
+          }
         }}
       >
-        <motion.div className="hero-plates" style={reduced ? {} : { scale, x: offset, y, opacity }}>
-          <AnimatePresence initial={false}>
-            <motion.div className={`hero-photo photo-${slide}`} key={slide}
-              initial={{ clipPath: "inset(100% 0 0)", scale: 1.18 }}
-              animate={{ clipPath: "inset(0% 0 0)", scale: 1 }}
-              exit={{ scale: .99, opacity: 0 }}
-              transition={{ duration: reduced ? 0 : 1.05, ease: EASE_LUXE }}>
-              <Image alt={photo.alt} src={photo.src} fill unoptimized loading="eager" fetchPriority="high" draggable={false} />
-            </motion.div>
-          </AnimatePresence>
-          {!reduced && <motion.div className="light-leak" style={{ left: light }} />}
+        <motion.div className="hero-backdrop" style={reduced ? {} : { y: wallY, scale: wallScale }}>
+          <PortraitWall index={index} direction={direction} reduced={reduced} />
         </motion.div>
-        <div className="frame-ticks" aria-hidden>{Array.from({ length: 6 }, (_, i) => <span key={i}>[ ]</span>)}</div>
-        <div className="hero-info">
-          <div>
-            <p className="label">Creative & digital agency</p>
-            <h1 className="display">
-              <span><b>Marketing, websites</b></span>{" "}
-              <span><b>&amp; photoshoots</b></span>{" "}
-              <span><b><em>for jewellery brands.</em></b></span>
-            </h1>
-          </div>
-          <nav className="hero-directory" aria-label="Explore our services">
-            <a href="#services" className="label">Our services <ArrowDownRightIcon aria-hidden /></a>
-            <div>
-              {services.map(service => (
-                <a key={service.no} href={"#service-" + service.no}>
-                  {service.title}<ArrowDownRightIcon aria-hidden />
-                </a>
-              ))}
-            </div>
-          </nav>
-        </div>
-        <div className="hero-foot">
-          <div className="hero-actions">
+
+        <motion.div className="hero-glass" style={reduced ? {} : {
+          transformPerspective: 1400, rotateY, rotateX, scale: cardScale,
+        }}>
+          <HeroCopy>
             <a className="brief-link" href="#contact">Start a project <ArrowUpRightIcon aria-hidden /></a>
-            <button type="button" className="watch" onClick={() => setReel(true)} aria-label="Play showreel">
-              <PlayIcon weight="fill" aria-hidden /> Showreel <span>00:18</span>
-            </button>
-          </div>
-          <div className="slide-controls" role="group" aria-label="Featured photographs">
-            <span className="label" aria-live="polite">0{slide + 1} / 0{images.hero.length}</span>
+          </HeroCopy>
+        </motion.div>
+
+        <div className="hero-foot">
+          <button type="button" className="watch" onClick={() => setReel(true)} aria-label="Play showreel">
+            <span><PlayIcon weight="fill" aria-hidden /></span> Showreel <small>00:18</small>
+          </button>
+          <a href="#studio" className="hero-scroll label">Scroll to explore <ArrowDownIcon aria-hidden /></a>
+          <div className="slide-controls" role="group" aria-label="Portrait carousel">
+            <span className="slide-count label" aria-hidden>
+              {formatNumber(index + 1)} <i /> {formatNumber(total)}
+            </span>
+            <span className="sr-only" aria-live={playing ? "off" : "polite"} aria-atomic="true">
+              {index + 1} of {total}. {images.carousel[index].alt}
+            </span>
             <button type="button" aria-label="Previous photograph" onClick={() => change(-1)}><ArrowLeftIcon /></button>
+            {!reduced && (
+              <button type="button" className="toggle-slides" aria-label={paused ? "Play carousel" : "Pause carousel"}
+                onClick={() => setPaused(current => !current)}>
+                {paused ? <PlayIcon weight="fill" /> : <PauseIcon weight="fill" />}
+              </button>
+            )}
             <button type="button" aria-label="Next photograph" onClick={() => change(1)}><ArrowRightIcon /></button>
           </div>
         </div>

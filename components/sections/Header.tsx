@@ -70,14 +70,15 @@ export default function Header() {
             {NAV.slice(0, 3).map(([id, label]) => (
               <a key={id} href={`#${id}`}><span><i data-next={label}>{label}</i></span></a>
             ))}
-            <a href="#contact" className="project-link"><span><i data-next="Get in touch">Get in touch</i></span><ArrowUpRightIcon aria-hidden /></a>
           </nav>
-          <Clock />
           <button type="button" className="menu-trigger" aria-haspopup="dialog" aria-label="Open menu" onClick={() => {
             menu.current?.showModal();
             lenis?.stop();
           }}><span /><span /></button>
-          <a href="#contact" className="mobile-contact">Get in touch</a>
+          <div className="mast-contact">
+            {mode === "compact" && <Clock />}
+            <a href="#contact" className="project-link">Get in touch <ArrowUpRightIcon aria-hidden /></a>
+          </div>
         </div>
       </header>
       <dialog ref={menu} className="mobile-panel" aria-label="Menu" onClose={() => lenis?.start()} data-lenis-prevent>

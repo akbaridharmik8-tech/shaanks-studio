@@ -1,5 +1,7 @@
 # Shaanks Studio photography
 
+The eight original PNGs in `carousel/` come from the provided `image.zip`. Files are numbered in the order the distinct portraits appeared in the brief. The carousel and social preview use this set. Cropping and motion are applied in the browser.
+
 The camera scene in `hero/studio.webp` is an AI-generated illustration of a photoshoot. The studio reel and design examples use it alongside mockups and licensed stock photographs.
 
 The stock photographs below are sourced from [Pexels](https://www.pexels.com/license/). They illustrate sample projects, services and the studio film. Replace them with client work before claiming them as studio commissions.
