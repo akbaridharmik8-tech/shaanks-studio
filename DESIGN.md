@@ -2,7 +2,9 @@
 
 ## Editorial direction
 
-Six full-bleed portraits frame a square of frosted glass. The headline sits in the centre of the screen, aligned left within the glass. The three service names in the headline link to the matching services. The wall uses three columns on wide screens and two on narrow phones. Keep the upper and lower portraits visible around the title.
+Six full-bleed portraits frame a clear glass panel. The headline sits in the centre of the screen, aligned left within the glass. The three service names in the headline link to the matching services. The wall uses three columns on wide screens and two on narrow phones. Keep the upper and lower portraits visible around the title.
+
+The glass refracts the moving backdrop with an SVG displacement map. Its corner radius matches the panel at 16%. To change that radius, update the CSS and `scripts/generate-lens.mjs`, then run `node scripts/generate-lens.mjs`. The tint and edge highlights also work in browsers without SVG backdrop filters.
 
 The light portfolio contrasts with the dark services section. Use `#fafafa` for the work surface, `#100b09` for the dark stage and a restrained amber light behind the jewellery. Compact buttons have corners of 5 to 6 pixels. Keep overlays readable over the brightest frame.
 

@@ -4,6 +4,16 @@ import { Glint } from "@/components/ui/Wordmark";
 export default function HeroCopy({ children }: { children: ReactNode }) {
   return (
     <div className="hero-copy">
+      <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="hero-lens" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox"
+            primitiveUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
+            <feImage href="/images/hero/glass-lens.png" x="0" y="0" width="1" height="1"
+              preserveAspectRatio="none" result="lens" />
+            <feDisplacementMap in="SourceGraphic" in2="lens" xChannelSelector="R" yChannelSelector="G" scale=".38" />
+          </filter>
+        </defs>
+      </svg>
       <p className="label"><Glint /> Creative &amp; digital agency</p>
       <h1 className="display hero-directory">
         <span><a href="#service-01">Marketing,</a></span>{" "}
