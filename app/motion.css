@@ -78,7 +78,12 @@ button, summary, select { cursor: pointer; }
   background: linear-gradient(180deg, #0c0605ab, #140a0610 19%, #0d080506 67%, #0b050497 100%);
 }
 .portrait-wall { display: grid; grid-template: repeat(2,1fr) / repeat(3,1fr); }
-.portrait-window { position: relative; overflow: hidden; perspective: 1150px; background: #23130c; }
+.portrait-wall { gap: clamp(4px,.55vw,10px); padding: clamp(4px,.55vw,10px); background: #100a08; }
+.portrait-window { border-radius: clamp(12px,1.45vw,26px); position: relative; overflow: hidden; perspective: 1150px; background: #23130c; }
+.portrait-window::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 1;
+  border: 1px solid #ffead791; box-shadow: inset 0 0 5px #29110144;
+}
 .portrait-layer { overflow: hidden; backface-visibility: hidden; }
 .portrait-layer img {
   object-fit: cover; animation: portrait-push 8.5s cubic-bezier(.3,.05,.4,1) both;
@@ -102,15 +107,21 @@ button, summary, select { cursor: pointer; }
   backdrop-filter: saturate(1.12) brightness(.88);
   backdrop-filter: url("#hero-lens") saturate(1.12) brightness(.88) blur(.65px);
   box-shadow: inset 1px 1px 2px #fff7, inset -1px -1px 2px #fff6,
-    inset 0 0 7px #fff2, inset 0 0 0 2px #22150639, 0 12px 30px #11060254, 0 2px 4px #16090030;
+    inset 0 0 0 5px #14051950, inset 0 0 16px 7px #10071d88, inset 0 0 0 2px #22150639, 0 12px 30px #11060254, 0 2px 4px #16090030;
 }
 .hero-glass::before, .hero-glass::after { content: ""; position: absolute; pointer-events: none; }
 .hero-glass::before {
-  inset: 0; border-radius: inherit; padding: 1.5px;
-  background: linear-gradient(133deg, #fff, #fffe 14%, #fff1 28%, #fff3 43%, #fff1 62%, #fffd 86%, #fff9);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
+  inset: 0; border-radius: inherit;
+  background: url("/images/hero/glints.svg") center / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+  animation: glints 5.2s ease-in-out infinite;
 }
+@keyframes glints {
+  0%,100% { opacity: .76; }
+  42% { opacity: 1; }
+  74% { opacity: .62; }
+}
+.hero[data-playing=false] .hero-glass::before { animation-play-state: paused; }
 .hero-glass::after {
   top: -30%; height: 160%; width: 58%; left: 0;
   background: linear-gradient(90deg, transparent, #ffede607 26%, #ffffff23 50%, #ffffff0a 63%, transparent 94%);
@@ -192,7 +203,7 @@ button, summary, select { cursor: pointer; }
   .slide-count { gap: 7px; margin-right: 5px; font-size: .71rem; }
   .slide-count i { width: 22px; }
   .slide-controls { gap: 5px; }
-  .hero-glass::before { padding: 1px; }
+
 }
 @media (max-width: 372px) {
   .slide-count { display: none; }

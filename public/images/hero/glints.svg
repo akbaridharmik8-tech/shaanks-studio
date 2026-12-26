@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+ <defs>
+  <linearGradient id="strip">
+   <stop stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#ff50ba"/><stop offset=".32" stop-color="white"/><stop offset=".57" stop-color="#bb59ff"/><stop offset=".81" stop-color="#28cbff"/><stop offset="1" stop-color="#a3adff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="ice">
+   <stop stop-color="#a8caff" stop-opacity="0"/><stop offset=".65" stop-color="#cde5ff"/><stop offset=".92" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter>
+  <g id="edge">
+   <path fill="url(#strip)" d="M34 26Q57 1 109 2H500Q548 2 569 32Q543 6 496 7Q149 4 108 8Q62 6 34 26"/>
+   <path fill="url(#ice)" d="M199 18C360 27 423 12 493 13C521 14 547 19 548 34C539 43 530 25 492 25C388 28 366 41 199 18Z"/>
+   <path fill="url(#ice)" d="M39 49Q66 13 115 15Q79 19 63 34Q44 57 39 49"/>
+   <path d="M95 10Q234 18 392 10Q203 22 95 10" fill="#fff" opacity=".66"/>
+  </g>
+  <g id="sides">
+   <path fill="url(#ice)" d="M72 14Q210 12 377 18Q234 28 90 26Q53 24 72 14"/>
+   <path fill="url(#strip)" d="M60 3Q247 1 548 4Q445 12 60 3"/>
+   <path fill="white" d="M520 8Q554 10 574 43Q548 12 520 14Z"/>
+  </g>
+  <g id="lights">
+   <use href="#edge"/><use href="#edge" transform="rotate(180 300 300)"/>
+   <use href="#sides" transform="rotate(90 300 300)"/><use href="#sides" transform="rotate(270 300 300)"/>
+  </g>
+ </defs>
+ <use href="#lights" filter="url(#glow)" opacity=".95"/>
+ <use href="#lights"/>
+</svg>

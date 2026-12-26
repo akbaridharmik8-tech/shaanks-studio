@@ -18,7 +18,7 @@ for (let i = 0; i < size * size; i++) {
   const ny = Math.max(0, Math.abs(y) - (.5 - radius));
   const length = Math.hypot(nx, ny);
   const edge = Math.max(0, 1 - Math.max(0, radius - length) / bevel);
-  const bend = .065 * edge ** 2.2;
+  const bend = .079 * edge ** 2.2;
   const normalX = Math.sign(x) * nx / (length || 1);
   const normalY = Math.sign(y) * ny / (length || 1);
 
@@ -29,6 +29,8 @@ for (let i = 0; i < size * size; i++) {
   const shiftY = y * zoom + bend * (normalY + x * .64) + .062 - .064 * edge;
   data[i * 3] = encode(shiftX);
   data[i * 3 + 1] = encode(shiftY);
+  // The blue channel masks a second, more steeply bent reflection of the live scene.
+  data[i * 3 + 2] = Math.round(255 * (.67 * Math.exp(-(((edge - .72) / .17) ** 2)) + .28 * edge ** 4));
 }
 
 await sharp(data, { raw: { width: size, height: size, channels: 3 } })

@@ -10,7 +10,11 @@ export default function HeroCopy({ children }: { children: ReactNode }) {
             primitiveUnits="objectBoundingBox" colorInterpolationFilters="sRGB">
             <feImage href="/images/hero/glass-lens.png" x="0" y="0" width="1" height="1"
               preserveAspectRatio="none" result="lens" />
-            <feDisplacementMap in="SourceGraphic" in2="lens" xChannelSelector="R" yChannelSelector="G" scale=".38" />
+            <feDisplacementMap in="SourceGraphic" in2="lens" xChannelSelector="R" yChannelSelector="G" scale=".38" result="glass" />
+            <feDisplacementMap in="SourceGraphic" in2="lens" xChannelSelector="R" yChannelSelector="G" scale=".71" result="reflection" />
+            <feColorMatrix in="lens" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="rim" />
+            <feComposite in="reflection" in2="rim" operator="in" result="shine" />
+            <feBlend in="glass" in2="shine" mode="screen" />
           </filter>
         </defs>
       </svg>
