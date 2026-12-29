@@ -118,6 +118,7 @@ export default function ServiceJourney({ standalone = false }: { standalone?: bo
                     }}>
                       {s.action} <ArrowUpRightIcon aria-hidden />
                     </a>
+                    <a className="inline-block px-4 py-3 text-sm underline underline-offset-4" href={"/services/" + s.slug}>Explore {s.short.toLowerCase()}</a>
                   </motion.div>
                 </div>
               </article>

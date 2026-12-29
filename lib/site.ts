@@ -16,6 +16,7 @@ export const waLink = (text: string) => `https://wa.me/${site.whatsapp}?text=${e
 export const services = [
   {
     no: "01",
+    slug: "marketing",
     title: "Digital marketing",
     short: "Marketing",
     line: "Tell us which collection you want to promote and who you want to reach. We plan the posts, produce reels and run ads that lead to your website or WhatsApp.",
@@ -26,6 +27,7 @@ export const services = [
   },
   {
     no: "02",
+    slug: "websites",
     title: "Website design & development",
     short: "Websites",
     line: "We build mobile-friendly websites for jewellers, from a catalogue with WhatsApp enquiries to a full ecommerce store. Customers can browse by collection, request a viewing or order online.",
@@ -36,6 +38,7 @@ export const services = [
   },
   {
     no: "03",
+    slug: "photoshoots",
     title: "Jewellery photoshoots",
     short: "Photoshoots",
     line: "We plan each shot around where the image will appear. Get close-ups for product pages, portraits for your campaign and vertical videos for social media.",

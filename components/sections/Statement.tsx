@@ -8,6 +8,7 @@ import { Glint } from "../ui/Wordmark";
 import WorkImage from "../ui/WorkImage";
 import { images } from "@/lib/images";
 import { site } from "@/lib/site";
+import ServiceFan from "./ServiceFan";
 
 const first = `At ${site.brand} Studio, we help jewellers launch new collections. We shoot the pieces, build the website and run campaigns that bring customers to`.split(" ");
 const ending = "your store or showroom.".split(" ");
@@ -36,6 +37,7 @@ export default function Statement({ standalone = false }: { standalone?: boolean
         <Heading className="display text-3xl">{standalone ? "About Shaanks Studio" : "What is jewellery marketing?"}</Heading>
         <p className="mt-4 text-lg leading-relaxed text-taupe">Jewellery marketing helps buyers discover a collection and decide what to try on or buy. Shaanks Studio helps jewellery retailers and designers launch collections with photography, websites and ads that lead to showroom visits or online orders.</p>
       </div>
+      <ServiceFan />
       <div className="statement">
         <div className="studio-line">
           <a href="/portfolio" className="label">View portfolio <ArrowDownRightIcon /></a>

@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absolute("/jewellery-website-guide") },
     { url: absolute("/photoshoot-checklist") },
     { url: absolute("/services") },
+    ...services.map(s => ({ url: absolute("/services/" + s.slug) })),
     { url: absolute("/portfolio") },
     { url: absolute("/process") },
     { url: absolute("/faq") },

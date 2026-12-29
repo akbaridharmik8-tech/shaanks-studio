@@ -1,3 +1,4 @@
 main [style*="opacity"], main [style*="transform"] { opacity: 1 !important; transform: none !important; }
 @layer base { #services [hidden] { display: block !important; } }
 .brief-form, .menu-trigger, .watch, .slide-controls, .service-row button svg { display: none !important; }
+.service-fan { display: flex; justify-content: space-around; }
