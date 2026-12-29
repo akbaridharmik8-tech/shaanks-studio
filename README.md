@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. For a production build, run `npm run lint`, `npm run build` and `npm start` in order. Set `site.url` or the optional build variable `SITE_URL` to your public origin so social previews use the correct hostname. On Vercel, the production domain is used when available.
+Open http://localhost:3000. For a production build, run `npm run lint`, `npm run build` and `npm start` in order. Set `site.url` or the optional build variable `SITE_URL` to your public origin so social previews use the correct hostname. The default is the published Shaanks Studio workers.dev origin.
 
 ## Agency portfolio
 
@@ -42,3 +42,13 @@ Review example projects, services, budget options, site terms and privacy copy f
 - **Work viewer:** a proper dialog. It moves focus to Close, Esc closes it, focus returns to the photo you opened, and arrow keys and swipe change the project.
 - Use the carousel arrows, swipe horizontally or press the arrow keys while the hero has focus. The pause button stops automatic changes. The carousel also stops when the showreel is open or the hero leaves the viewport.
 - Reduced motion disables automatic changes, tilt and reflections. The carousel still works manually. Visitors get a static portfolio layout and native scrolling. The studio statement appears at full contrast.
+
+## Cloudflare static export
+
+Run `CF_PAGES=1 npm run build` with Node 22 or 24 and deploy the entire `out` directory.
+Use `SITE_URL` for a new production domain, then rebuild. The sitemap, social cards,
+canonical URLs, structured data and llms.txt share this origin.
+
+The npm scripts generate WebP portraits from the original PNGs before development and builds.
+The Cloudflare export also generates `out/_headers` with hashes for inline scripts.
+Deploy the headers and HTML together and avoid HTML transforms that change inline scripts.

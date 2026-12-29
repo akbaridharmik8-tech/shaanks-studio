@@ -166,10 +166,10 @@ button, summary, select { cursor: pointer; }
 }
 .watch, .slide-controls, .slide-count, .hero-scroll { display: flex; align-items: center; }
 .watch { gap: .75em; justify-self: start; font-weight: 480; font-size: clamp(14px,1.14vw,19px); }
-.watch small { font: .72em var(--font-mono); color: #fff9; }
+.watch small { font: .72em var(--font-mono); color: #fffe; }
 .slide-controls { gap: 7px; justify-self: end; }
 .slide-controls button, .watch span {
-  display: grid; place-items: center; height: clamp(42px,3.2vw,54px); aspect-ratio: 1;
+  display: grid; place-items: center; height: clamp(44px,3.2vw,54px); aspect-ratio: 1;
   border: 1px solid #ffffff78; border-radius: 50%; font-size: 19px;
   background: #1a0d070f; backdrop-filter: blur(10px); transition: background .3s, color .3s;
 }
@@ -379,7 +379,7 @@ button, summary, select { cursor: pointer; }
 .brief-field { display: grid; gap: 5px; }
 .brief-field > span { font-weight: 500; font-size: .915rem; }
 .brief-field :is(input, select, textarea) { border: none; border-radius: 0; border-bottom: 1px solid #211e1a45; display: block; width: 100%; font: inherit; padding: 9px 0; transition: border-color .25s; }
-.brief-field :is(input,textarea)::placeholder { color: #746d67; }
+.brief-field :is(input,textarea)::placeholder { color: #665d56; }
 .brief-field textarea { resize: vertical; min-height: 82px; }
 .brief-actions { display: grid; gap: 10px; grid-template-columns: 1.2fr 1fr; }
 .brief-actions .btn { gap: 8px; padding-inline: 10px; }

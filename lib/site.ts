@@ -91,10 +91,12 @@ export const process = [
 ];
 
 export const faq = [
+  { q: "What does Shaanks Studio do for jewellery brands?", a: "Shaanks Studio photographs jewellery, builds catalogue and ecommerce websites, and runs digital campaigns. For a bridal launch, for example, we can photograph the collection, build a page for it and run ads that invite customers to book a showroom visit." },
+  { q: "Should I choose a catalogue or an online store?", a: "Choose a catalogue if customers usually ask about custom sizing, request a price or visit your showroom before buying. Choose an online store if you can list prices and stock, take payments and ship orders directly." },
   { q: "Can I hire you for just one service?", a: "Yes. You can commission a photoshoot, a website or a marketing campaign on its own. We can also plan all three around the same collection launch." },
   { q: "Can you build a website without online payments?", a: "Yes. A catalogue can show your collections and direct visitors to WhatsApp or a showroom appointment. For online sales, we can plan product pages, a cart and checkout." },
   { q: "What can you manage for my marketing?", a: "We can plan your content, create posts and reels, and manage Meta or Google Ads. We choose what to track together, such as qualified WhatsApp enquiries, appointments or online orders." },
   { q: "Can you work with photos I already have?", a: "Yes. Share the images you have permission to use. We’ll review their quality and suggest any missing angles or formats for the website and campaign." },
   { q: "What do you need for a jewellery photoshoot?", a: "Send the approximate number of pieces, reference images, where the photos will appear and your target date. We can then discuss styling, models, location and how the pieces will be handled." },
-  { q: "How do I get a quote and timeline?", a: "Send your requirements below with your preferred launch date. A website quote depends on features and catalogue size, a shoot on the shot list, and a campaign on the channels and creative work involved." },
+  { q: "How do I get a quote and timeline?", a: "Share your collection size, the services you need and your target date with Shaanks Studio by WhatsApp or email. A website quote depends on features and catalogue size, a shoot on the shot list, and a campaign on the channels and creative work involved." },
 ];

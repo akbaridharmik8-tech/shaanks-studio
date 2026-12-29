@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: `Privacy | ${site.brand} Studio` };
+export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
+  description: "How Shaanks Studio prepares your enquiry on your device and shares drafts through WhatsApp or email.",
+  title: `Privacy | ${site.brand} Studio`,
+};
 
 export default function Privacy() {
   return (

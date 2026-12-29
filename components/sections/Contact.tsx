@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { services, site, waLink } from "@/lib/site";
 import { MaskLines, Reveal, SectionLabel } from "@/components/ui/Reveal";
 import { useProjectBrief } from "@/components/ui/ProjectBrief";
@@ -21,6 +21,8 @@ function Field({ label, id, ...rest }: { label: string; id: string } & React.Inp
 export default function Contact() {
   const { selected, setSelected } = useProjectBrief();
   const [channel, setChannel] = useState<"email" | "whatsapp" | null>(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [error, setError] = useState("");
 
   return (
@@ -56,7 +58,7 @@ export default function Contact() {
           </Reveal>
         </div>
         <Reveal className="lg:col-span-7 xl:col-span-6 xl:col-start-7" delay={0.1}>
-          <form className="brief-form" onInput={() => { setError(""); setChannel(null); }}
+          <form method="post" className="brief-form" onInput={() => { setError(""); setChannel(null); }}
             onSubmit={event => {
               event.preventDefault();
               const form = event.currentTarget;
@@ -113,7 +115,7 @@ export default function Contact() {
               <p className="mt-2 text-sm text-taupe">Select as many as you like, or leave this open.</p>
             </fieldset>
             <div className="grid gap-6 sm:grid-cols-2">
-              <Field id="name" label="Your name" placeholder="Full name" maxLength={80} autoComplete="name" required />
+              <Field id="name" label="Your name (required)" placeholder="Full name" maxLength={80} autoComplete="name" required />
               <Field id="brand" label="Brand or store" placeholder="Business name" maxLength={100} autoComplete="organization" />
               <Field id="phone" label="Mobile (optional)" placeholder="Contact number" maxLength={22} type="tel" autoComplete="tel" />
               <label className="brief-field"><span>Estimated budget</span>
@@ -126,8 +128,8 @@ export default function Contact() {
             </label>
             <div>
               <div className="brief-actions">
-                <button type="submit" className="btn btn-primary" value="whatsapp"><WhatsappLogoIcon size={20} aria-hidden />Send via WhatsApp</button>
-                <button type="submit" className="btn btn-secondary" value="email"><EnvelopeSimpleIcon size={20} aria-hidden />Send via email</button>
+                <button disabled={!ready} type="submit" className="btn btn-primary" value="whatsapp"><WhatsappLogoIcon size={20} aria-hidden />Open WhatsApp draft</button>
+                <button disabled={!ready} type="submit" className="btn btn-secondary" value="email"><EnvelopeSimpleIcon size={20} aria-hidden />Open email draft</button>
               </div>
               {error ? <p role="alert" className="mt-3 text-sm text-red-800">{error}</p> :
                 <p role="status" className="mt-3 text-sm text-taupe">

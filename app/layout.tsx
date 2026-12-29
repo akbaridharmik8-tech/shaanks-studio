@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { origin } from "@/lib/search";
 import { site } from "@/lib/site";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import "./globals.css";
@@ -22,17 +23,16 @@ const mono = localFont({
   variable: "--font-fragment",
 });
 
-const canonicalOrigin = site.url || process.env.SITE_URL || process.env.CF_PAGES_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
-
 export const metadata: Metadata = {
-  metadataBase: new URL(canonicalOrigin || "http://localhost:3000"),
+  metadataBase: new URL(origin),
   title: `${site.brand} Studio | ${site.descriptor}`,
   description: site.tagline,
   openGraph: {
     title: `${site.brand} Studio | ${site.descriptor}`,
     description: site.tagline,
     type: "website",
+    siteName: site.brand + " Studio",
+    locale: "en_IN",
   },
   twitter: { card: "summary_large_image" },
 };
@@ -42,6 +42,9 @@ export const viewport: Viewport = { themeColor: "#110c09" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+      <head>
+        <noscript><link rel="stylesheet" href="/no-script.css" /></noscript>
+      </head>
       <body>
         <a
           href="#main"

@@ -105,21 +105,19 @@ export default function ServiceJourney() {
                   </button>
                 </h3>
                 <div id={`details-${s.no}`} hidden={!selected}>
-                  {selected && (
-                    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: .45, ease: EASE_LUXE }} className="service-description">
-                      <p className="text-base leading-relaxed text-taupe">{s.line}</p>
-                      <ul className="my-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                        {s.points.map(point => <li key={point}>{point}</li>)}
-                      </ul>
-                      {mobile && <Gallery service={service} />}
-                      <a href="#contact" className="service-enquiry" onClick={() => {
-                        setSelected(items => items.includes(s.no) ? items : [...items, s.no]);
-                      }}>
-                        {s.action} <ArrowUpRightIcon aria-hidden />
-                      </a>
-                    </motion.div>
-                  )}
+                  <motion.div initial={false} animate={selected || reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                    transition={{ duration: .45, ease: EASE_LUXE }} className="service-description">
+                    <p className="text-base leading-relaxed text-taupe">{s.line}</p>
+                    <ul className="my-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                      {s.points.map(point => <li key={point}>{point}</li>)}
+                    </ul>
+                    {mobile && selected && <Gallery service={service} />}
+                    <a href="#contact" className="service-enquiry" onClick={() => {
+                      setSelected(items => items.includes(s.no) ? items : [...items, s.no]);
+                    }}>
+                      {s.action} <ArrowUpRightIcon aria-hidden />
+                    </a>
+                  </motion.div>
                 </div>
               </article>
             );

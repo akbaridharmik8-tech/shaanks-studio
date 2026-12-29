@@ -15,7 +15,7 @@ const subjects = ["Digital marketing", "Website design", "Product photography", 
 
 function Word({ word, i, progress }: { word: string; i: number; progress: MotionValue<number> }) {
   const size = first.length + ending.length;
-  const opacity = useTransform(progress, [i / (size + 2), (i + 3) / (size + 2)], [.23, 1]);
+  const opacity = useTransform(progress, [i / (size + 2), (i + 3) / (size + 2)], [.62, 1]);
   return <motion.span style={{ opacity }}>{word}</motion.span>;
 }
 
