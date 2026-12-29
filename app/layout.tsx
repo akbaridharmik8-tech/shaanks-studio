@@ -22,7 +22,7 @@ const mono = localFont({
   variable: "--font-fragment",
 });
 
-const canonicalOrigin = site.url || process.env.SITE_URL ||
+const canonicalOrigin = site.url || process.env.SITE_URL || process.env.CF_PAGES_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
 
 export const metadata: Metadata = {
