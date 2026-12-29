@@ -7,6 +7,7 @@ import { works, workStill } from "@/lib/site";
 import { useMedia } from "../ui/useMedia";
 import WorkImage from "../ui/WorkImage";
 import WorkViewer from "./WorkViewer";
+import DriveGallery from "./DriveGallery";
 
 function Project({ index, open }: { index: number; open: () => void }) {
   const work = works[index];
@@ -51,6 +52,7 @@ export default function Atelier({ standalone = false }: { standalone?: boolean }
           </div>
         </div>
       </section>
+      <DriveGallery full={standalone} />
       <WorkViewer index={viewer} onIndex={setViewer} onClose={() => setViewer(null)} />
     </>
   );

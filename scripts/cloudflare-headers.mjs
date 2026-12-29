@@ -12,7 +12,7 @@ if (process.env.CF_PAGES === "1") {
     }
   }
   const policy = "  Content-Security-Policy: default-src 'self'; script-src 'self' " + [...hashes].join(" ") +
-    "; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'";
+    "; style-src 'self' 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com; img-src 'self' data: blob: https://lh3.googleusercontent.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'";
   if (!hashes.size || policy.length >= 2000) throw Error("Check Cloudflare CSP hashes and header length");
   writeFileSync("out/_headers", [
     "/*", policy,

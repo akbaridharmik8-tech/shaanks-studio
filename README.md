@@ -52,3 +52,9 @@ canonical URLs, structured data and llms.txt share this origin.
 The npm scripts generate WebP portraits from the original PNGs before development and builds.
 The Cloudflare export also generates `out/_headers` with hashes for inline scripts.
 Deploy the headers and HTML together and avoid HTML transforms that change inline scripts.
+
+## Drive gallery
+
+The public portfolio workflow checks the linked Google Drive folder at minutes 17 and 47 UTC each hour. GitHub may delay scheduled runs. It reads the public embedded folder listing and commits only image IDs from the top level to lib/gallery.json. The folder must stay accessible to anyone with the link. Only put publishable work there. Google can change the embed markup or limit results for large folders. Check the Refresh public portfolio workflow if photos stop updating.
+
+The homepage and portfolio read the public main branch manifest on load and every five minutes while visible. Images load from Google. The build contains a fallback list. Remove public sharing on an image to revoke access to it, as old lists can persist in builds and Git history.
