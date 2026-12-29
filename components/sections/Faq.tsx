@@ -2,7 +2,8 @@ import { PlusIcon } from "@phosphor-icons/react/dist/ssr";
 import { faq } from "@/lib/site";
 import { MaskLines, Reveal, SectionLabel } from "@/components/ui/Reveal";
 
-export default function Faq() {
+export default function Faq({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -15,12 +16,12 @@ export default function Faq() {
         <div className="md:col-span-4">
           <div className="md:sticky md:top-32">
           <SectionLabel no="04">FAQ</SectionLabel>
-          <h2 className="display display-xl mt-6">
+          <Heading className="display display-xl mt-6">
             <MaskLines lines={["Common", <em key="questions">questions.</em>]} />
-          </h2>
+          </Heading>
           <Reveal>
             <p className="mt-6 max-w-sm text-base text-taupe">
-              Have another question? <a href="#contact" className="underline underline-offset-4">Send it to the studio.</a>
+              Have another question? <a href={standalone ? "/contact" : "#contact"} className="underline underline-offset-4">Send it to the studio.</a>
             </p>
           </Reveal>
           </div>

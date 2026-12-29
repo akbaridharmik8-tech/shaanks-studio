@@ -18,7 +18,8 @@ function Field({ label, id, ...rest }: { label: string; id: string } & React.Inp
   );
 }
 
-export default function Contact() {
+export default function Contact({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   const { selected, setSelected } = useProjectBrief();
   const [channel, setChannel] = useState<"email" | "whatsapp" | null>(null);
   const [ready, setReady] = useState(false);
@@ -30,9 +31,9 @@ export default function Contact() {
       <div className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SectionLabel no="05">Start a project</SectionLabel>
-          <h2 className="display display-xl mt-6">
+          <Heading className="display display-xl mt-6">
             <MaskLines lines={["Tell us about", <>your <em>brand.</em></>]} />
-          </h2>
+          </Heading>
           <Reveal>
             <p className="mt-6 max-w-[24rem] text-lg leading-snug text-taupe">
               Share your plans for a campaign, a website or a photoshoot. We’ll use your brief to discuss scope, timing and a quote.

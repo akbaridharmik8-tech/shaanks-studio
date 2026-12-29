@@ -4,8 +4,8 @@ import { Wordmark } from "../ui/Wordmark";
 import { site, waLink } from "@/lib/site";
 
 const links = [
-  ["#studio", "Studio"], ["#work", "Portfolio"],
-  ["#services", "Services"], ["#process", "Process"], ["#faq", "FAQ"],
+  ["/about", "Studio"], ["/portfolio", "Portfolio"],
+  ["/services", "Services"], ["/process", "Process"], ["/faq", "FAQ"],
 ];
 
 export default function Footer() {
@@ -25,9 +25,9 @@ export default function Footer() {
             <a key={href} href={href} className="capitalize" target="_blank" rel="noopener">{title} <ArrowUpRightIcon aria-hidden /></a>
           ))}
         </div>
-        <a className="footer-project display" href="#contact">Start a <em>project.</em> <ArrowUpRightIcon aria-hidden /></a>
+        <a className="footer-project display" href="/contact">Start a <em>project.</em> <ArrowUpRightIcon aria-hidden /></a>
       </div>
-      <a className="footer-title" href="#top"><Wordmark /></a>
+      <a className="footer-title" href="/"><Wordmark /></a>
       <div className="footer-base">
         <p>© {new Date().getFullYear()} {site.brand} Studio</p>
         <nav aria-label="Legal">

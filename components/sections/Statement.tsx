@@ -19,7 +19,8 @@ function Word({ word, i, progress }: { word: string; i: number; progress: Motion
   return <motion.span style={{ opacity }}>{word}</motion.span>;
 }
 
-export default function Statement() {
+export default function Statement({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 92%", "end 56%"] });
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
@@ -32,12 +33,12 @@ export default function Statement() {
         ))}</div>
       </div>
       <div className="mx-auto max-w-3xl pt-14">
-        <h2 className="display text-3xl">What is jewellery marketing?</h2>
+        <Heading className="display text-3xl">{standalone ? "About Shaanks Studio" : "What is jewellery marketing?"}</Heading>
         <p className="mt-4 text-lg leading-relaxed text-taupe">Jewellery marketing helps buyers discover a collection and decide what to try on or buy. Shaanks Studio helps jewellery retailers and designers launch collections with photography, websites and ads that lead to showroom visits or online orders.</p>
       </div>
       <div className="statement">
         <div className="studio-line">
-          <a href="#work" className="label">View portfolio <ArrowDownRightIcon /></a>
+          <a href="/portfolio" className="label">View portfolio <ArrowDownRightIcon /></a>
           <div className="studio-inset">
             <span>Choose one service or bring us in for the whole launch.</span>
             <div><WorkImage {...portrait} sizes="12vw" /></div>

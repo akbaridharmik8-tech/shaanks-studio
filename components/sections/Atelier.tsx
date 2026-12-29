@@ -32,7 +32,8 @@ function Project({ index, open }: { index: number; open: () => void }) {
   );
 }
 
-export default function Atelier() {
+export default function Atelier({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   const [viewer, setViewer] = useState<number | null>(null);
   return (
     <>
@@ -40,7 +41,7 @@ export default function Atelier() {
         <div className="selected container-x">
           <div className="work-label">
             <p className="label">Concept portfolio</p>
-            <h2 className="display">Sample <em>projects.</em></h2>
+            <Heading className="display">Sample <em>projects.</em></Heading>
           </div>
           <div className="projects">
             {[0, 1, 2].map(i => <Project key={i} index={i} open={() => setViewer(i)} />)}

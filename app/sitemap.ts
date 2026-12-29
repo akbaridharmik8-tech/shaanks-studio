@@ -9,6 +9,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absolute("/"), images: services.flatMap(s => s.shots.map(shot => absolute(shot.src))) },
     { url: absolute("/jewellery-website-guide") },
     { url: absolute("/photoshoot-checklist") },
+    { url: absolute("/services") },
+    { url: absolute("/portfolio") },
+    { url: absolute("/process") },
+    { url: absolute("/faq") },
+    { url: absolute("/contact") },
+    { url: absolute("/about") },
     { url: absolute("/privacy") },
     { url: absolute("/terms") },
   ];

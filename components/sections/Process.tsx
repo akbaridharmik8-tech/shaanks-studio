@@ -8,7 +8,8 @@ import { MaskLines, Reveal, SectionLabel } from "@/components/ui/Reveal";
 import WorkImage from "@/components/ui/WorkImage";
 import { useMedia } from "@/components/ui/useMedia";
 
-export default function Process() {
+export default function Process({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   const ref = useRef<HTMLElement>(null);
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
@@ -20,9 +21,9 @@ export default function Process() {
       <div className="container-x grid gap-12 lg:grid-cols-2 lg:gap-[8%]">
         <div>
           <SectionLabel no="03">How we work</SectionLabel>
-          <h2 className="display display-xl mt-5">
+          <Heading className="display display-xl mt-5">
             <MaskLines lines={[<>From brief to <em>launch.</em></>]} />
-          </h2>
+          </Heading>
           <ol className="relative mt-12 border-l border-line-light">
             <motion.li aria-hidden className="absolute top-0 -left-px h-full w-px origin-top bg-taupe" style={{ scaleY: reduced ? 1 : scrollYProgress }} />
             {process.map(p => (

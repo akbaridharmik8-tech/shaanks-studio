@@ -275,8 +275,8 @@ button, summary, select { cursor: pointer; }
 .selected { display: grid; grid-template-columns: 20.5% 1fr; padding-block: 12px clamp(30px,5vw,96px); }
 .work-label { position: sticky; top: 32px; align-self: start; }
 .work-label p { color: #686765; }
-.work-label h2 { font-size: clamp(1.5rem,2.15vw,3rem); max-width: 7em; margin-top: 16px; }
-.work-label h2 em { display: block; }
+.work-label :is(h1,h2) { font-size: clamp(1.5rem,2.15vw,3rem); max-width: 7em; margin-top: 16px; }
+.work-label :is(h1,h2) em { display: block; }
 .projects { display: grid; gap: clamp(12px,1.35vw,30px); grid-template-columns: 36% 1fr; align-items: start; }
 .project { text-align: left; }
 .project:first-child { grid-column: 1 / -1; }
@@ -305,8 +305,8 @@ button, summary, select { cursor: pointer; }
   .studio-inset > div { width: 32vw; }
   .selected { display: block; }
   .work-label { position: static; margin-bottom: 22px; }
-  .work-label h2 { margin-top: 10px; max-width: none; font-size: 2.2rem; }
-  .work-label h2 em { display: inline; }
+  .work-label :is(h1,h2) { margin-top: 10px; max-width: none; font-size: 2.2rem; }
+  .work-label :is(h1,h2) em { display: inline; }
   .projects { grid-template-columns: 100%; gap: 32px; }
   .project .project-photo { aspect-ratio: .99; }
   .project:nth-child(2) .project-photo { aspect-ratio: .81; }
@@ -387,4 +387,10 @@ button, summary, select { cursor: pointer; }
   .brief-form { padding: 20px; }
   .brief-options label { padding-inline: 11px; }
   .brief-actions { grid-template-columns: 1fr; }
+}
+
+.studio-page .masthead.top { background: var(--near-black); }
+@media (max-width: 1180px) {
+  .mast-contact .studio-time { display: none; }
+  .mast-links { gap: 1.8vw; }
 }

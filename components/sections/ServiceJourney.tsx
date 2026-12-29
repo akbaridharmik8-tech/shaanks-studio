@@ -30,7 +30,8 @@ function Gallery({ service }: { service: Service }) {
   );
 }
 
-export default function ServiceJourney() {
+export default function ServiceJourney({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
   const { setSelected } = useProjectBrief();
   const [active, setActive] = useState(0);
   const [expanded, setExpanded] = useState(true);
@@ -84,7 +85,7 @@ export default function ServiceJourney() {
         </div>
         <div>
           <SectionLabel no="02">Services</SectionLabel>
-          <h2 className="display display-xl mt-5 mb-10">What we <em>do.</em></h2>
+          <Heading className="display display-xl mt-5 mb-10">What we <em>do.</em></Heading>
           {services.map((s, i) => {
             const selected = expanded && i === active;
             return (
