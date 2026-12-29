@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { ImageIcon } from "@phosphor-icons/react/dist/ssr";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Props = {
   src: string;
@@ -18,6 +18,20 @@ type Props = {
 export default function WorkImage({ src, alt, sizes, eager }: Props) {
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
 
+  const placeholder = useRef<HTMLSpanElement>(null);
+  const [nearby, setNearby] = useState(!!eager);
+  useEffect(() => {
+    if (!placeholder.current || nearby) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setNearby(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "550px" });
+    observer.observe(placeholder.current);
+    return () => observer.disconnect();
+  }, [nearby]);
+
   if (!src || state === "failed") {
     return (
       <div className="absolute inset-0 grid place-items-center bg-ivory/[0.06]" role={alt ? "img" : undefined} aria-label={alt || undefined}>
@@ -25,6 +39,13 @@ export default function WorkImage({ src, alt, sizes, eager }: Props) {
       </div>
     );
   }
+
+  // Native lazy loading can request several screens of portfolio work on slow connections.
+  if (!nearby) return (
+    <span ref={placeholder} className="absolute inset-0">
+      <noscript><img src={src} alt={alt} className="h-full w-full object-cover" /></noscript>
+    </span>
+  );
 
   const unoptimized = /^https?:\/\//.test(src) || src.endsWith(".webp");
   return (

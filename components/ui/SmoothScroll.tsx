@@ -7,11 +7,12 @@ import { useMedia } from "./useMedia";
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   const reduced = useMedia("(prefers-reduced-motion: reduce)", true);
+  const finePointer = useMedia("(pointer: fine)");
   const { scrollYProgress } = useScroll();
   return (
     <MotionConfig reducedMotion="user">
       {!reduced && <motion.div className="reading-progress" aria-hidden style={{ scaleX: scrollYProgress }} />}
-      {!reduced && <ReactLenis root options={{ lerp: 0.105, anchors: true }} />}
+      {!reduced && finePointer && <ReactLenis root options={{ lerp: 0.105, anchors: true }} />}
       {children}
     </MotionConfig>
   );

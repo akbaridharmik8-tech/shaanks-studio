@@ -10,7 +10,8 @@ import HeroCopy from "./hero/HeroCopy";
 import { site } from "@/lib/site";
 import { images } from "@/lib/images";
 import PortraitWall from "./hero/PortraitWall";
-import Showreel from "./hero/Showreel";
+import dynamic from "next/dynamic";
+const Showreel = dynamic(() => import("./hero/Showreel"));
 
 const total = images.carousel.length;
 const formatNumber = (value: number) => String(value).padStart(2, "0");

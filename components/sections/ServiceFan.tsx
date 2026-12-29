@@ -3,6 +3,7 @@
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
+import Portrait from "../ui/Portrait";
 import { images } from "@/lib/images";
 import { services } from "@/lib/site";
 import { useMedia } from "../ui/useMedia";
@@ -18,7 +19,7 @@ function Panel({ index, progress }: { index: number; progress: MotionValue<numbe
   const service = services[index];
   return <motion.a href={"/services/" + service.slug}
     className="fan-panel" style={reduced ? {x: side * 108 + "%"} : { x, rotate, rotateY }}>
-    <img src={photos[index].src} alt="" loading="lazy" />
+    <Portrait photo={photos[index]} sizes="(max-width: 1200px) 28vw, 340px" />
     <span>{service.short} <ArrowUpRightIcon className="hidden sm:inline" aria-hidden /></span>
   </motion.a>;
 }

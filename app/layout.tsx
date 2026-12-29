@@ -19,6 +19,7 @@ const sans = localFont({
   variable: "--font-inter-tight",
 });
 const mono = localFont({
+  preload: false,
   src: "../node_modules/@fontsource/fragment-mono/files/fragment-mono-latin-400-normal.woff2",
   variable: "--font-fragment",
 });

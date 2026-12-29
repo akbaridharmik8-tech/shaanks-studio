@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { ProjectBrief } from "@/components/ui/ProjectBrief";
 import Header from "@/components/sections/Header";
 import Hero from "@/components/sections/Hero";
@@ -49,13 +50,14 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, '\\u003c') }} />
+      <link rel="preload" as="image" href="/images/hero/glints.svg" fetchPriority="high" />
       <Header />
       <ProjectBrief>
         <main id="main">
           <Hero />
-          <Statement />
-          <Atelier />
-          <ServiceJourney />
+          <Suspense fallback={null}><Statement /></Suspense>
+          <Suspense fallback={null}><Atelier /></Suspense>
+          <Suspense fallback={null}><ServiceJourney /></Suspense>
           <section className="container-x section" aria-labelledby="planning">
             <h2 id="planning" className="display display-xl">Where should you <em>start?</em></h2>
             <p className="mt-6 max-w-2xl text-lg">Start with the buying decision your customers find hardest. Compare these three examples before choosing a service.</p>
@@ -77,12 +79,12 @@ export default function Home() {
               </div>
             </div>
           </section>
-          <Process />
-          <Faq />
-          <Contact />
+          <Suspense fallback={null}><Process /></Suspense>
+          <Suspense fallback={null}><Faq /></Suspense>
+          <Suspense fallback={null}><Contact /></Suspense>
         </main>
       </ProjectBrief>
-      <Footer />
+      <Suspense fallback={null}><Footer /></Suspense>
     </>
   );
 }

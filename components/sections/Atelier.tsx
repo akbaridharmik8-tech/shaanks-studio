@@ -6,8 +6,10 @@ import { ArrowBendDownRightIcon, ArrowUpRightIcon, ArrowRightIcon } from "@phosp
 import { works, workStill } from "@/lib/site";
 import { useMedia } from "../ui/useMedia";
 import WorkImage from "../ui/WorkImage";
-import WorkViewer from "./WorkViewer";
+import dynamic from "next/dynamic";
 import DriveGallery from "./DriveGallery";
+
+const WorkViewer = dynamic(() => import("./WorkViewer"));
 
 function Project({ index, open }: { index: number; open: () => void }) {
   const work = works[index];
@@ -53,7 +55,7 @@ export default function Atelier({ standalone = false }: { standalone?: boolean }
         </div>
       </section>
       <DriveGallery full={standalone} />
-      <WorkViewer index={viewer} onIndex={setViewer} onClose={() => setViewer(null)} />
+      {viewer !== null && <WorkViewer index={viewer} onIndex={setViewer} onClose={() => setViewer(null)} />}
     </>
   );
 }

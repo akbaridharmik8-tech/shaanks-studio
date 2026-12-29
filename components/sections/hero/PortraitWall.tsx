@@ -1,13 +1,12 @@
 "use client";
 
-import Image from "next/image";
+import Portrait from "@/components/ui/Portrait";
 import { AnimatePresence, motion } from "motion/react";
 import { images } from "@/lib/images";
 
 // Six windows stay in place while the portraits cycle through them.
-// The two remaining portraits load behind the wall, ready for the first turn.
 const windows = [0, 3, 6, 4, 2, 5];
-const sizes = "(max-aspect-ratio: 3/2) 53vh, 36vw";
+const sizes = "(max-aspect-ratio: 2/3) 50vw, max(34vw, 48vh)";
 const portraits = images.carousel;
 
 type Props = {
@@ -32,19 +31,12 @@ export default function PortraitWall({ index, direction, reduced }: Props) {
                 exit={reduced ? {} : { z: -115, scale: 1.105, transition: { duration: 1.8 } }}
                 transition={reduced ? { duration: 0 } : { duration: 1.25, delay, ease: [.48, .03, .14, 1] }}
               >
-                <Image src={photo.src} alt={photo.alt} fill quality={90} sizes={sizes}
-                  loading="eager" draggable={false} style={{ objectPosition: photo.focus }} />
+                <Portrait photo={photo} sizes={sizes} eager />
               </motion.div>
             </AnimatePresence>
           </div>
         );
       })}
-      <div hidden>
-        {portraits.filter((_, i) => !windows.includes(i)).map(photo => (
-          <Image key={photo.src} src={photo.src} alt={photo.alt} sizes={sizes} width={1} height={1}
-            fetchPriority="low" loading="eager" quality={90} />
-        ))}
-      </div>
     </div>
   );
 }

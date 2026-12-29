@@ -1,10 +1,10 @@
 "use client";
 
-import { motion } from "motion/react";
+import type { CSSProperties } from "react";
 
 export const EASE_LUXE = [0.22, 1, 0.36, 1] as const;
 
-/** Fade + rise on first view. Transform/opacity only. */
+/** Use native scroll timelines with a visible fallback. */
 export function Reveal({
   children,
   delay = 0,
@@ -18,24 +18,19 @@ export function Reveal({
   className?: string;
   as?: "div" | "li" | "p" | "span";
 }) {
-  const M = motion[as];
+  const Tag = as;
   return (
-    <M
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-8% 0px" }}
-      transition={{ duration: 0.7, ease: EASE_LUXE, delay }}
+    <Tag
+      className={`scroll-reveal ${className ?? ""}`}
+      style={{ "--rise": y + "px", "--delay": delay + "s" } as CSSProperties}
     >
       {children}
-    </M>
+    </Tag>
   );
 }
 
 /**
  * Headline whose lines slide up from behind a mask, one after another.
- * The in-view trigger sits on the wrapper: the masked lines themselves are
- * clipped, so they would never count as "in view".
  */
 export function MaskLines({
   lines,
@@ -50,24 +45,17 @@ export function MaskLines({
   delay?: number;
   animateOnMount?: boolean;
 }) {
-  const line = {
-    hidden: { y: "110%" },
-    show: (i: number) => ({ y: "0%", transition: { duration: 1.1, ease: EASE_LUXE, delay: delay + i * 0.09 } }),
-  };
   return (
-    <motion.span
-      className={`block ${className ?? ""}`}
-      initial="hidden"
-      {...(animateOnMount ? { animate: "show" } : { whileInView: "show", viewport: { once: true, margin: "-8% 0px" } })}
-    >
-      {lines.map((l, i) => (
+    <span className={`block ${className ?? ""}`}>
+      {lines.map((line, i) => (
         <span key={i} className="-mb-[0.08em] block overflow-hidden pb-[0.08em]">
-          <motion.span className={`block ${lineClassName ?? ""}`} variants={line} custom={i}>
-            {l}
-          </motion.span>
+          <span className={`block ${animateOnMount ? "line-intro" : "scroll-reveal"} ${lineClassName ?? ""}`}
+            style={{ "--rise": "105%", "--delay": delay + i * .09 + "s" } as CSSProperties}>
+            {line}
+          </span>
         </span>
       ))}
-    </motion.span>
+    </span>
   );
 }
 

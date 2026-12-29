@@ -7,16 +7,19 @@ const manifest = "https://raw.githubusercontent.com/akbaridharmik8-tech/shaanks-
 const photo = (id: string, width: number) => "https://lh3.googleusercontent.com/d/" + id + "=w" + width + "-rw";
 
 export default function DriveGallery({ full }: { full: boolean }) {
+  const [ready, setReady] = useState(false);
   const [ids, setIds] = useState(initial);
   const [failed, setFailed] = useState<string[]>([]);
   const [selected, select] = useState<string | null>(null);
   const [limit, setLimit] = useState(9);
   const dialog = useRef<HTMLDialogElement>(null);
 
+  const section = useRef<HTMLElement>(null);
   useEffect(() => {
     const controller = new AbortController();
+    let nearby = false;
     async function refresh() {
-      if (document.hidden || dialog.current?.open) return;
+      if (!nearby || document.hidden || dialog.current?.open) return;
       try {
         const response = await fetch(manifest, { signal: controller.signal });
         if (!response.ok) return;
@@ -27,10 +30,15 @@ export default function DriveGallery({ full }: { full: boolean }) {
         }
       } catch { /* Keep the last available list when the network is offline. */ }
     }
-    refresh();
+    const observer = new IntersectionObserver(([entry]) => {
+      nearby = entry.isIntersecting;
+      if (nearby) { setReady(true); refresh(); }
+    }, { rootMargin: "600px" });
+    if (section.current) observer.observe(section.current);
     const timer = setInterval(refresh, 300000);
     document.addEventListener("visibilitychange", refresh);
     return () => {
+      observer.disconnect();
       controller.abort();
       clearInterval(timer);
       document.removeEventListener("visibilitychange", refresh);
@@ -40,20 +48,21 @@ export default function DriveGallery({ full }: { full: boolean }) {
   const photos = ids.filter(id => !failed.includes(id));
   const index = selected ? photos.indexOf(selected) : -1;
   const move = (step: number) => select(photos[(index + step + photos.length) % photos.length]);
-  if (!photos.length) return null;
+  if (!photos.length) return <section ref={section} id="photography" />;
 
   return (
-    <section id="photography" className="container-x section border-t border-line-light scroll-mt-20">
+    <section ref={section} id="photography" className="container-x section border-t border-line-light scroll-mt-20">
       <h2 className="display display-xl mb-10">Jewellery <em>portraits.</em></h2>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
         {photos.slice(0, full ? limit : 3).map((id, i) => (
           <button key={id} type="button" aria-haspopup="dialog" className="group aspect-[4/5] overflow-hidden rounded-md bg-onyx/10 max-md:only:col-span-2"
             onClick={() => { select(id); dialog.current?.showModal(); }}>
-            <img src={photo(id, 480)} srcSet={photo(id, 480) + " 480w, " + photo(id, 960) + " 960w"}
+            {!ready && <noscript><img src={photo(id, 480)} alt={"Jewellery editorial photograph " + (i + 1)} className="h-full w-full object-cover" /></noscript>}
+            {ready && <img src={photo(id, 480)} srcSet={photo(id, 480) + " 480w, " + photo(id, 960) + " 960w"}
               sizes="(max-width:767px) 48vw, 32vw" width="480" height="600"
               alt={"Jewellery editorial photograph " + (i + 1)} loading="lazy" referrerPolicy="no-referrer"
               className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105"
-              onError={() => setFailed(prev => [...prev, id])} />
+              onError={() => setFailed(prev => [...prev, id])} />}
           </button>
         ))}
       </div>
