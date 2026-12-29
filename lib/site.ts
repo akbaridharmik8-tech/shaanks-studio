@@ -2,8 +2,8 @@ import { images, type Img } from "./images";
 
 export const site = {
   brand: "Shaanks",
-  descriptor: "Marketing, Websites & Photoshoots for Jewellery Brands",
-  tagline: "Shaanks Studio helps jewellers promote collections, build online stores and plan product photoshoots.",
+  descriptor: "Jewellery Marketing, Websites & Photography",
+  tagline: "Launch your jewellery collection with product photography, a mobile store and targeted ads. Get a project quote from Shaanks Studio.",
   url: "",
   whatsapp: "919104125990",
   phone: "+91 91041 25990",

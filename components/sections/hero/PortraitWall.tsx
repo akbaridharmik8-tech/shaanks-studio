@@ -32,7 +32,7 @@ export default function PortraitWall({ index, direction, reduced }: Props) {
                 exit={reduced ? {} : { z: -115, scale: 1.105, transition: { duration: 1.8 } }}
                 transition={reduced ? { duration: 0 } : { duration: 1.25, delay, ease: [.48, .03, .14, 1] }}
               >
-                <Image src={photo.src} alt="" fill quality={90} sizes={sizes}
+                <Image src={photo.src} alt={photo.alt} fill quality={90} sizes={sizes}
                   loading="eager" draggable={false} style={{ objectPosition: photo.focus }} />
               </motion.div>
             </AnimatePresence>
@@ -41,7 +41,7 @@ export default function PortraitWall({ index, direction, reduced }: Props) {
       })}
       <div hidden>
         {portraits.filter((_, i) => !windows.includes(i)).map(photo => (
-          <Image key={photo.src} src={photo.src} alt="" sizes={sizes} width={1} height={1}
+          <Image key={photo.src} src={photo.src} alt={photo.alt} sizes={sizes} width={1} height={1}
             fetchPriority="low" loading="eager" quality={90} />
         ))}
       </div>

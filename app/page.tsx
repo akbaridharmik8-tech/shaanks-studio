@@ -27,7 +27,15 @@ const graph = {
       url: absolute("/"), description: site.tagline, email: site.email,
       telephone: "+" + site.whatsapp, image: absolute("/opengraph-image.jpg"),
     },
-    { "@type": "WebSite", name: site.brand + " Studio", url: absolute("/"), publisher: studio, inLanguage: "en-IN" },
+    {
+      "@type": "WebPage", "@id": absolute("/#page"), url: absolute("/"),
+      name: site.descriptor + " | Shaanks Studio", description: site.tagline,
+      publisher: studio, about: studio, isPartOf: { "@id": absolute("/#website") },
+      breadcrumb: { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Shaanks Studio", item: absolute("/") },
+      ] },
+    },
+    { "@type": "WebSite", "@id": absolute("/#website"), name: site.brand + " Studio", url: absolute("/"), publisher: studio, inLanguage: "en-IN" },
     ...services.map(service => ({
       "@type": "Service", "@id": absolute("/#service-" + service.no),
       name: service.title, serviceType: service.points, description: service.line,
@@ -48,6 +56,27 @@ export default function Home() {
           <Statement />
           <Atelier />
           <ServiceJourney />
+          <section className="container-x section" aria-labelledby="planning">
+            <h2 id="planning" className="display display-xl">Where should you <em>start?</em></h2>
+            <p className="mt-6 max-w-2xl text-lg">Start with the buying decision your customers find hardest. Compare these three examples before choosing a service.</p>
+            <div className="mt-10 grid gap-10 md:grid-cols-3">
+              <div>
+                <h3 className="display text-3xl">Do buyers need a fitting?</h3>
+                <p className="my-4 leading-relaxed text-taupe">Choose a catalogue with appointment requests for custom bridal sets. Choose checkout for pieces with fixed prices and available sizes.</p>
+                <a className="underline underline-offset-4" href="/jewellery-website-guide">Compare catalogue and store websites</a>
+              </div>
+              <div>
+                <h3 className="display text-3xl">Is the size hard to judge?</h3>
+                <p className="my-4 leading-relaxed text-taupe">Pair a close-up with an on-model photograph. For example, show the clasp of a jhumka in detail and its drop against the jawline.</p>
+                <a className="underline underline-offset-4" href="/photoshoot-checklist">Use the jewellery photoshoot checklist</a>
+              </div>
+              <div>
+                <h3 className="display text-3xl">Ready to promote a launch?</h3>
+                <p className="my-4 leading-relaxed text-taupe">Choose a campaign when the photos and collection page are ready. For a showroom event, measure confirmed bookings from each ad.</p>
+                <a className="underline underline-offset-4" href="#service-01">Explore campaign planning</a>
+              </div>
+            </div>
+          </section>
           <Process />
           <Faq />
           <Contact />

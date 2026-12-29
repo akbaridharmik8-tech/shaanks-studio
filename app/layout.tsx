@@ -25,10 +25,10 @@ const mono = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
-  title: `${site.brand} Studio | ${site.descriptor}`,
+  title: `${site.descriptor} | ${site.brand} Studio`,
   description: site.tagline,
   openGraph: {
-    title: `${site.brand} Studio | ${site.descriptor}`,
+    title: `${site.descriptor} | ${site.brand} Studio`,
     description: site.tagline,
     type: "website",
     siteName: site.brand + " Studio",

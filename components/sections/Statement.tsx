@@ -31,6 +31,10 @@ export default function Statement() {
           <div key={copy}>{subjects.map(subject => <span key={subject}><Glint />{subject}</span>)}</div>
         ))}</div>
       </div>
+      <div className="mx-auto max-w-3xl pt-14">
+        <h2 className="display text-3xl">What is jewellery marketing?</h2>
+        <p className="mt-4 text-lg leading-relaxed text-taupe">Jewellery marketing helps buyers discover a collection and decide what to try on or buy. Shaanks Studio helps jewellery retailers and designers launch collections with photography, websites and ads that lead to showroom visits or online orders.</p>
+      </div>
       <div className="statement">
         <div className="studio-line">
           <a href="#work" className="label">View portfolio <ArrowDownRightIcon /></a>
