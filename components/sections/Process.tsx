@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { process } from "@/lib/site";
@@ -8,8 +9,7 @@ import { MaskLines, Reveal, SectionLabel } from "@/components/ui/Reveal";
 import WorkImage from "@/components/ui/WorkImage";
 import { useMedia } from "@/components/ui/useMedia";
 
-export default function Process({ standalone = false }: { standalone?: boolean }) {
-  const Heading = standalone ? "h1" : "h2";
+export default function Process() {
   const ref = useRef<HTMLElement>(null);
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
@@ -21,9 +21,9 @@ export default function Process({ standalone = false }: { standalone?: boolean }
       <div className="container-x grid gap-12 lg:grid-cols-2 lg:gap-[8%]">
         <div>
           <SectionLabel no="03">How we work</SectionLabel>
-          <Heading className="display display-xl mt-5">
+          <h2 className="display display-xl mt-5">
             <MaskLines lines={[<>From brief to <em>launch.</em></>]} />
-          </Heading>
+          </h2>
           <ol className="relative mt-12 border-l border-line-light">
             <motion.li aria-hidden className="absolute top-0 -left-px h-full w-px origin-top bg-taupe" style={{ scaleY: reduced ? 1 : scrollYProgress }} />
             {process.map(p => (
@@ -36,6 +36,9 @@ export default function Process({ standalone = false }: { standalone?: boolean }
               </Reveal>
             ))}
           </ol>
+          <a href="/process" className="btn btn-secondary mt-8">
+            Explore the full process <ArrowUpRightIcon aria-hidden />
+          </a>
         </div>
         <div className="relative max-lg:aspect-[5/4] [perspective:1200px]">
           <motion.div className="absolute inset-0 overflow-hidden rounded-2xl" style={reduced ? {} : { rotateY: angle }}>
