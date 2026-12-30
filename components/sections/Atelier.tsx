@@ -14,22 +14,21 @@ const WorkViewer = dynamic(() => import("./WorkViewer"));
 function Project({ index, open }: { index: number; open: () => void }) {
   const work = works[index];
   const ref = useRef<HTMLButtonElement>(null);
-  const reduced = useMedia("(prefers-reduced-motion: reduce)");
+  const reduced = useMedia("(prefers-reduced-motion: reduce)", true);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-2.65%", "2.65%"]);
   const scale = useTransform(scrollYProgress, [0, .5, 1], [1.13, 1, 1.07]);
-  const clipPath = useTransform(scrollYProgress, [0, .32], ["inset(8% 5% 8% 5% round 6px)", "inset(0% 0% 0% 0% round 6px)"]);
+  const clipPath = useTransform(scrollYProgress, [0, .32], ["inset(4% 0 4% 0 round 6px)", "inset(0% 0% 0% 0% round 6px)"]);
   return (
     <button type="button" className="project" ref={ref} onClick={open} aria-label={`Open ${work.title}`}>
-      <motion.span className="project-photo" style={reduced ? {} : { clipPath }}>
-        <motion.span className="project-image" style={reduced ? {} : { y, scale }}>
+      <motion.span className="project-photo" style={reduced ? {clipPath:"none"} : { clipPath }}>
+        <motion.span className="project-image" style={reduced || index < 2 ? {} : { y, scale }}>
           <WorkImage src={workStill(work)} alt={work.alt} sizes="(max-width:740px) 94vw, 78vw" />
         </motion.span>
-        <span className="project-link-label">View concept <ArrowUpRightIcon /></span>
       </motion.span>
       <span className="project-caption">
         <span><ArrowBendDownRightIcon />{work.title}</span>
-        <span>{work.service}</span>
+        <span>{work.service} <ArrowUpRightIcon aria-hidden /></span>
       </span>
     </button>
   );
@@ -43,8 +42,8 @@ export default function Atelier({ standalone = false }: { standalone?: boolean }
       <section id="work" aria-label="Selected work">
         <div className="selected container-x">
           <div className="work-label">
-            <p className="label">Concept portfolio</p>
-            <Heading className="display">Sample <em>projects.</em></Heading>
+            <p className="label">01 · Portfolio</p>
+            <Heading className="display">Concept <em>projects.</em></Heading>
           </div>
           <div className="projects">
             {[0, 1, 2].map(i => <Project key={i} index={i} open={() => setViewer(i)} />)}

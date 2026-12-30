@@ -52,14 +52,14 @@ export default function DriveGallery({ full }: { full: boolean }) {
 
   return (
     <section ref={section} id="photography" className="container-x section border-t border-line-light scroll-mt-20">
-      <h2 className="display display-xl mb-10">Jewellery <em>portraits.</em></h2>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
+      <h2 className="display display-xl mb-10">Jewellery <em>photography.</em></h2>
+      <div className="photo-grid grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
         {photos.slice(0, full ? limit : 3).map((id, i) => (
-          <button key={id} type="button" aria-haspopup="dialog" className="group aspect-[4/5] overflow-hidden rounded-md bg-onyx/10 max-md:only:col-span-2"
+          <button key={id} type="button" aria-haspopup="dialog" className="group aspect-[4/5] overflow-hidden rounded-md bg-onyx/10"
             onClick={() => { select(id); dialog.current?.showModal(); }}>
             {!ready && <noscript><img src={photo(id, 480)} alt={"Jewellery editorial photograph " + (i + 1)} className="h-full w-full object-cover" /></noscript>}
             {ready && <img src={photo(id, 480)} srcSet={photo(id, 480) + " 480w, " + photo(id, 960) + " 960w"}
-              sizes="(max-width:767px) 48vw, 32vw" width="480" height="600"
+              sizes={i === 0 ? "(max-width:767px) 92vw, 32vw" : "(max-width:767px) 48vw, 32vw"} width="480" height="600"
               alt={"Jewellery editorial photograph " + (i + 1)} loading="lazy" referrerPolicy="no-referrer"
               className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-700 group-hover:scale-105"
               onError={() => setFailed(prev => [...prev, id])} />}
@@ -67,7 +67,7 @@ export default function DriveGallery({ full }: { full: boolean }) {
         ))}
       </div>
       <div className="mt-8 text-center">
-        {!full ? <a href="/portfolio#photography" className="btn btn-primary">View all {photos.length} photographs</a>
+        {!full ? <a href="/portfolio#photography" className="btn btn-primary">View all {photos.length} {photos.length === 1 ? "photograph" : "photographs"}</a>
           : limit < photos.length && <button className="btn btn-primary" onClick={() => setLimit(limit + 9)}>Show more photographs</button>}
       </div>
       <dialog ref={dialog} aria-label="Photography viewer" data-lenis-prevent
@@ -78,11 +78,11 @@ export default function DriveGallery({ full }: { full: boolean }) {
           if (e.key === "ArrowRight") move(1);
         }}>
         <div className="flex items-center justify-between">
-          <span aria-live="polite">{index + 1} / {photos.length}</span>
+          <span className="label tabular-nums" aria-live="polite">{index + 1} / {photos.length}</span>
           <button className="p-3" onClick={() => dialog.current?.close()}>Close ×</button>
         </div>
         {selected && <img key={selected} src={photo(selected, 1600)} referrerPolicy="no-referrer"
-          alt={"Jewellery editorial photograph " + (index + 1)} className="min-h-0 flex-1 object-contain"
+          alt={"Jewellery editorial photograph " + (index + 1)} className="min-h-0 w-full flex-1 object-contain"
           onError={event => {
             const fallback = photo(selected, 480);
             if (event.currentTarget.src !== fallback) event.currentTarget.src = fallback;

@@ -2,6 +2,7 @@
 
 import { ArrowUpRightIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { Wordmark } from "@/components/ui/Wordmark";
 import { site } from "@/lib/site";
@@ -31,6 +32,7 @@ function Clock() {
 }
 
 export default function Header() {
+  const current = usePathname().split("/")[1];
   const [mode, setMode] = useState("top");
   const menu = useRef<HTMLDialogElement>(null);
   const lenis = useLenis();
@@ -68,7 +70,7 @@ export default function Header() {
           <a href="/" aria-label={`${site.brand} Studio home`}><Wordmark /></a>
           <nav aria-label="Primary" className="mast-links">
             {NAV.map(([id, label]) => (
-              <a key={id} href={`/${id}`}><span><i data-next={label}>{label}</i></span></a>
+              <a key={id} aria-current={current === id ? "page" : undefined} href={`/${id}`}><span><i data-next={label}>{label}</i></span></a>
             ))}
           </nav>
           <button type="button" className="menu-trigger" aria-haspopup="dialog" aria-label="Open menu" onClick={() => {
@@ -77,7 +79,7 @@ export default function Header() {
           }}><span /><span /></button>
           <div className="mast-contact">
             {mode === "compact" && <Clock />}
-            <a href="/contact" className="project-link">Get in touch <ArrowUpRightIcon aria-hidden /></a>
+            <a aria-current={current === "contact" ? "page" : undefined} href="/contact" className="project-link">Get in touch <ArrowUpRightIcon aria-hidden /></a>
           </div>
         </div>
       </header>
@@ -88,10 +90,10 @@ export default function Header() {
         </div>
         <nav aria-label="Mobile">
           {NAV.map(([id, label], i) => (
-            <a key={id} href={`/${id}`} style={{ animationDelay: i * .055 + "s" }} onClick={closeMenu}>{label}</a>
+            <a key={id} aria-current={current === id ? "page" : undefined} href={`/${id}`} style={{ animationDelay: i * .055 + "s" }} onClick={closeMenu}>{label}</a>
           ))}
         </nav>
-        <a href="/contact" onClick={closeMenu} className="btn btn-primary">Get in touch <ArrowUpRightIcon size={18} aria-hidden /></a>
+        <a aria-current={current === "contact" ? "page" : undefined} href="/contact" onClick={closeMenu} className="btn btn-primary">Get in touch <ArrowUpRightIcon size={18} aria-hidden /></a>
       </dialog>
     </>
   );

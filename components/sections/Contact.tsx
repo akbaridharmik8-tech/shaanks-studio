@@ -6,7 +6,7 @@ import { MaskLines, Reveal, SectionLabel } from "@/components/ui/Reveal";
 import { useProjectBrief } from "@/components/ui/ProjectBrief";
 import { ArrowUpRightIcon, CheckIcon, EnvelopeSimpleIcon, WhatsappLogoIcon } from "@phosphor-icons/react/dist/ssr";
 
-const budgets = ["Not decided", "Under ₹50k", "₹50k – ₹2L", "₹2L – ₹5L", "₹5L+"];
+const budgets = ["Undecided", "Under ₹50,000", "₹50,000 – ₹2 lakh", "₹2 lakh – ₹5 lakh", "₹5 lakh+"];
 const intro = "Hi Shaanks Studio, I’d like to discuss a project for my jewellery brand.";
 
 function Field({ label, id, ...rest }: { label: string; id: string } & React.InputHTMLAttributes<HTMLInputElement>) {
@@ -113,7 +113,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                   </label>
                 ))}
               </div>
-              <p className="mt-2 text-sm text-taupe">Select as many as you like, or leave this open.</p>
+              <p className="mt-2 text-sm text-taupe">Choose one or more, or skip this step if you’re unsure.</p>
             </fieldset>
             <div className="grid gap-6 sm:grid-cols-2">
               <Field id="name" label="Your name (required)" placeholder="Full name" maxLength={80} autoComplete="name" required />
@@ -125,16 +125,16 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
             </div>
             <label className="brief-field">
               <span>Project details</span>
-              <textarea id="message" name="message" rows={3} maxLength={800} placeholder="What would you like to launch, and when? You can also share your website or Instagram." />
+              <textarea id="message" name="message" rows={3} maxLength={800} placeholder="What are you launching, and when? Add a link to your website or Instagram if you have one." />
             </label>
             <div>
               <div className="brief-actions">
-                <button disabled={!ready} type="submit" className="btn btn-primary" value="whatsapp"><WhatsappLogoIcon size={20} aria-hidden />Open WhatsApp draft</button>
-                <button disabled={!ready} type="submit" className="btn btn-secondary" value="email"><EnvelopeSimpleIcon size={20} aria-hidden />Open email draft</button>
+                <button disabled={!ready} type="submit" className="btn btn-primary" value="whatsapp"><WhatsappLogoIcon size={20} aria-hidden />Draft in WhatsApp</button>
+                <button disabled={!ready} type="submit" className="btn btn-secondary" value="email"><EnvelopeSimpleIcon size={20} aria-hidden />Draft email</button>
               </div>
               {error ? <p role="alert" className="mt-3 text-sm text-red-800">{error}</p> :
                 <p role="status" className="mt-3 text-sm text-taupe">
-                  {channel ? `Review the draft in ${channel === "email" ? "your email app" : "WhatsApp"} and press Send to finish.` : "Your draft opens in the app you choose. Review it before sending."}
+                  {channel ? `Review the draft in ${channel === "email" ? "your email app" : "WhatsApp"} and press Send to finish.` : "You can review your message in WhatsApp or email before sending it."}
                 </p>}
             </div>
           </form>

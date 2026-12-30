@@ -45,6 +45,12 @@ export default function WorkViewer({ index, onIndex, onClose }: { index: number 
     return () => window.removeEventListener("keydown", onKey);
   }, [open, go, onClose]);
 
+  useEffect(() => {
+    if (index !== null) {
+      dialog.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  }, [index]);
+
   const work = index !== null ? works[index] : null;
 
   return (
@@ -123,11 +129,11 @@ export default function WorkViewer({ index, onIndex, onClose }: { index: number 
               <div>
                 <p className="label text-champagne">{work.service}</p>
                 <h2 className="display mt-2 text-[clamp(2rem,4vw,3.6rem)]">{work.title}</h2>
-                <p className="mt-2 text-xs text-greige">Concept project · Sample imagery from Pexels</p>
+                <p className="mt-2 text-xs text-greige">Illustrative concept</p>
               </div>
               <p className="max-w-lg text-sm leading-relaxed text-ivory/85 md:text-base">{work.description}</p>
             </div>
-            <div onTouchStart={event => event.stopPropagation()} className="mt-5 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label="Choose a project">
+            <div onTouchStart={event => event.stopPropagation()} className="mt-5 flex gap-2 overflow-x-auto p-1 [scrollbar-width:none]" role="group" aria-label="Choose a project">
               {works.map((w, i) => (
                 <button
                   key={w.slug}

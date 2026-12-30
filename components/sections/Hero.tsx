@@ -24,7 +24,14 @@ export default function Hero() {
   const [paused, setPaused] = useState(false);
   const [reel, setReel] = useState(false);
   const [{ index, direction }, setFrame] = useState({ index: 0, direction: 1 });
-  const playing = !paused && !reduced && inView && !reel;
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const update = () => setVisible(!document.hidden);
+    update();
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
+  const playing = visible && !paused && !reduced && inView && !reel;
 
   function change(step: number) {
     setFrame(current => ({ index: (current.index + step + total) % total, direction: step }));
@@ -39,6 +46,9 @@ export default function Hero() {
   const touch = useRef([0, 0]);
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
+  useEffect(() => {
+    if (!playing) { pointerX.set(0); pointerY.set(0); }
+  }, [playing, pointerX, pointerY]);
   const rotateY = useSpring(pointerX, spring);
   const rotateX = useSpring(pointerY, spring);
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end start"] });
@@ -51,7 +61,7 @@ export default function Hero() {
       <section ref={section} id="top" className="hero" aria-label={`${site.brand} Studio`}
         aria-roledescription="carousel" data-playing={playing}
         onPointerMove={e => {
-          if (e.pointerType !== "mouse" || reduced || paused) return;
+          if (e.pointerType !== "mouse" || !playing) return;
           pointerX.set((e.clientX / window.innerWidth - .5) * 8);
           pointerY.set((.5 - e.clientY / window.innerHeight) * 7);
         }}

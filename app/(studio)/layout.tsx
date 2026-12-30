@@ -7,7 +7,7 @@ export default function StudioLayout({ children }: { children: React.ReactNode }
     <div id="top" className="studio-page">
       <Header />
       <ProjectBrief>
-        <main id="main" className="min-h-svh pt-24">{children}</main>
+        <main id="main" className="min-h-svh">{children}</main>
       </ProjectBrief>
       <Footer />
     </div>

@@ -79,7 +79,7 @@ export default function ServiceJourney({ standalone = false }: { standalone?: bo
         <div className="service-visual">
           {!mobile && (
             <motion.div style={reduced ? {} : { rotateY: tilt, y }}>
-              <AnimatePresence mode="wait"><Gallery service={service} key={service.no} /></AnimatePresence>
+              <AnimatePresence initial={false} mode="wait"><Gallery service={service} key={service.no} /></AnimatePresence>
             </motion.div>
           )}
         </div>
@@ -109,16 +109,18 @@ export default function ServiceJourney({ standalone = false }: { standalone?: bo
                   <motion.div initial={false} animate={selected || reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                     transition={{ duration: .45, ease: EASE_LUXE }} className="service-description">
                     <p className="text-base leading-relaxed text-taupe">{s.line}</p>
-                    <ul className="my-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                    <ul className="service-points">
                       {s.points.map(point => <li key={point}>{point}</li>)}
                     </ul>
                     {mobile && selected && <Gallery service={service} />}
-                    <a href="#contact" className="service-enquiry" onClick={() => {
-                      setSelected(items => items.includes(s.no) ? items : [...items, s.no]);
-                    }}>
-                      {s.action} <ArrowUpRightIcon aria-hidden />
-                    </a>
-                    <a className="inline-block px-4 py-3 text-sm underline underline-offset-4" href={"/services/" + s.slug}>Explore {s.short.toLowerCase()}</a>
+                    <div className="service-actions">
+                      <a href="#contact" className="service-enquiry" onClick={() => {
+                        setSelected(items => items.includes(s.no) ? items : [...items, s.no]);
+                      }}>
+                        {s.action} <ArrowUpRightIcon aria-hidden />
+                      </a>
+                      <a className="text-sm underline underline-offset-4" href={"/services/" + s.slug}>Explore {s.short.toLowerCase()}</a>
+                    </div>
                   </motion.div>
                 </div>
               </article>

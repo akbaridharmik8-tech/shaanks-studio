@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { ProjectBrief } from "@/components/ui/ProjectBrief";
 import Header from "@/components/sections/Header";
 import Hero from "@/components/sections/Hero";
@@ -55,12 +54,12 @@ export default function Home() {
       <ProjectBrief>
         <main id="main">
           <Hero />
-          <Suspense fallback={null}><Statement /></Suspense>
-          <Suspense fallback={null}><Atelier /></Suspense>
-          <Suspense fallback={null}><ServiceJourney /></Suspense>
+          <Statement />
+          <Atelier />
+          <ServiceJourney />
           <section className="container-x section" aria-labelledby="planning">
             <h2 id="planning" className="display display-xl">Where should you <em>start?</em></h2>
-            <p className="mt-6 max-w-2xl text-lg">Start with the buying decision your customers find hardest. Compare these three examples before choosing a service.</p>
+            <p className="mt-6 max-w-2xl text-lg">Choose a service based on what your customers need before they buy.</p>
             <div className="mt-10 grid gap-10 md:grid-cols-3">
               <div>
                 <h3 className="display text-3xl">Do buyers need a fitting?</h3>
@@ -68,23 +67,23 @@ export default function Home() {
                 <a className="underline underline-offset-4" href="/jewellery-website-guide">Compare catalogue and store websites</a>
               </div>
               <div>
-                <h3 className="display text-3xl">Is the size hard to judge?</h3>
+                <h3 className="display text-3xl">Is size hard to judge?</h3>
                 <p className="my-4 leading-relaxed text-taupe">Pair a close-up with an on-model photograph. For example, show the clasp of a jhumka in detail and its drop against the jawline.</p>
                 <a className="underline underline-offset-4" href="/photoshoot-checklist">Use the jewellery photoshoot checklist</a>
               </div>
               <div>
-                <h3 className="display text-3xl">Ready to promote a launch?</h3>
-                <p className="my-4 leading-relaxed text-taupe">Choose a campaign when the photos and collection page are ready. For a showroom event, measure confirmed bookings from each ad.</p>
+                <h3 className="display text-3xl">Planning a launch?</h3>
+                <p className="my-4 leading-relaxed text-taupe">Once your collection page is ready, use ads to invite buyers to a showroom event. Track which ads lead to bookings.</p>
                 <a className="underline underline-offset-4" href="#service-01">Explore campaign planning</a>
               </div>
             </div>
           </section>
-          <Suspense fallback={null}><Process /></Suspense>
-          <Suspense fallback={null}><Faq /></Suspense>
-          <Suspense fallback={null}><Contact /></Suspense>
+          <Process />
+          <Faq />
+          <Contact />
         </main>
       </ProjectBrief>
-      <Suspense fallback={null}><Footer /></Suspense>
+      <Footer />
     </>
   );
 }

@@ -88,7 +88,7 @@ export const workStill = (w: Work) => (w.media.type === "video" ? (w.media.poste
 
 export const process = [
   { no: "01", title: "Your brief", line: "Tell us about your brand, your audience and the next collection or business goal you have in mind." },
-  { no: "02", title: "Scope & direction", line: "We agree on deliverables, timing and cost. Depending on the brief, we share a campaign plan, site layout or shoot moodboard." },
+  { no: "02", title: "Scope & direction", line: "We agree on what you’ll receive, when it’s due and what it will cost. Depending on the brief, we share a campaign plan, site layout or shoot moodboard." },
   { no: "03", title: "Production", line: "Review your ad concepts, website previews or sample edits while there’s still time to refine the details." },
   { no: "04", title: "Launch & handover", line: "We deliver the finished images, launch your website or publish your campaign. For ongoing ads, we track enquiries and review performance with you." },
 ];
@@ -98,7 +98,7 @@ export const faq = [
   { q: "Should I choose a catalogue or an online store?", a: "Choose a catalogue if customers usually ask about custom sizing, request a price or visit your showroom before buying. Choose an online store if you can list prices and stock, take payments and ship orders directly." },
   { q: "Can I hire you for just one service?", a: "Yes. You can commission a photoshoot, a website or a marketing campaign on its own. We can also plan all three around the same collection launch." },
   { q: "Can you build a website without online payments?", a: "Yes. A catalogue can show your collections and direct visitors to WhatsApp or a showroom appointment. For online sales, we can plan product pages, a cart and checkout." },
-  { q: "What can you manage for my marketing?", a: "We can plan your content, create posts and reels, and manage Meta or Google Ads. We choose what to track together, such as qualified WhatsApp enquiries, appointments or online orders." },
+  { q: "Which marketing channels do you manage?", a: "We can plan your content, create posts and reels, and manage Meta or Google Ads. Together we decide which results to track, such as WhatsApp enquiries, appointments or online orders." },
   { q: "Can you work with photos I already have?", a: "Yes. Share the images you have permission to use. We’ll review their quality and suggest any missing angles or formats for the website and campaign." },
   { q: "What do you need for a jewellery photoshoot?", a: "Send the approximate number of pieces, reference images, where the photos will appear and your target date. We can then discuss styling, models, location and how the pieces will be handled." },
   { q: "How do I get a quote and timeline?", a: "Share your collection size, the services you need and your target date with Shaanks Studio by WhatsApp or email. A website quote depends on features and catalogue size, a shoot on the shot list, and a campaign on the channels and creative work involved." },

@@ -59,7 +59,7 @@ export default function ServiceStage({ slug }: { slug: string }) {
       <a className="label text-taupe" href="/services">← All services</a>
       <h1 className="display my-7"><MaskLines animateOnMount lines={[story.heading[0], <em key="end">{story.heading[1]}</em>]} /></h1>
       <p className="max-w-lg text-lg leading-relaxed text-taupe">{service.line}</p>
-      <ul className="my-7 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      <ul className="service-points">
         {service.points.map(point => <li key={point}>{point}</li>)}
       </ul>
       <motion.a whileTap={{scale:.97}} className="btn btn-primary" href="#contact"
@@ -77,7 +77,7 @@ export default function ServiceStage({ slug }: { slug: string }) {
           </Tabs.Trigger>)}
         </Tabs.List>
         {story.media.map((image,i) => <Tabs.Content key={image.src} value={String(i)}>
-          <div className="stage-art">
+          <div className={"stage-art stage-" + slug}>
             <motion.img src={image.src} alt={image.alt} className={slug === "photoshoots" ? "object-cover" : "object-contain"}
               initial={reduced ? false : { scale:1.09, opacity:.4 }} animate={{scale:1,opacity:1}}
               transition={{duration:.7,ease:EASE_LUXE}} />

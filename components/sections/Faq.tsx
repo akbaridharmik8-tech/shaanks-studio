@@ -21,7 +21,7 @@ export default function Faq({ standalone = false }: { standalone?: boolean }) {
           </Heading>
           <Reveal>
             <p className="mt-6 max-w-sm text-base text-taupe">
-              Have another question? <a href={standalone ? "/contact" : "#contact"} className="underline underline-offset-4">Send it to the studio.</a>
+              Still have a question? <a href={standalone ? "/contact" : "#contact"} className="underline underline-offset-4">Ask the studio.</a>
             </p>
           </Reveal>
           </div>
