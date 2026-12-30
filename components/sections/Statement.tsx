@@ -6,8 +6,7 @@ import ServiceFan from "./ServiceFan";
 
 const subjects = ["Digital marketing", "Website design", "Product photography", "Social media", "Ecommerce", "Campaign films", "Paid ads"];
 
-export default function Statement({ standalone = false }: { standalone?: boolean }) {
-  const Heading = standalone ? "h1" : "h2";
+export default function Statement() {
   return (
     <section id="studio" className="container-x intro">
       <div className="studio-strip" aria-hidden>
@@ -16,12 +15,10 @@ export default function Statement({ standalone = false }: { standalone?: boolean
         ))}</div>
       </div>
       <div className="studio-summary">
-        <Heading className="display">
-          {standalone ? <>About <em>Shaanks Studio.</em></> : <>What is <em>jewellery marketing?</em></>}
-        </Heading>
-        <p>{standalone
-          ? "We work with jewellers on collection launches, from the first shot list to the live storefront. You can book a single photoshoot or bring us in for the website and campaign too."
-          : "Jewellery marketing helps people discover a collection and decide what to try on or buy. At Shaanks Studio, we photograph your pieces, build your website and run campaigns for your showroom or online store."}</p>
+        <h2 className="display">
+          What is <em>jewellery marketing?</em>
+        </h2>
+        <p>Jewellery marketing helps people discover a collection and decide what to try on or buy. At Shaanks Studio, we photograph your pieces, build your website and run campaigns for your showroom or online store.</p>
       </div>
       <ServiceFan />
       <div className="statement">
