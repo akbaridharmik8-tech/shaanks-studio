@@ -433,7 +433,7 @@ button, summary, select { cursor: pointer; }
   ::view-transition-old(root) { animation: studio-exit .55s var(--ease-luxe) both; mix-blend-mode: normal; }
   .studio-page main > section:first-child { animation: studio-rise .5s var(--ease-luxe) backwards; }
   @supports (animation-timeline: view()) {
-    #photography button[aria-haspopup], #planning + p + div > div {
+    #photography .photo-grid button[aria-haspopup], #planning + p + div > div {
       animation: studio-rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 35%;
@@ -503,9 +503,6 @@ button, summary, select { cursor: pointer; }
 #photography .btn, #work .btn { min-height: 46px; }
 #photography .photo-grid button { position: relative; }
 #photography .photo-grid button:focus-visible { outline-color: #875539; animation: none; }
-#photography dialog { padding: max(12px,env(safe-area-inset-top)) var(--gutter) max(12px,env(safe-area-inset-bottom)); }
-#photography dialog button:hover { color: var(--color-champagne); }
-#photography dialog img { border-radius: 6px; }
 #faq summary.display { line-height: 1.18; letter-spacing: -.035em; }
 #faq .faq-answer { line-height: 1.65; }
 .brief-form { container-type: inline-size; }

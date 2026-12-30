@@ -1,157 +1,140 @@
 "use client";
 
-import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
-import { useLenis } from "lenis/react";
-import { CaretLeftIcon, CaretRightIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowLeftIcon, ArrowRightIcon, MagnifyingGlassMinusIcon, MagnifyingGlassPlusIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
+import { useEffect, useRef, useState } from "react";
 import { works, workStill } from "@/lib/site";
-import { EASE_LUXE } from "@/components/ui/Reveal";
+import { Wordmark } from "../ui/Wordmark";
+import { numberLabel, photo, useSwipe } from "./PortfolioMedia";
+import s from "./Portfolio.module.css";
 
-/**
- * Full-screen viewer for the portfolio, opened from the scrolling gallery.
- * Arrows, keyboard, swipe and thumbnails; Esc closes and focus returns to the opener.
- */
-export default function WorkViewer({ index, onIndex, onClose }: { index: number | null; onIndex: (i: number) => void; onClose: () => void }) {
-  const open = index !== null;
-  const lenis = useLenis();
-  const closeBtn = useRef<HTMLButtonElement>(null);
+type Props = {
+  photos?: string[];
+  index: number;
+  onIndex: (i: number) => void;
+  onClose: () => void;
+};
+
+export default function WorkViewer({ photos, index, onIndex, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const touchX = useRef<number | null>(null);
-  const [loaded, setLoaded] = useState<string | null>(null);
-  const go = useCallback((dir: number) => index !== null && onIndex((index + dir + works.length) % works.length), [index, onIndex]);
+  const strip = useRef<HTMLDivElement>(null);
+  const [zoom, setZoom] = useState(false);
+  const [broken, setBroken] = useState(false);
+  const drag = useRef<{x: number; y: number; left: number; top: number} | null>(null);
+  const moved = useRef(false);
+  const items = photos ?? works;
+  const count = items.length;
+  const work = photos ? undefined : works[index];
+  const preview = (i: number) => photos ? photo(photos[i], 480) : workStill(works[i]);
+  const image = photos ? photo(photos[index], 1600) : preview(index);
+  const video = work?.media.type === "video" ? work.media : undefined;
+  const noun = photos ? "photograph" : "project";
+
+  function change(i: number) {
+    drag.current = null;
+    setZoom(false);
+    setBroken(false);
+    onIndex((i + count) % count);
+  }
+  const swipe = useSwipe(step => change(index + step));
 
   useEffect(() => {
-    if (!open) return;
     const modal = dialog.current!;
     modal.showModal();
-    lenis?.stop();
-
-    closeBtn.current?.focus();
-    return () => {
-      lenis?.start();
-      modal.close();
-    };
-  }, [open, lenis]);
+    return () => modal.close();
+  }, []);
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-
-      if (e.key === "ArrowRight") go(1);
-      if (e.key === "ArrowLeft") go(-1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, go, onClose]);
-
-  useEffect(() => {
-    if (index !== null) {
-      dialog.current?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
-    }
+    const rail = strip.current!;
+    const active = rail.children[index] as HTMLElement;
+    rail.scrollLeft = active.offsetLeft - (rail.clientWidth - active.clientWidth) / 2;
   }, [index]);
 
-  const work = index !== null ? works[index] : null;
+  function centre(canvas: HTMLElement) {
+    canvas.scrollLeft = (canvas.scrollWidth - canvas.clientWidth) / 2;
+    canvas.scrollTop = (canvas.scrollHeight - canvas.clientHeight) / 2;
+  }
+
+  function magnify() {
+    const canvas = dialog.current?.querySelector<HTMLElement>("[data-zoom]");
+    if (!zoom && canvas) {
+      requestAnimationFrame(() => centre(canvas));
+    }
+    setZoom(!zoom);
+  }
 
   return (
-    <AnimatePresence>
-      {work && (
-        <motion.dialog ref={dialog} onCancel={onClose} data-lenis-prevent
-          aria-modal="true"
-          aria-label="Our work"
-          className="fixed inset-0 z-[70] overflow-y-auto m-0 h-dvh max-h-none w-full max-w-none flex-col open:flex bg-ink/95 text-ivory backdrop-blur-xl"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.4, ease: EASE_LUXE }}
-          onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
-          onTouchEnd={(e) => {
-            if (touchX.current === null) return;
-            const dx = e.changedTouches[0].clientX - touchX.current;
-            if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
-            touchX.current = null;
+    <dialog ref={dialog} className={s.viewer} data-lenis-prevent
+      aria-label={photos ? "Photography viewer" : "Our work"}
+      onCancel={e => { e.preventDefault(); if (zoom) setZoom(false); else onClose(); }}
+      onKeyDown={e => {
+        if (zoom) return;
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          change(index + (e.key === "ArrowLeft" ? -1 : 1));
+        }
+      }}>
+      <img key={image} className={s.haze} alt="" src={preview(index)} />
+      <div className={s.top}>
+        <Wordmark />
+        <span className="label" aria-live="polite" aria-atomic="true">
+          {numberLabel(index + 1)} / {numberLabel(count)}
+        </span>
+        <div>
+          {!video && !broken && <button aria-label={zoom ? "Zoom out" : "Zoom in"} onClick={magnify}>
+            {zoom ? <MagnifyingGlassMinusIcon /> : <MagnifyingGlassPlusIcon />}
+          </button>}
+          <button aria-label="Close" autoFocus onClick={onClose}><XIcon /></button>
+        </div>
+      </div>
+      <div className={s.stage}>
+        <div key={image} className={s.canvas} data-zoom={zoom} {...(zoom ? {} : swipe)}
+          onPointerDown={e => {
+            moved.current = false;
+            const el = e.currentTarget;
+            if (!zoom || e.pointerType !== "mouse") return;
+            drag.current = { x: e.clientX, y: e.clientY, left: el.scrollLeft, top: el.scrollTop };
+            el.setPointerCapture(e.pointerId);
           }}
-        >
-          {/* Top bar */}
-          <div className="flex items-center justify-between px-4 py-4 md:px-8">
-            <p className="label text-champagne tabular-nums" aria-live="polite">
-              {String(index! + 1).padStart(2, "0")} / {String(works.length).padStart(2, "0")}
-            </p>
-            <button
-              ref={closeBtn}
-              type="button"
-              onClick={onClose}
-              aria-label="Close"
-              className="grid h-11 w-11 place-items-center rounded-full border border-ivory/20 transition-colors hover:border-champagne hover:bg-champagne hover:text-onyx"
-            >
-              <XIcon className="h-5 w-5" aria-hidden />
-            </button>
-          </div>
-
-          {/* Photo */}
-          <div className="relative min-h-40 flex-1 px-4 md:px-24">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div
-                key={work.slug}
-                className="absolute inset-0 mx-4 md:mx-24"
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.5, ease: EASE_LUXE }}
-              >
-                {loaded !== work.slug && <div className="absolute inset-[8%] animate-pulse rounded-2xl bg-ivory/[0.06]" aria-hidden />}
-                {work.media.type === "video" ? (
-                  <video className="h-full w-full object-contain" src={work.media.src} poster={work.media.poster} autoPlay muted loop playsInline onLoadedData={() => setLoaded(work.slug)} />
-                ) : (
-                  <Image src={work.media.src} alt={work.alt} fill sizes="90vw" className="object-contain" unoptimized loading="eager" onLoad={() => setLoaded(work.slug)} />
-                )}
-              </motion.div>
-            </AnimatePresence>
-            {[
-              { dir: -1, label: "Previous project", Icon: CaretLeftIcon, side: "left-2 md:left-6" },
-              { dir: 1, label: "Next project", Icon: CaretRightIcon, side: "right-2 md:right-6" },
-            ].map(({ dir, label, Icon, side }) => (
-              <button
-                key={dir}
-                type="button"
-                onClick={() => go(dir)}
-                aria-label={label}
-                className={`absolute top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-ivory/20 bg-ink/60 backdrop-blur-sm transition-colors hover:border-champagne hover:bg-champagne hover:text-onyx ${side}`}
-              >
-                <Icon className="h-5 w-5" aria-hidden />
-              </button>
-            ))}
-          </div>
-
-          {/* Caption + thumbnails */}
-          <div className="px-4 pt-3 pb-4 md:p-6 md:px-8">
-            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="label text-champagne">{work.service}</p>
-                <h2 className="display mt-2 text-[clamp(2rem,4vw,3.6rem)]">{work.title}</h2>
-                <p className="mt-2 text-xs text-greige">Illustrative concept</p>
-              </div>
-              <p className="max-w-lg text-sm leading-relaxed text-ivory/85 md:text-base">{work.description}</p>
-            </div>
-            <div onTouchStart={event => event.stopPropagation()} className="mt-5 flex gap-2 overflow-x-auto p-1 [scrollbar-width:none]" role="group" aria-label="Choose a project">
-              {works.map((w, i) => (
-                <button
-                  key={w.slug}
-                  type="button"
-                  onClick={() => onIndex(i)}
-                  aria-label={`Show ${w.title}`}
-                  aria-current={i === index}
-                  className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-lg transition-opacity duration-300 ${
-                    i === index ? "opacity-100 ring-2 ring-champagne" : "opacity-50 hover:opacity-90"
-                  }`}
-                >
-                  <Image src={workStill(w)} alt="" fill unoptimized sizes="56px" className="object-cover" />
-                </button>
-              ))}
-            </div>
-          </div>
-        </motion.dialog>
-      )}
-    </AnimatePresence>
+          onPointerMove={e => {
+            if (!drag.current) return;
+            const { x, y, left, top } = drag.current;
+            if (Math.hypot(e.clientX - x, e.clientY - y) > 4) moved.current = true;
+            e.currentTarget.scrollLeft = left + x - e.clientX;
+            e.currentTarget.scrollTop = top + y - e.clientY;
+          }}
+          onLostPointerCapture={() => { drag.current = null; }}
+          onClick={() => { if (!moved.current && !video && !broken) magnify(); }}>
+          {broken ? <p role="status">This image is unavailable. Try another frame.</p> :
+            video ? <video src={video.src} poster={video.poster} autoPlay muted loop playsInline /> :
+            <img src={image} alt={work?.alt ?? "Jewellery editorial photograph " + (index + 1)}
+              draggable={false} referrerPolicy="no-referrer" fetchPriority="high"
+              onLoad={e => {
+                const img = e.currentTarget;
+                img.style.setProperty("--ratio", String(img.naturalWidth / img.naturalHeight));
+                if (zoom && img.parentElement) centre(img.parentElement);
+              }}
+              onError={e => {
+                if (e.currentTarget.src !== new URL(preview(index), document.baseURI).href) e.currentTarget.src = preview(index);
+                else setBroken(true);
+              }} />}
+        </div>
+        {count > 1 && <>
+          <button className={s.prev} aria-label={"Previous " + noun} onClick={() => change(index - 1)}><ArrowLeftIcon /></button>
+          <button className={s.next} aria-label={"Next " + noun} onClick={() => change(index + 1)}><ArrowRightIcon /></button>
+        </>}
+      </div>
+      {work && !zoom && <div className={s.caption}>
+        <div><span className="label">{work.service} · Concept</span><h2 className="display">{work.title}</h2></div>
+        <p>{work.description}</p>
+      </div>}
+      <div ref={strip} role="group" aria-label={"Choose a " + noun} className={s.strip}>
+        {items.map((item, i) => (
+          <button key={typeof item === "string" ? item : item.slug} onClick={() => change(i)}
+            aria-current={index === i} aria-label={"Show " + (typeof item === "string" ? "photograph " + (i + 1) : item.title)}>
+            <img src={preview(i)} alt="" loading="lazy" referrerPolicy="no-referrer" />
+          </button>
+        ))}
+      </div>
+    </dialog>
   );
 }

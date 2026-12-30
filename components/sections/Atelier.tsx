@@ -35,15 +35,16 @@ function Project({ index, open }: { index: number; open: () => void }) {
 }
 
 export default function Atelier({ standalone = false }: { standalone?: boolean }) {
-  const Heading = standalone ? "h1" : "h2";
+
   const [viewer, setViewer] = useState<number | null>(null);
   return (
     <>
+      {standalone && <DriveGallery full />}
       <section id="work" aria-label="Selected work">
         <div className="selected container-x">
           <div className="work-label">
             <p className="label">01 · Portfolio</p>
-            <Heading className="display">Concept <em>projects.</em></Heading>
+            <h2 className="display">Concept <em>projects.</em></h2>
           </div>
           <div className="projects">
             {[0, 1, 2].map(i => <Project key={i} index={i} open={() => setViewer(i)} />)}
@@ -53,7 +54,7 @@ export default function Atelier({ standalone = false }: { standalone?: boolean }
           </div>
         </div>
       </section>
-      <DriveGallery full={standalone} />
+      {!standalone && <DriveGallery full={false} />}
       {viewer !== null && <WorkViewer index={viewer} onIndex={setViewer} onClose={() => setViewer(null)} />}
     </>
   );
