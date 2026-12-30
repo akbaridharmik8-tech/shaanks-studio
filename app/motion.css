@@ -553,3 +553,10 @@ button, summary, select { cursor: pointer; }
   .project-image, .service-shot img, .photo-grid img { transform: none !important; scale: none !important; }
   .hero-glass::before, .studio-strip > div { animation: none; }
 }
+
+@media (min-width: 768px) {
+  .studio-page .footer-grid { grid-template-columns: 1fr auto; }
+  .studio-page .footer-contact { font-size: clamp(1.15rem,1.75vw,2rem); }
+  .studio-page .footer-grid nav { display: grid; grid-template-columns: 1fr 1fr; width: min(90%,40vw); }
+  .studio-page .footer-grid nav .label { grid-column: 1 / -1; }
+}

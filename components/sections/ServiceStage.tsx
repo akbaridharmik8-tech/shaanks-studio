@@ -1,12 +1,11 @@
 "use client";
 
-import { ArrowDownRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 import * as Tabs from "@radix-ui/react-tabs";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef, useState } from "react";
 import { services } from "@/lib/site";
 import { images } from "@/lib/images";
-import { useProjectBrief } from "../ui/ProjectBrief";
 import { useMedia } from "../ui/useMedia";
 import { MaskLines, EASE_LUXE } from "../ui/Reveal";
 
@@ -46,7 +45,6 @@ export default function ServiceStage({ slug }: { slug: string }) {
   const index = services.findIndex(s => s.slug === slug);
   const service = services[index];
   const story = stories[index];
-  const { setSelected } = useProjectBrief();
   const [active, setActive] = useState("0");
   const reduced = useMedia("(prefers-reduced-motion: reduce)", true);
   const ref = useRef<HTMLElement>(null);
@@ -62,9 +60,8 @@ export default function ServiceStage({ slug }: { slug: string }) {
       <ul className="service-points">
         {service.points.map(point => <li key={point}>{point}</li>)}
       </ul>
-      <motion.a whileTap={{scale:.97}} className="btn btn-primary" href="#contact"
-        onClick={() => setSelected(items => items.includes(service.no) ? items : [...items, service.no])}>
-        {service.action} <ArrowDownRightIcon aria-hidden />
+      <motion.a whileTap={{scale:.97}} className="btn btn-primary" href={`/contact?service=${service.slug}`}>
+        {service.action} <ArrowUpRightIcon aria-hidden />
       </motion.a>
     </div>
     <motion.div style={reduced ? {} : {rotateY:tilt, scale}}>

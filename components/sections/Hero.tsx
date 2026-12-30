@@ -87,7 +87,7 @@ export default function Hero() {
           transformPerspective: 1400, rotateY, rotateX, scale: cardScale,
         }}>
           <HeroCopy>
-            <a className="brief-link" href="#contact">Start a project <ArrowUpRightIcon aria-hidden /></a>
+            <a className="brief-link" href="/contact">Start a project <ArrowUpRightIcon aria-hidden /></a>
           </HeroCopy>
         </motion.div>
 

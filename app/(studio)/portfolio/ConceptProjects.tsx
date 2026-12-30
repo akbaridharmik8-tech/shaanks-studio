@@ -99,7 +99,6 @@ export default function ConceptProjects() {
           </button>
         ))}
       </div>
-      <a className={`btn btn-primary ${s.enquiry}`} href="/contact">Discuss your project <ArrowUpRightIcon aria-hidden /></a>
       {viewer !== null && <WorkViewer projects={visible} index={viewer} onIndex={setViewer} onClose={() => setViewer(null)} />}
     </section>
   );

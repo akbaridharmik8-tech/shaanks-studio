@@ -83,7 +83,7 @@ export default function Home() {
           <Contact />
         </main>
       </ProjectBrief>
-      <Footer />
+      <Footer showProject />
     </>
   );
 }

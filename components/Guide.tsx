@@ -15,7 +15,7 @@ export default function Guide({title,path,children}:{title:string;path:string;ch
       <nav aria-label="Breadcrumb" className="text-sm text-taupe"><a href="/" className="underline">Home</a> / {title}</nav>
       <h1 className="display mt-6 text-[clamp(2.4rem,6vw,4rem)]">{title}</h1>
       <div className="mt-8 space-y-5 text-lg leading-relaxed [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-semibold">{children}</div>
-      <a className="btn btn-primary mt-10" href="/#contact">Request a project quote</a>
+      <a className="btn btn-primary mt-10" href="/contact">Request a project quote</a>
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(crumbs).replace(/</g,'\\u003c')}} />
     </main>
   </div>;

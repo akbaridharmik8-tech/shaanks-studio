@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { services } from "@/lib/site";
 import ServiceStage from "@/components/sections/ServiceStage";
-import Contact from "@/components/sections/Contact";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,5 +24,5 @@ export async function generateMetadata(props: Props) {
 
 export default async function Page(props: Props) {
   const service = await findService(props);
-  return <><ServiceStage slug={service.slug} /><Contact /></>;
+  return <ServiceStage slug={service.slug} />;
 }

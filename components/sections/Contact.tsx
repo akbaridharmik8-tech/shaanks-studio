@@ -5,9 +5,7 @@ import { services, site, waLink } from "@/lib/site";
 import { MaskLines, Reveal, SectionLabel } from "@/components/ui/Reveal";
 import { useProjectBrief } from "@/components/ui/ProjectBrief";
 import { ArrowUpRightIcon, CheckIcon, EnvelopeSimpleIcon, WhatsappLogoIcon } from "@phosphor-icons/react/dist/ssr";
-
-const budgets = ["Undecided", "Under ₹50,000", "₹50,000 – ₹2 lakh", "₹2 lakh – ₹5 lakh", "₹5 lakh+"];
-const intro = "Hi Shaanks Studio, I’d like to discuss a project for my jewellery brand.";
+import { budgets, emailDraft, intro, validPhone } from "@/lib/enquiry";
 
 function Field({ label, id, ...rest }: { label: string; id: string } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
@@ -18,8 +16,7 @@ function Field({ label, id, ...rest }: { label: string; id: string } & React.Inp
   );
 }
 
-export default function Contact({ standalone = false }: { standalone?: boolean }) {
-  const Heading = standalone ? "h1" : "h2";
+export default function Contact() {
   const { selected, setSelected } = useProjectBrief();
   const [channel, setChannel] = useState<"email" | "whatsapp" | null>(null);
   const [ready, setReady] = useState(false);
@@ -31,9 +28,9 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
       <div className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <SectionLabel no="05">Start a project</SectionLabel>
-          <Heading className="display display-xl mt-6">
+          <h2 className="display display-xl mt-6">
             <MaskLines lines={["Tell us about", <>your <em>brand.</em></>]} />
-          </Heading>
+          </h2>
           <Reveal>
             <p className="mt-6 max-w-[24rem] text-lg leading-snug text-taupe">
               Share your plans for a campaign, a website or a photoshoot. We’ll use your brief to discuss scope, timing and a quote.
@@ -72,7 +69,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
                 form.querySelector<HTMLInputElement>("#name")?.focus();
                 return;
               }
-              if (phone && (!/^\+?[\d\s().-]+$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g, "")))) {
+              if (phone && !validPhone(phone)) {
                 setError("Please check the mobile number or leave it blank.");
                 form.querySelector<HTMLInputElement>("#phone")?.focus();
                 return;
@@ -92,8 +89,7 @@ export default function Contact({ standalone = false }: { standalone?: boolean }
               setError("");
               setChannel(email ? "email" : "whatsapp");
               if (email) {
-                const subject = encodeURIComponent(`Project enquiry from ${value("brand") || name}`);
-                window.location.href = `mailto:${site.email}?subject=${subject}&body=${encodeURIComponent(brief)}`;
+                window.location.href = emailDraft(value("brand") || name, brief);
               } else {
                 window.open(waLink(brief), "_blank", "noopener,noreferrer");
               }

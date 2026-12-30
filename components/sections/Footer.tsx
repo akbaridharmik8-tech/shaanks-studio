@@ -8,7 +8,7 @@ const links = [
   ["/services", "Services"], ["/process", "Process"], ["/faq", "FAQ"],
 ];
 
-export default function Footer() {
+export default function Footer({ showProject = false }: { showProject?: boolean }) {
   const socials = Object.entries(site.social).filter(([, url]) => url);
   return (
     <footer className="studio-footer container-x">
@@ -25,7 +25,7 @@ export default function Footer() {
             <a key={href} href={href} className="capitalize" target="_blank" rel="noopener">{title} <ArrowUpRightIcon aria-hidden /></a>
           ))}
         </div>
-        <a className="footer-project display" href="/contact">Start a <em>project.<ArrowUpRightIcon aria-hidden /></em></a>
+        {showProject && <a className="footer-project display" href="/contact">Start a <em>project.<ArrowUpRightIcon aria-hidden /></em></a>}
       </div>
       <a className="footer-title" href="/"><Wordmark /></a>
       <div className="footer-base">

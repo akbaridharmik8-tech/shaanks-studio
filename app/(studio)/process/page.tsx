@@ -110,11 +110,6 @@ export default function Page() {
           </section>
         ))}
       </div>
-      <section className={styles.closing}>
-        <h2 className="display">What are you <em>planning?</em></h2>
-        <p>Start with a single photoshoot, a website or a full collection launch. Tell us what you have in mind and when you need it.</p>
-        <a className="btn btn-primary" href="/contact">Start a project <ArrowUpRightIcon aria-hidden /></a>
-      </section>
     </article>
   );
 }

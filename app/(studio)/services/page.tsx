@@ -1,5 +1,4 @@
 import ServiceJourney from "@/components/sections/ServiceJourney";
-import Contact from "@/components/sections/Contact";
 
 export const metadata = {
   title: "Jewellery marketing, photography and web services | Shaanks Studio",
@@ -8,5 +7,5 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <><ServiceJourney standalone /><Contact /></>;
+  return <ServiceJourney standalone />;
 }

@@ -62,9 +62,9 @@
 }
 .chapter + .chapter { border-top: var(--rule); }
 .copy { max-width: 36rem; }
-.copy h2, .closing h2 { font-size: clamp(3rem,4.65vw,5.75rem); line-height: 1.05; margin-block: 24px; }
-.copy em, .closing em { color: var(--metal); }
-.copy p:not(.label), .closing p { color: #554941; line-height: 1.56; font-size: clamp(1.05rem,1.28vw,1.3rem); }
+.copy h2 { font-size: clamp(3rem,4.65vw,5.75rem); line-height: 1.05; margin-block: 24px; }
+.copy em { color: var(--metal); }
+.copy p:not(.label) { color: #554941; line-height: 1.56; font-size: clamp(1.05rem,1.28vw,1.3rem); }
 .copy p + p { margin-top: 14px; }
 .copy h3 { font-size: clamp(1.2rem,1.52vw,1.6rem); font-weight: 510; letter-spacing: -.03em; border-top: var(--rule); margin: 26px 0 6px; padding-top: 20px; }
 .copy a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid; font-weight: 500; margin-top: 18px; }
@@ -109,9 +109,6 @@
 .site img { border-radius: 7px; }
 .site figcaption { margin-top: 12px; gap: 8px; font-size: clamp(.85rem,1.1vw,1.1rem); }
 .site figcaption span { color: var(--color-taupe); text-align: right; }
-.closing { background: #f0ebe4; text-align: center; padding: clamp(72px,8vw,144px) var(--edge); }
-.closing h2 { margin-top: 0; }
-.closing p { max-width: 32em; margin: 0 auto 28px; }
 @media (prefers-reduced-motion: no-preference) {
   .viewer img { transition: opacity .5s, transform .8s var(--ease-luxe); }
   .hero > img { animation: settle 1.65s var(--ease-luxe) both; }
@@ -147,8 +144,8 @@
   .chapter { grid-template-columns: 100%; padding-block: 56px; gap: 30px; scroll-margin-top: 52px; }
   .chapter:nth-child(n) .visual { grid-area: auto; }
   .copy { max-width: none; }
-  .copy h2, .closing h2 { font-size: clamp(2.6rem,10vw,3.6rem); margin-bottom: 18px; }
-  .copy p:not(.label), .closing p { font-size: 1rem; }
+  .copy h2 { font-size: clamp(2.6rem,10vw,3.6rem); margin-bottom: 18px; }
+  .copy p:not(.label) { font-size: 1rem; }
   .copy a { margin-top: 10px; }
   .visual { width: 100%; max-width: 520px; justify-self: center; }
 }

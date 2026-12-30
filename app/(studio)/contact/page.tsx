@@ -1,11 +1,11 @@
-import Contact from "@/components/sections/Contact";
+import ProjectEnquiry from "./ProjectEnquiry";
 
 export const metadata = {
-  title: "Get in touch | Shaanks Studio",
-  description: "Tell Shaanks Studio about your next project and request a quote by WhatsApp or email.",
+  title: "Start a project | Shaanks Studio",
+  description: "Plan a jewellery photoshoot, marketing campaign or website with Shaanks Studio. Build a detailed project brief and review it before sharing by WhatsApp or email.",
   alternates: { canonical: "/contact" },
 };
 
 export default function Page() {
-  return <Contact standalone />;
+  return <ProjectEnquiry />;
 }

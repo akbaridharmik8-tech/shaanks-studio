@@ -114,7 +114,7 @@ export default function ServiceJourney({ standalone = false }: { standalone?: bo
                     </ul>
                     {mobile && selected && <Gallery service={service} />}
                     <div className="service-actions">
-                      <a href="#contact" className="service-enquiry" onClick={() => {
+                      <a href={standalone ? `/contact?service=${s.slug}` : "#contact"} className="service-enquiry" onClick={standalone ? undefined : () => {
                         setSelected(items => items.includes(s.no) ? items : [...items, s.no]);
                       }}>
                         {s.action} <ArrowUpRightIcon aria-hidden />
