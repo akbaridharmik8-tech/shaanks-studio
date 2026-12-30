@@ -2,29 +2,30 @@
 
 import { ArrowLeftIcon, ArrowRightIcon, MagnifyingGlassMinusIcon, MagnifyingGlassPlusIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
 import { useEffect, useRef, useState } from "react";
-import { works, workStill } from "@/lib/site";
+import { works, workStill, type Work } from "@/lib/site";
 import { Wordmark } from "../ui/Wordmark";
 import { numberLabel, photo, useSwipe } from "./PortfolioMedia";
 import s from "./Portfolio.module.css";
 
 type Props = {
   photos?: string[];
+  projects?: Work[];
   index: number;
   onIndex: (i: number) => void;
   onClose: () => void;
 };
 
-export default function WorkViewer({ photos, index, onIndex, onClose }: Props) {
+export default function WorkViewer({ photos, projects = works, index, onIndex, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const strip = useRef<HTMLDivElement>(null);
   const [zoom, setZoom] = useState(false);
   const [broken, setBroken] = useState(false);
   const drag = useRef<{x: number; y: number; left: number; top: number} | null>(null);
   const moved = useRef(false);
-  const items = photos ?? works;
+  const items = photos ?? projects;
   const count = items.length;
-  const work = photos ? undefined : works[index];
-  const preview = (i: number) => photos ? photo(photos[i], 480) : workStill(works[i]);
+  const work = photos ? undefined : projects[index];
+  const preview = (i: number) => photos ? photo(photos[i], 480) : workStill(projects[i]);
   const image = photos ? photo(photos[index], 1600) : preview(index);
   const video = work?.media.type === "video" ? work.media : undefined;
   const noun = photos ? "photograph" : "project";

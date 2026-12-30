@@ -1,4 +1,5 @@
-import Atelier from "@/components/sections/Atelier";
+import DriveGallery from "@/components/sections/DriveGallery";
+import ConceptProjects from "./ConceptProjects";
 
 export const metadata = {
   title: "Jewellery portfolio | Shaanks Studio",
@@ -7,5 +8,10 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <Atelier standalone />;
+  return (
+    <>
+      <DriveGallery full />
+      <ConceptProjects />
+    </>
+  );
 }

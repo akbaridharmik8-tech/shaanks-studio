@@ -34,12 +34,10 @@ function Project({ index, open }: { index: number; open: () => void }) {
   );
 }
 
-export default function Atelier({ standalone = false }: { standalone?: boolean }) {
-
+export default function Atelier() {
   const [viewer, setViewer] = useState<number | null>(null);
   return (
     <>
-      {standalone && <DriveGallery full />}
       <section id="work" aria-label="Selected work">
         <div className="selected container-x">
           <div className="work-label">
@@ -54,7 +52,7 @@ export default function Atelier({ standalone = false }: { standalone?: boolean }
           </div>
         </div>
       </section>
-      {!standalone && <DriveGallery full={false} />}
+      <DriveGallery full={false} />
       {viewer !== null && <WorkViewer index={viewer} onIndex={setViewer} onClose={() => setViewer(null)} />}
     </>
   );
