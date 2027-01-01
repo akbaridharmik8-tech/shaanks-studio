@@ -55,9 +55,9 @@ button, summary, select { cursor: pointer; }
   .studio-time { display: none; }
 }
 @media (max-width: 859px) {
-  .mast-inner { align-items: center; grid-template-columns: 1fr 44px 1fr; padding-block: 12px; }
+  .mast-inner { align-items: center; grid-template-columns: minmax(0,1fr) auto 44px; gap: clamp(4px,2vw,16px); padding-block: 12px; }
   .mast-links, .project-link svg { display: none; }
-  .menu-trigger { width: 44px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px; height: 44px; }
+  .menu-trigger { order: 1; width: 44px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 7px; height: 44px; }
   .menu-trigger span { width: 24px; height: 1px; background: currentColor; }
   .project-link { height: 40px; min-height: 40px; padding: 9px 14px; font-size: .825rem; }
 }
@@ -196,7 +196,11 @@ button, summary, select { cursor: pointer; }
   .portrait-wall { grid-template: 1fr min(78vw,48svh) 1fr / repeat(2,1fr); }
   .portrait-window:nth-child(2), .portrait-window:nth-child(5) { order: 1; }
   .portrait-window:nth-child(4), .portrait-window:nth-child(6) { order: 2; }
-  .hero-glass { width: min(86vw,52svh); }
+  .hero-glass { width: min(88vw, 52svh); }
+  .hero-copy { padding: 8cqw 10.7cqw; }
+  .hero-copy .label { display: flex; font-size: clamp(9px,2.75cqw,12px); }
+  .hero h1 { margin-block: 5cqw 6cqw; }
+  .hero::before { background: linear-gradient(#100703ce,transparent 18% 80%,#100703cf); }
 }
 @media (max-width: 560px) {
   .hero-foot { bottom: max(22px,env(safe-area-inset-bottom)); }
@@ -208,7 +212,7 @@ button, summary, select { cursor: pointer; }
 }
 @media (max-width: 372px) {
   .slide-count { display: none; }
-  .hero-glass { width: 88vw; }
+  .hero-copy .brief-link { padding-block: 8px; }
 }
 @media (max-height: 540px) and (orientation: landscape) {
   .mast-inner { padding-block: 6px; }
@@ -310,14 +314,22 @@ button, summary, select { cursor: pointer; }
 @media (max-width: 740px) {
   .studio-strip span { gap: 5vw; margin-right: 5vw; }
   .studio-summary, .statement { grid-template-columns: 1fr; gap: 20px; }
-  .statement .btn { width: 100%; }
   .selected { display: block; }
   .work-label { position: static; margin-bottom: 22px; }
   .work-label :is(h1,h2) { margin-top: 10px; max-width: none; font-size: 2.2rem; }
   .work-label :is(h1,h2) em { display: inline; }
-  .projects { grid-template-columns: 100%; gap: 32px; }
-  .project .project-photo { aspect-ratio: .99; }
-  .project:nth-child(2) .project-caption span:nth-child(2) { display: inline-flex; }
+  .projects { grid-template-columns: 43fr 57fr; gap: 24px 12px; }
+  .project:not(:first-child) { min-width: 0; }
+  .project:nth-child(3) .project-photo { aspect-ratio: 1.08; }
+  .project:not(:first-child) .project-caption span:last-child { display: none; }
+  .project-caption span:first-child { gap: 4px; }
+  .project .project-caption { margin-top: 8px; }
+  .statement .btn { width: auto; }
+  .section { padding-block: clamp(52px, 12vw, 70px); }
+  .studio-summary { padding-top: 36px; gap: 16px; }
+  .studio-strip { padding-block: 22px; }
+  .statement { padding-block: 26px 50px; }
+  .display-xl { font-size: clamp(2.35rem,10.3vw,3rem); }
   .project-caption { font-size: clamp(13px,3.35vw,15px); flex-wrap: wrap; gap: 7px; }
 }
 
@@ -414,7 +426,15 @@ button, summary, select { cursor: pointer; }
 .stage-art { height: min(56svh,42vw); border-radius: 12px; overflow: hidden; background: #19120f; }
 .stage-art img { width: 100%; height: 100%; }
 @media (max-width: 800px) {
-  .service-stage { grid-template-columns: 1fr; gap: 32px; }
+  .service-stage { grid-template-columns: 1fr; gap: 0; padding-block: 28px 44px; }
+  .service-stage > div:first-child { display: contents; }
+  .service-stage h1 { margin-block: 18px 16px; }
+  .service-stage > div:first-child > p { font-size: 1.05rem; line-height: 1.5; }
+  .service-stage > div:last-child { margin-top: 18px; }
+  .service-stage [role=tablist] { margin-bottom: 12px; }
+  .service-stage [role=tabpanel] p { min-height: 0; }
+  .service-stage .service-points, .service-stage .btn { order: 1; justify-self: start; }
+  .service-stage .service-points { margin-block: 18px; }
   .service-stage h1 { font-size: clamp(2.5rem,12vw,5rem); }
   .stage-art { height: min(95vw, 60svh); }
   .fan-panel { aspect-ratio: 3/5; }
@@ -469,8 +489,7 @@ button, summary, select { cursor: pointer; }
   }
 }
 @media (pointer: coarse) {
-  .hero h1 span, .hero-foot { animation: none; }
-  .hero-glass::before { animation: none; }
+  .hero-foot { animation: none; }
 }
 
 /* Use the height of the fixed navigation on every inner page. */
@@ -519,7 +538,7 @@ button, summary, select { cursor: pointer; }
 @media (max-width: 859px) {
   .studio-page { --bar: 68px; }
   .studio-page main > .section:first-child { padding-top: 48px; }
-  .mast-inner { grid-template-columns: minmax(0,1fr) 44px minmax(0,1fr); }
+  .mast-inner .wordmark { font-size: clamp(.96rem,4.85vw,1.38rem); }
   .mobile-panel { padding-top: 12px; }
   .mobile-panel .circle-button { width: 44px; height: 44px; }
   .brief-link { padding-inline: 16px; font-size: 14px; }
@@ -559,4 +578,19 @@ button, summary, select { cursor: pointer; }
   .studio-page .footer-contact { font-size: clamp(1.15rem,1.75vw,2rem); }
   .studio-page .footer-grid nav { display: grid; grid-template-columns: 1fr 1fr; width: min(90%,40vw); }
   .studio-page .footer-grid nav .label { grid-column: 1 / -1; }
+}
+
+@media (max-width: 760px) {
+  .hero-glass {
+    background-color: #160c0717;
+    -webkit-backdrop-filter: saturate(1.16) brightness(.83) blur(1.25px);
+    backdrop-filter: saturate(1.16) brightness(.83) blur(1.25px);
+  }
+  .hero-foot { inset-inline: max(16px,4.8vw); }
+  .slide-controls button, .watch span { border-color: #fffc; }
+  .masthead.away { background: var(--near-black); transition-property: transform; }
+  .mobile-panel { padding-bottom: max(32px,env(safe-area-inset-bottom)); }
+  .mobile-panel nav a { justify-content: space-between; padding-block: 8px; }
+  .mobile-panel nav a::after { content: "↗" / ""; font-size: .55em; color: var(--metal); }
+  .mobile-panel nav { margin-block: clamp(20px,4svh,48px); }
 }

@@ -6,6 +6,9 @@ import { ArrowDownRightIcon, ArrowLeftIcon, ArrowRightIcon, ArrowsOutSimpleIcon,
 import { numberLabel, photo, useSwipe } from "./PortfolioMedia";
 import s from "./Portfolio.module.css";
 import initial from "@/lib/gallery.json";
+import { images } from "@/lib/images";
+
+const localPhotos = images.portfolio.map(item => item.src);
 
 const manifest = "https://raw.githubusercontent.com/akbaridharmik8-tech/shaanks-studio/main/lib/gallery.json";
 const WorkViewer = dynamic(() => import("./WorkViewer"));
@@ -28,8 +31,11 @@ export default function DriveGallery({ full }: { full: boolean }) {
         if (!response.ok) return;
         const data = await response.json();
         if (Array.isArray(data) && data.every(id => typeof id === "string" && /^[\w-]{10,100}$/.test(id))) {
-          setIds([...new Set<string>(data)]);
-          setFailed([]);
+          const next = [...new Set<string>(data)];
+          if (next.join() !== ids.join()) {
+            setIds(next);
+            setFailed([]);
+          }
         }
       } catch { /* Keep the last available list when the network is offline. */ }
     }
@@ -38,17 +44,26 @@ export default function DriveGallery({ full }: { full: boolean }) {
       if (nearby) { setReady(true); refresh(); }
     }, { rootMargin: "600px" });
     if (section.current) observer.observe(section.current);
-    const timer = setInterval(refresh, 300000);
+    function retry() {
+      if (!nearby || document.hidden || viewer) return;
+      setFailed([]);
+      refresh();
+    }
+    const timer = setInterval(retry, 300000);
+    window.addEventListener("online", retry);
     document.addEventListener("visibilitychange", refresh);
     return () => {
       observer.disconnect();
       controller.abort();
       clearInterval(timer);
+      window.removeEventListener("online", retry);
       document.removeEventListener("visibilitychange", refresh);
     };
-  }, [viewer]);
+  }, [viewer, ids]);
 
-  const photos = ids.filter(id => !failed.includes(id));
+  // Keep the viewer usable when a network blocks Drive. An intentionally empty folder stays empty.
+  const available = ids.filter(id => !failed.includes(id));
+  const photos = available.length || !ids.length ? available : localPhotos.filter(path => !failed.includes(path));
   const count = photos.length;
   const index = Math.max(0, photos.indexOf(current));
   const move = (step: number) => setCurrent(photos[(index + step + count) % count]);
@@ -63,6 +78,13 @@ export default function DriveGallery({ full }: { full: boolean }) {
   }
   function skip(id: string) {
     setFailed(prev => prev.includes(id) ? prev : [...prev, id]);
+  }
+
+  function retrySmall(img: HTMLImageElement, id: string) {
+    img.style.opacity = "0";
+    const small = new URL(photo(id, 480), document.baseURI).href;
+    if (img.src !== small) img.src = small;
+    else skip(id);
   }
 
   if (!full && !count) return <section ref={section} id="photography" />;
@@ -116,11 +138,12 @@ export default function DriveGallery({ full }: { full: boolean }) {
                     onClick={() => offset ? setCurrent(id) : show(id)}>
                     <img src={photo(id, Math.abs(offset) === 2 ? 480 : 960)} alt={"Jewellery editorial photograph " + (i + 1)}
                       fetchPriority={offset ? "auto" : "high"} draggable={false} referrerPolicy="no-referrer"
-                      onError={e => {
-                        const small = photo(id, 480);
-                        if (e.currentTarget.src !== small) e.currentTarget.src = small;
-                        else skip(id);
-                      }} />
+                      onLoad={e => { e.currentTarget.style.opacity = ""; }}
+                      ref={img => {
+                        // The first image request can fail before React attaches onError.
+                        if (img?.complete && !img.naturalWidth) retrySmall(img, id);
+                      }}
+                      onError={e => retrySmall(e.currentTarget, id)} />
                     <span className={s.expand}><ArrowsOutSimpleIcon aria-hidden /></span>
                   </button>
                 );

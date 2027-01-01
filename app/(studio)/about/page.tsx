@@ -5,7 +5,7 @@ import { SectionLabel } from "@/components/ui/Reveal";
 import { images } from "@/lib/images";
 import { absolute } from "@/lib/search";
 import { site, waLink } from "@/lib/site";
-import { BriefExample, ShotPlanner } from "./PlanningTools";
+import { BriefExample, ShotPlanner, WorkflowStep } from "./PlanningTools";
 import s from "./about.module.css";
 
 const title = "About Shaanks Studio | Creative studio for jewellery brands";
@@ -145,7 +145,7 @@ function LaunchExample() {
             <input type="radio" name="frame" className="sr-only" defaultChecked={i === 0} value={name} />
             <span className={s.frameCopy}>
               <span className="label">0{i+1}</span>
-              <span><strong>{name}</strong><span>{text}</span></span>
+              <span><strong>{name}</strong><span className={s.shortName}>{["Photo", "Campaign", "Website"][i]}</span><span className={s.frameText}>{text}</span></span>
               <ArrowDownRightIcon aria-hidden />
             </span>
             <span className={s.art} aria-hidden>
@@ -201,10 +201,14 @@ export default function Page() {
         <SectionLabel no="01">What we do</SectionLabel>
         <h2 className="display" id="services-heading">Questions from the <em>jewellery counter.</em></h2>
         <p>Start with the question buyers ask most. If they can’t judge scale, start with photos. If they can’t book a viewing, improve the website. If the collection is ready and needs an audience, plan a campaign.</p>
-        <div className={s.services}>
-          {services.map(service => (
+        <div className={s.services} role="group" aria-label="Explore services">
+          {services.map((service, i) => (
             <div className={s.service} key={service.title}>
-              <div className={s.photo}><Image {...service.image} fill sizes="(max-width:760px) 90vw, 30vw" /></div>
+              <label className={s.choice}>
+                <input type="radio" className="sr-only" name="service-preview" aria-label={service.title} defaultChecked={i === 0} value={service.title} />
+                <span className={s.photo}><Image {...service.image} fill sizes="30vw" /></span>
+                <span className={s.choiceName}>{service.title}</span>
+              </label>
               <div>
                 <h3 className="display">{service.title}</h3>
                 <p className={s.question}><em>{service.question}</em></p>
@@ -231,14 +235,7 @@ export default function Page() {
           <a className={s.link} href="/process">See the bridal shoot process <ArrowUpRightIcon aria-hidden /></a>
         </div>
         <ol className={s.stages}>
-          {stages.map(({title, client, studio}, i) => <li key={title}>
-            <span className="label">0{i + 1}</span>
-            <div>
-              <h3 className="display">{title}</h3>
-              <p><strong>You</strong> {client}</p>
-              <p><strong>Studio</strong> {studio}</p>
-            </div>
-          </li>)}
+          {stages.map((step, i) => <WorkflowStep key={step.title} index={i} {...step} />)}
         </ol>
         <BriefExample />
       </section>

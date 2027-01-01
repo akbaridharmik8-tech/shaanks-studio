@@ -2,7 +2,7 @@ import { useRef, type TouchEvent } from "react";
 
 export const numberLabel = (n: number) => String(n).padStart(2, "0");
 export const photo = (id: string, width: number) =>
-  "https://lh3.googleusercontent.com/d/" + id + "=w" + width + "-rw";
+  id.startsWith("/images/") ? id : "https://lh3.googleusercontent.com/d/" + id + "=w" + width + "-rw";
 
 export function useSwipe(move: (step: number) => void) {
   const start = useRef<{ x: number; y: number } | null>(null);
